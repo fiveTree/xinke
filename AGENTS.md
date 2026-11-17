@@ -86,7 +86,7 @@ src/
 - `dict.products.categories`：4 个分类，顺序固定为 `feed-pellet-machines`（饲料颗粒机）→ `feed-line-equipment`（饲料颗粒生产线设备）→ `biomass-pellet-machines`（生物质颗粒机）→ `biomass-line-equipment`（生物质颗粒生产线设备）。
 - 每个分类含 `id/name/shortName/desc/image/items[]`；每个产品含 `slug/name/power/output/desc/features[]/image`。
 - 产品图片统一 `/products/xxx.jpg`（来自公司 PDF 画册裁剪，真实机器图，禁止换回 AI 占位图）。
-- 参数来源于官方画册文本层（功率/产量已逐一核对），修改时保持四语同步。
+- 参数来源：颗粒机主机的功率/产量来自官方画册文本层（已逐一核对）；生产线配套设备（粉碎机/搅拌机/冷却器/输送机/烘干机等 18 款）的参数与核心特点参考行业通用型号（SKLN 逆流冷却器、TMR 搅拌机、综合破碎机等）联网核实后补充，数值为区间形式（如 15~37 kW）。修改时保持四语同步。
 - 分类锚点：产品页用 `id={category.id}` + `scroll-margin`，`<html>` 已加 `scroll-smooth`；首页产品卡片与页脚链接到 `/${lang}/products#<category-id>`。
 
 ## 核心规范
