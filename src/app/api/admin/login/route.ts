@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   ADMIN_COOKIE,
-  SESSION_MAX_AGE,
   createSessionToken,
+  getSessionCookieOptions,
+  isHttpsRequest,
   verifyAdminCredentials,
 } from '@/lib/admin-auth';
 
@@ -24,12 +25,10 @@ export async function POST(request: NextRequest) {
   }
 
   const response = NextResponse.json({ success: true });
-  response.cookies.set(ADMIN_COOKIE, createSessionToken(), {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.COZE_PROJECT_ENV === 'PROD',
-    path: '/',
-    maxAge: SESSION_MAX_AGE,
-  });
+  response.cookies.set(
+    ADMIN_COOKIE,
+    createSessionToken(),
+    getSessionCookieOptions(isHttpsRequest(request)),
+  );
   return response;
 }

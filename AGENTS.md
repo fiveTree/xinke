@@ -117,3 +117,5 @@ src/
 - **`.next/dev/prerender-manifest.json` 并发写损坏**：dev 模式下并发请求未编译路由可能写坏该文件（报错 `Unexpected non-whitespace character after JSON at position 800`）。修复：用 `json.JSONDecoder().raw_decode` 截取首个完整 JSON 重写文件，然后**顺序**预热路由。新增带 generateStaticParams 的路由后建议顺序预热。
 - 询盘 API 校验后写入 `inquiries` 表（后台可管理）；DB 写入失败时完整内容保留在服务端日志（`[inquiry]` 前缀，见 app.log）兜底。未接邮件通知；如需对接再引入集成。
 - 后台登录态为自定义 HMAC Cookie，不是 Supabase Auth；改密码请改 `lib/admin-auth.ts` 中常量。
+- **会话 Cookie 必须区分协议下发**（`lib/admin-auth.ts#getSessionCookieOptions`）：公网/HTTPS（Host 非 localhost 或 x-forwarded-proto=https）→ `Secure + SameSite=None + Partitioned`（CHIPS），否则预览 iframe（第三方上下文）中浏览器拒存 Cookie，表现为"登录成功但跳回登录页"；HTTP localhost → `SameSite=Lax`（SameSite=None 无 Secure 会被拒）。登出清除须用相同属性。
+- **后台登录/登出后的跳转禁止用 router.push**：未登录时 `/admin` 的 307 重定向结果会残留于客户端路由缓存，导致登录后 push 命中缓存被拉回登录页；必须用 `window.location.assign` 整页跳转。
