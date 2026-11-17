@@ -1,65 +1,81 @@
-# 项目上下文
+# AGENTS.md
+
+## 项目概览
+
+生物质颗粒机制造商 B2B 外贸网站（参考 bisonpelletmachine.com 结构），支持英 / 中 / 西 / 俄四语切换，PC + 移动端自适应。品牌名 **GRANDPELLET MACHINERY** 为占位符，可在 `src/i18n/dictionaries/*.ts` 中全局替换。
 
 ### 版本技术栈
 
-- **Framework**: Next.js 16 (App Router)
+- **Framework**: Next.js 16 (App Router) + 自定义 server.ts
 - **Core**: React 19
 - **Language**: TypeScript 5
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
+- **包管理**: 仅 pnpm，严禁 npm/yarn
+
+## 构建与测试命令
+
+| 场景 | 命令 |
+|------|------|
+| 开发 | `pnpm dev`（主仓预览常驻 5000 端口，HMR 自动热更） |
+| 构建 | `pnpm build` |
+| 静态检查 | `pnpm ts-check` / `pnpm lint` |
+| 接口测试 | 一律使用 test_run 工具，禁止 shell curl 绕过 |
 
 ## 目录结构
 
 ```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
-├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
-├── next.config.ts          # Next.js 配置
-├── package.json            # 项目依赖管理
-└── tsconfig.json           # TypeScript 配置
+src/
+├── middleware.ts              # 语言路由重定向（/ → /en，非白名单路径兜底）
+├── i18n/
+│   ├── config.ts              # locales / defaultLocale / localeHtmlLang
+│   ├── index.ts               # getDictionary(locale)，Dictionary 类型以 en 为准
+│   └── dictionaries/          # en.ts(主) zh.ts es.ts ru.ts —— 四份结构必须完全一致
+├── app/
+│   ├── [lang]/                # 所有页面都在动态语言段下，[lang]/layout.tsx 是根布局
+│   │   ├── layout.tsx         # <html lang> + Header/Footer + generateStaticParams(4语言)
+│   │   ├── page.tsx           # 首页：Hero轮播/实力/关于/热销产品/产品矩阵/解决方案/技术/新闻/表单
+│   │   ├── products/page.tsx          # 产品列表
+│   │   ├── products/[slug]/page.tsx   # 产品详情（4语言×6产品静态生成）
+│   │   ├── solutions/page.tsx         # 解决方案（工艺流程+原料）
+│   │   ├── about/page.tsx             # 关于我们
+│   │   ├── news/page.tsx              # 新闻案例
+│   │   └── contact/page.tsx           # 联系我们
+│   └── api/inquiry/route.ts   # 询盘表单 API：校验 name/email/message，合法邮箱格式
+├── components/
+│   ├── layout/                # site-header(client) / site-footer / language-switcher
+│   ├── home/hero-slider.tsx   # 首页轮播（client，自动播放+手势+箭头+圆点）
+│   ├── contact-form.tsx       # 询盘表单（client，POST /api/inquiry）
+│   ├── reveal.tsx             # IntersectionObserver 滚动入场动画包装器
+│   ├── page-hero.tsx          # 子页面包屑页头
+│   └── section-heading.tsx    # eyebrow+title+desc 标题组
+└── public/                    # 18 张 AI 生成图片（hero-*/product-*/material-*/news-*/about-*）
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+## 核心规范
 
-## 包管理规范
+### 多语言（i18n）
 
-**仅允许使用 pnpm** 作为包管理器，**严禁使用 npm 或 yarn**。
-**常用命令**：
-- 安装依赖：`pnpm add <package>`
-- 安装开发依赖：`pnpm add -D <package>`
-- 安装所有依赖：`pnpm install`
-- 移除依赖：`pnpm remove <package>`
+- 新增/修改文案：**必须同步修改 4 份字典**，结构以 `en.ts` 为准（`Dictionary = typeof en`），否则 ts-check 报错。
+- 新增语言：在 `config.ts` 的 `locales`/`localeNames`/`localeHtmlLang` 注册 + 新增字典文件并在 `index.ts` 挂载。
+- 所有站内链接必须带 `/${lang}` 前缀；`middleware.ts` 负责裸路径重定向。
+- 切换语言通过替换 URL 第一段实现（见 `language-switcher.tsx`）。
 
-## 开发规范
+### 设计规范（详见 DESIGN.md）
+
+- 品牌色：`forest`（深林绿主色）/ `amber`（能量琥珀强调色）/ `paper`（米白纸底）/ `ink`（炭黑文字）/ `line`（暖灰线），定义于 `globals.css` `@theme`。
+- 字体：`font-display`=Oswald（标题，大写工业感），`font-sans`=Inter（正文），中文回退 Noto Sans SC。
+- 切角工业风：按钮/卡片用 `clip-corner` 工具类；禁止圆角气泡、科技蓝、紫色渐变。
+- 动效：滚动入场用 `<Reveal>`，位移+透明度，禁用缩放弹跳。
 
 ### 编码规范
 
-- 默认按 TypeScript `strict` 心智写代码；优先复用当前作用域已声明的变量、函数、类型和导入，禁止引用未声明标识符或拼错变量名。
-- 禁止隐式 `any` 和 `as any`；函数参数、返回值、解构项、事件对象、`catch` 错误在使用前应有明确类型或先完成类型收窄，并清理未使用的变量和导入。
+- TypeScript strict：禁止隐式 any / as any；组件 props 显式定义 interface。
+- 服务端组件默认；交互组件（表单、轮播、菜单）加 `'use client'`。
+- Hydration：禁止渲染期 `Date.now()`/`Math.random()`；动态内容 useEffect + useState。
+- 图片用 `next/image`，必须 `fill+sizes` 或 `width/height`。
 
-### next.config 配置规范
+### 已知注意事项
 
-- 配置的路径不要写死绝对路径，必须使用 path.resolve(__dirname, ...)、import.meta.dirname 或 process.cwd() 动态拼接。
-
-### Hydration 问题防范
-
-1. 严禁在 JSX 渲染逻辑中直接使用 typeof window、Date.now()、Math.random() 等动态数据。**必须使用 'use client' 并配合 useEffect + useState 确保动态内容仅在客户端挂载后渲染**；同时严禁非法 HTML 嵌套（如 <p> 嵌套 <div>）。
-2. **禁止使用 head 标签**，优先使用 metadata，详见文档：https://nextjs.org/docs/app/api-reference/functions/generate-metadata
-   1. 三方 CSS、字体等资源可在 `globals.css` 中顶部通过 `@import` 引入或使用 next/font
-   2. preload, preconnect, dns-prefetch 通过 ReactDOM 的 preload、preconnect、dns-prefetch 方法引入
-   3. json-ld 可阅读 https://nextjs.org/docs/app/guides/json-ld
-
-## UI 设计与组件规范 (UI & Styling Standards)
-
-- 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
-- Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+- **`.next/dev/prerender-manifest.json` 并发写损坏**：dev 模式下并发请求未编译路由可能写坏该文件（报错 `Unexpected non-whitespace character after JSON at position 800`）。修复：用 `json.JSONDecoder().raw_decode` 截取首个完整 JSON 重写文件，然后**顺序**预热路由。新增带 generateStaticParams 的路由后建议顺序预热。
+- 询盘 API 目前为校验+服务端日志（`[inquiry]` 前缀，见 app.log），未接邮件/CRM；如需对接再引入集成。

@@ -1,0 +1,104 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { isLocale } from '@/i18n/config';
+import { getDictionary } from '@/i18n';
+import { PageHero } from '@/components/page-hero';
+import { SectionHeading } from '@/components/section-heading';
+import { Reveal } from '@/components/reveal';
+
+export default async function SolutionsPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
+
+  return (
+    <>
+      <PageHero
+        lang={lang}
+        title={dict.solutionsPage.title}
+        subtitle={dict.solutionsPage.subtitle}
+        homeLabel={dict.nav.home}
+      />
+
+      {/* Process chain */}
+      <section className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={dict.solutions.eyebrow}
+            heading={dict.solutions.process.heading}
+            description={dict.solutions.process.description}
+          />
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {dict.solutions.process.steps.map((step, i) => (
+              <Reveal key={step.name} delay={(i % 3) * 100}>
+                <li className="group relative h-full border border-line bg-white p-6 transition-colors hover:border-amber">
+                  <span className="font-display text-5xl leading-none font-bold text-sand transition-colors group-hover:text-amber/30">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-forest uppercase">
+                    {step.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                    {step.description}
+                  </p>
+                  <span className="absolute top-0 left-0 h-0.5 w-10 bg-amber" />
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Materials */}
+      <section className="bg-forest py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={dict.solutions.eyebrow}
+            heading={dict.solutions.heading}
+            dark
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {dict.solutions.materials.map((material, i) => (
+              <Reveal key={material.name} delay={(i % 3) * 100}>
+                <div className="group relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={material.image}
+                    alt={material.name}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/95 via-forest-deep/30 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="font-display text-lg font-semibold text-white uppercase">
+                      {material.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-white/70">
+                      {material.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-10 text-center">
+            <Link
+              href={`/${lang}/contact`}
+              className="inline-flex h-12 items-center gap-2 bg-amber px-8 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-amber-dark"
+            >
+              {dict.contactPage.formTitle}
+              <ArrowRight className="size-4" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
