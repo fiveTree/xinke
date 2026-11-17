@@ -41,7 +41,7 @@ export default async function RootLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={localeHtmlLang[locale]}>
+    <html lang={localeHtmlLang[locale]} className="scroll-smooth">
       <body className="bg-paper font-sans text-ink antialiased">
         <SiteHeader lang={locale} dict={dict} />
         <main>{children}</main>

@@ -35,8 +35,8 @@ src/
 │   ├── [lang]/                # 所有页面都在动态语言段下，[lang]/layout.tsx 是根布局
 │   │   ├── layout.tsx         # <html lang> + Header/Footer + generateStaticParams(4语言)
 │   │   ├── page.tsx           # 首页：Hero轮播/实力/关于/热销产品/产品矩阵/解决方案/技术/新闻/表单
-│   │   ├── products/page.tsx          # 产品列表
-│   │   ├── products/[slug]/page.tsx   # 产品详情（4语言×6产品静态生成）
+│   │   ├── products/page.tsx          # 产品列表：粘性四分类锚点导航 + 分区产品卡（功率/产量徽章）
+│   │   ├── products/[slug]/page.tsx   # 产品详情（4语言×35产品静态生成，跨 categories 扁平查找）
 │   │   ├── solutions/page.tsx         # 解决方案（工艺流程+原料）
 │   │   ├── about/page.tsx             # 关于我们
 │   │   ├── news/page.tsx              # 新闻案例
@@ -49,8 +49,16 @@ src/
 │   ├── reveal.tsx             # IntersectionObserver 滚动入场动画包装器
 │   ├── page-hero.tsx          # 子页面包屑页头
 │   └── section-heading.tsx    # eyebrow+title+desc 标题组
-└── public/                    # 18 张 AI 生成图片（hero-*/product-*/material-*/news-*/about-*）
+└── public/                    # hero-*/material-*/news-*/about-* AI 图 + products/ 37 张 PDF 画册真实产品图
 ```
+
+### 产品数据结构（重要）
+
+- `dict.products.categories`：4 个分类，顺序固定为 `feed-pellet-machines`（饲料颗粒机）→ `feed-line-equipment`（饲料颗粒生产线设备）→ `biomass-pellet-machines`（生物质颗粒机）→ `biomass-line-equipment`（生物质颗粒生产线设备）。
+- 每个分类含 `id/name/shortName/desc/image/items[]`；每个产品含 `slug/name/power/output/desc/features[]/image`。
+- 产品图片统一 `/products/xxx.jpg`（来自公司 PDF 画册裁剪，真实机器图，禁止换回 AI 占位图）。
+- 参数来源于官方画册文本层（功率/产量已逐一核对），修改时保持四语同步。
+- 分类锚点：产品页用 `id={category.id}` + `scroll-margin`，`<html>` 已加 `scroll-smooth`；首页产品卡片与页脚链接到 `/${lang}/products#<category-id>`。
 
 ## 核心规范
 
@@ -63,7 +71,7 @@ src/
 
 ### 设计规范（详见 DESIGN.md）
 
-- 品牌色：`forest`（深林绿主色）/ `amber`（能量琥珀强调色）/ `paper`（米白纸底）/ `ink`（炭黑文字）/ `line`（暖灰线），定义于 `globals.css` `@theme`。
+- 品牌色：`ocean`（深海青蓝 #0B4A57，取自环模颗粒机机身）/ `crimson`（工业红 #C8102E，取自饲料机/粉碎机机身）/ `paper`（冷调浅灰白 #F4F7F8）/ `ink` / `line` / `sand`，定义于 `globals.css` `@theme`（shadcn 令牌同步映射）。
 - 字体：`font-display`=Oswald（标题，大写工业感），`font-sans`=Inter（正文），中文回退 Noto Sans SC。
 - 切角工业风：按钮/卡片用 `clip-corner` 工具类；禁止圆角气泡、科技蓝、紫色渐变。
 - 动效：滚动入场用 `<Reveal>`，位移+透明度，禁用缩放弹跳。
