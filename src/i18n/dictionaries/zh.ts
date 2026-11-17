@@ -19,8 +19,8 @@ export const zh: Dictionary = {
     openMenu: '打开菜单',
     closeMenu: '关闭菜单',
     languageLabel: '语言',
-    topEmail: 'sales@xinkeheavy.com',
-    topPhone: '+86-371-0000-0000',
+    topEmail: 'llcz2025@gmail.com',
+    topPhone: '+86 189 3785 0121',
   },
   hero: {
     slides: [
@@ -606,11 +606,11 @@ export const zh: Dictionary = {
     heading: '获取免费咨询',
     description: '留下您的联系方式，我们的团队将与您沟通物料、产能与项目需求。',
     phoneLabel: '电话',
-    phone: '+86-371-0000-0000',
+    phone: '+86 189 3785 0121',
     emailLabel: '邮箱',
-    email: 'sales@xinkeheavy.com',
+    email: 'llcz2025@gmail.com',
     whatsappLabel: 'WhatsApp',
-    whatsapp: '+86-138-0000-0000',
+    whatsapp: '+86 189 3785 0121',
   },
   form: {
     name: '您的姓名',

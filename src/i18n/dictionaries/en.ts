@@ -17,8 +17,8 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     languageLabel: 'Language',
-    topEmail: 'sales@xinkeheavy.com',
-    topPhone: '+86-371-0000-0000',
+    topEmail: 'llcz2025@gmail.com',
+    topPhone: '+86 189 3785 0121',
   },
   hero: {
     slides: [
@@ -618,11 +618,11 @@ export const en = {
     description:
       'Leave your contact details and our team will get in touch to discuss your material, capacity and project requirements.',
     phoneLabel: 'Telephone',
-    phone: '+86-371-0000-0000',
+    phone: '+86 189 3785 0121',
     emailLabel: 'Email',
-    email: 'sales@xinkeheavy.com',
+    email: 'llcz2025@gmail.com',
     whatsappLabel: 'WhatsApp',
-    whatsapp: '+86-138-0000-0000',
+    whatsapp: '+86 189 3785 0121',
   },
   form: {
     name: 'Your Name',

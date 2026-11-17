@@ -19,8 +19,8 @@ export const ru: Dictionary = {
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
     languageLabel: 'Язык',
-    topEmail: 'sales@xinkeheavy.com',
-    topPhone: '+86-371-0000-0000',
+    topEmail: 'llcz2025@gmail.com',
+    topPhone: '+86 189 3785 0121',
   },
   hero: {
     slides: [
@@ -620,11 +620,11 @@ export const ru: Dictionary = {
     description:
       'Оставьте свои контактные данные, и наша команда свяжется с вами, чтобы обсудить сырье, производительность и требования проекта.',
     phoneLabel: 'Телефон',
-    phone: '+86-371-0000-0000',
+    phone: '+86 189 3785 0121',
     emailLabel: 'Эл. почта',
-    email: 'sales@xinkeheavy.com',
+    email: 'llcz2025@gmail.com',
     whatsappLabel: 'WhatsApp',
-    whatsapp: '+86-138-0000-0000',
+    whatsapp: '+86 189 3785 0121',
   },
   form: {
     name: 'Ваше имя',
