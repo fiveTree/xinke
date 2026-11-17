@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ExternalLink, LayoutDashboard, LogOut, Mail, Menu, Package, X } from 'lucide-react';
 
@@ -13,13 +13,12 @@ const NAV_ITEMS = [
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   async function handleLogout() {
     await fetch('/api/admin/logout', { method: 'POST' });
-    router.push('/admin/login');
-    router.refresh();
+    // 登出后整页跳转，避免客户端路由缓存残留已登录内容
+    window.location.assign('/admin/login');
   }
 
   const nav = (

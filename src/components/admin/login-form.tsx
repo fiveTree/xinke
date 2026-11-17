@@ -1,10 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export function LoginForm() {
-  const router = useRouter();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -23,13 +21,14 @@ export function LoginForm() {
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
         setError(data.error || '登录失败');
+        setLoading(false);
         return;
       }
-      router.push('/admin');
-      router.refresh();
+      // 登录成功后做整页跳转：确保浏览器携带新签发的会话 Cookie 重新请求，
+      // 并绕过客户端路由缓存中可能残留的未登录跳转结果
+      window.location.assign('/admin');
     } catch {
       setError('网络错误，请重试');
-    } finally {
       setLoading(false);
     }
   }

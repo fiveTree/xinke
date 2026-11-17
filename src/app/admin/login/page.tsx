@@ -1,9 +1,17 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { LoginForm } from '@/components/admin/login-form';
+import { ADMIN_COOKIE, verifySessionToken } from '@/lib/admin-auth';
 
 export const metadata: Metadata = { title: '登录 - 管理后台' };
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage() {
+  // 已登录用户访问登录页直接进入后台
+  const cookieStore = await cookies();
+  if (verifySessionToken(cookieStore.get(ADMIN_COOKIE)?.value)) {
+    redirect('/admin');
+  }
   return (
     <div className="flex min-h-screen items-center justify-center bg-ocean-deep px-4">
       <div className="w-full max-w-sm">
