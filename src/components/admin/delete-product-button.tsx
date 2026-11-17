@@ -30,7 +30,7 @@ export function DeleteProductButton({ id, name }: { id: string; name: string }) 
       type="button"
       onClick={handleDelete}
       disabled={deleting}
-      className="text-xs font-semibold text-crimson hover:underline disabled:opacity-50"
+      className="text-xs font-semibold text-red-600 hover:underline disabled:opacity-50"
     >
       {deleting ? '删除中…' : '删除'}
     </button>

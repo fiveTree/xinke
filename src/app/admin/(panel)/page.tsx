@@ -41,7 +41,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-ocean uppercase">仪表盘</h1>
+      <h1 className="font-display text-2xl font-bold text-pine uppercase">仪表盘</h1>
       <p className="mt-1 text-sm text-ink/60">欢迎回来，这里是网站数据概览。</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -49,13 +49,13 @@ export default async function AdminDashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="group border-t-2 border-crimson bg-white p-5 transition-shadow hover:shadow-lg hover:shadow-ocean/10"
+            className="group border-t-2 border-pine bg-white p-5 transition-shadow hover:shadow-lg hover:shadow-pine/10"
           >
             <div className="flex items-center justify-between">
-              <stat.icon className="size-5 text-ocean/60" />
-              <ArrowRight className="size-4 text-ink/30 transition-transform group-hover:translate-x-1 group-hover:text-crimson" />
+              <stat.icon className="size-5 text-pine/60" />
+              <ArrowRight className="size-4 text-ink/30 transition-transform group-hover:translate-x-1 group-hover:text-pine" />
             </div>
-            <p className="mt-4 font-display text-4xl font-bold text-ocean">{stat.value}</p>
+            <p className="mt-4 font-display text-4xl font-bold text-pine">{stat.value}</p>
             <p className="mt-1 text-xs font-semibold tracking-widest text-ink/50 uppercase">{stat.label}</p>
           </Link>
         ))}
@@ -63,8 +63,8 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-8 bg-white">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-base font-semibold text-ocean uppercase">最新询盘</h2>
-          <Link href="/admin/inquiries" className="text-xs font-semibold text-crimson hover:underline">
+          <h2 className="font-display text-base font-semibold text-pine uppercase">最新询盘</h2>
+          <Link href="/admin/inquiries" className="text-xs font-semibold text-pine hover:underline">
             查看全部
           </Link>
         </div>
@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
             {recent.map((item) => (
               <li key={item.id} className="flex items-start gap-4 px-5 py-4">
                 <span
-                  className={`mt-1.5 size-2 shrink-0 rounded-full ${item.is_read ? 'bg-line' : 'bg-crimson'}`}
+                  className={`mt-1.5 size-2 shrink-0 rounded-full ${item.is_read ? 'bg-line' : 'bg-amber'}`}
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-ink">

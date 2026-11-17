@@ -5,16 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Brand tokens — 源自新颗重工机器配色：青蓝（环模颗粒机）+ 工业红（饲料机） */
-  --color-ocean: #0b4a57;
-  --color-ocean-deep: #06333d;
-  --color-ocean-light: #156a7a;
-  --color-crimson: #c8102e;
-  --color-crimson-dark: #9e0c25;
-  --color-paper: #f4f7f8;
-  --color-ink: #152429;
-  --color-sand: #e6edee;
-  --color-line: #d8e2e4;
+  /* Brand tokens — 源自新颗重工 Logo：松林绿（Logo 底色 #18614D）+ 琥珀金（收获/农机质感） */
+  --color-pine: #18614d;
+  --color-pine-deep: #0d3b2c;
+  --color-pine-light: #21785a;
+  --color-amber: #e8a319;
+  --color-amber-dark: #b97e0f;
+  --color-paper: #f4f7f3;
+  --color-ink: #17211b;
+  --color-sand: #e6ede5;
+  --color-line: #d9e2da;
 
   /* shadcn tokens mapped to brand */
   --color-background: var(--background);
@@ -67,71 +67,71 @@
 
 :root {
   --radius: 0.25rem;
-  --background: #f4f7f8;
-  --foreground: #152429;
+  --background: #f4f7f3;
+  --foreground: #17211b;
   --card: #ffffff;
-  --card-foreground: #152429;
+  --card-foreground: #17211b;
   --popover: #ffffff;
-  --popover-foreground: #152429;
-  --primary: #0b4a57;
-  --primary-foreground: #f4f7f8;
-  --secondary: #e6edee;
-  --secondary-foreground: #0b4a57;
-  --muted: #e6edee;
-  --muted-foreground: #4f5f63;
-  --accent: #c8102e;
-  --accent-foreground: #ffffff;
+  --popover-foreground: #17211b;
+  --primary: #18614d;
+  --primary-foreground: #f4f7f3;
+  --secondary: #e6ede5;
+  --secondary-foreground: #18614d;
+  --muted: #e6ede5;
+  --muted-foreground: #51604f;
+  --accent: #e8a319;
+  --accent-foreground: #17211b;
   --destructive: #b3402e;
-  --border: #d8e2e4;
-  --input: #d8e2e4;
-  --ring: #c8102e;
-  --chart-1: #c8102e;
-  --chart-2: #0b4a57;
-  --chart-3: #156a7a;
-  --chart-4: #9e0c25;
-  --chart-5: #4f5f63;
-  --sidebar: #f4f7f8;
-  --sidebar-foreground: #152429;
-  --sidebar-primary: #0b4a57;
-  --sidebar-primary-foreground: #f4f7f8;
-  --sidebar-accent: #e6edee;
-  --sidebar-accent-foreground: #0b4a57;
-  --sidebar-border: #d8e2e4;
-  --sidebar-ring: #c8102e;
+  --border: #d9e2da;
+  --input: #d9e2da;
+  --ring: #e8a319;
+  --chart-1: #e8a319;
+  --chart-2: #18614d;
+  --chart-3: #21785a;
+  --chart-4: #b97e0f;
+  --chart-5: #51604f;
+  --sidebar: #f4f7f3;
+  --sidebar-foreground: #17211b;
+  --sidebar-primary: #18614d;
+  --sidebar-primary-foreground: #f4f7f3;
+  --sidebar-accent: #e6ede5;
+  --sidebar-accent-foreground: #18614d;
+  --sidebar-border: #d9e2da;
+  --sidebar-ring: #e8a319;
 }
 
 .dark {
-  --background: #06333d;
-  --foreground: #f4f7f8;
-  --card: #0b4a57;
-  --card-foreground: #f4f7f8;
-  --popover: #0b4a57;
-  --popover-foreground: #f4f7f8;
-  --primary: #f4f7f8;
-  --primary-foreground: #0b4a57;
-  --secondary: #156a7a;
-  --secondary-foreground: #f4f7f8;
-  --muted: #156a7a;
-  --muted-foreground: #a8bcc0;
-  --accent: #c8102e;
-  --accent-foreground: #ffffff;
+  --background: #0d3b2c;
+  --foreground: #f4f7f3;
+  --card: #18614d;
+  --card-foreground: #f4f7f3;
+  --popover: #18614d;
+  --popover-foreground: #f4f7f3;
+  --primary: #f4f7f3;
+  --primary-foreground: #18614d;
+  --secondary: #21785a;
+  --secondary-foreground: #f4f7f3;
+  --muted: #21785a;
+  --muted-foreground: #b3c4b2;
+  --accent: #e8a319;
+  --accent-foreground: #17211b;
   --destructive: #e06c5a;
-  --border: rgb(244 247 248 / 12%);
-  --input: rgb(244 247 248 / 15%);
-  --ring: #c8102e;
-  --chart-1: #c8102e;
-  --chart-2: #6fb9c8;
-  --chart-3: #9e0c25;
-  --chart-4: #9fd4de;
-  --chart-5: #e89aa8;
-  --sidebar: #0b4a57;
-  --sidebar-foreground: #f4f7f8;
-  --sidebar-primary: #c8102e;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #156a7a;
-  --sidebar-accent-foreground: #f4f7f8;
-  --sidebar-border: rgb(244 247 248 / 12%);
-  --sidebar-ring: #c8102e;
+  --border: rgb(244 247 243 / 12%);
+  --input: rgb(244 247 243 / 15%);
+  --ring: #e8a319;
+  --chart-1: #e8a319;
+  --chart-2: #6fc89a;
+  --chart-3: #b97e0f;
+  --chart-4: #9fdabe;
+  --chart-5: #e8d69a;
+  --sidebar: #18614d;
+  --sidebar-foreground: #f4f7f3;
+  --sidebar-primary: #e8a319;
+  --sidebar-primary-foreground: #17211b;
+  --sidebar-accent: #21785a;
+  --sidebar-accent-foreground: #f4f7f3;
+  --sidebar-border: rgb(244 247 243 / 12%);
+  --sidebar-ring: #e8a319;
 }
 
 @layer base {

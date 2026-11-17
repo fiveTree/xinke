@@ -38,7 +38,7 @@ export function SectionHeading({
           <p
             className={cn(
               'font-display text-sm font-semibold tracking-[0.25em] uppercase',
-              'text-crimson',
+              'text-amber-dark',
             )}
           >
             {eyebrow}
@@ -46,7 +46,7 @@ export function SectionHeading({
           <h2
             className={cn(
               'mt-3 font-display text-3xl leading-tight font-semibold uppercase sm:text-4xl lg:text-[2.75rem]',
-              dark ? 'text-white' : 'text-ocean',
+              dark ? 'text-white' : 'text-pine',
             )}
           >
             {heading}
@@ -65,7 +65,7 @@ export function SectionHeading({
         {cta && (
           <Link
             href={cta.href}
-            className="inline-flex h-11 shrink-0 items-center border-2 border-crimson px-6 font-display text-sm font-semibold tracking-widest text-crimson uppercase transition-colors hover:bg-crimson hover:text-white"
+            className="inline-flex h-11 shrink-0 items-center border-2 border-amber-dark px-6 font-display text-sm font-semibold tracking-widest text-amber-dark uppercase transition-colors hover:bg-amber hover:border-amber hover:text-pine-deep"
           >
             {cta.label}
           </Link>

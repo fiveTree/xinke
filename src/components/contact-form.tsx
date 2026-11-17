@@ -57,7 +57,7 @@ export function ContactForm({ dict }: { dict: FormDict }) {
   if (status === 'success') {
     return (
       <div className="flex min-h-72 flex-col items-center justify-center border border-line bg-white p-8 text-center">
-        <span className="flex size-14 items-center justify-center bg-ocean text-white clip-corner">
+        <span className="flex size-14 items-center justify-center bg-pine text-white clip-corner">
           <Send className="size-6" />
         </span>
         <p className="mt-5 max-w-md text-base leading-relaxed text-ink">
@@ -131,7 +131,7 @@ export function ContactForm({ dict }: { dict: FormDict }) {
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 bg-crimson px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 bg-amber px-7 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === 'submitting' ? (
           <>

@@ -13,11 +13,11 @@ export default async function AdminLoginPage() {
     redirect('/admin');
   }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ocean-deep px-4">
+    <div className="flex min-h-screen items-center justify-center bg-pine-deep px-4">
       <div className="w-full max-w-sm">
-        <div className="border-t-4 border-crimson bg-white p-8 shadow-2xl">
+        <div className="border-t-4 border-amber bg-white p-8 shadow-2xl">
           <div className="mb-8 text-center">
-            <p className="font-display text-2xl font-bold tracking-wide text-ocean uppercase">
+            <p className="font-display text-2xl font-bold tracking-wide text-pine uppercase">
               新颗重工
             </p>
             <p className="mt-1 text-xs tracking-[0.3em] text-ink/50 uppercase">管理后台</p>

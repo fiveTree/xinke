@@ -46,7 +46,7 @@ export function LoginForm() {
           onChange={(e) => setUsername(e.target.value)}
           required
           autoComplete="username"
-          className="h-11 w-full border border-line bg-paper px-3 text-sm outline-none transition-colors focus:border-ocean"
+          className="h-11 w-full border border-line bg-paper px-3 text-sm outline-none transition-colors focus:border-pine"
           placeholder="请输入账号"
         />
       </div>
@@ -61,19 +61,19 @@ export function LoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           autoComplete="current-password"
-          className="h-11 w-full border border-line bg-paper px-3 text-sm outline-none transition-colors focus:border-ocean"
+          className="h-11 w-full border border-line bg-paper px-3 text-sm outline-none transition-colors focus:border-pine"
           placeholder="请输入密码"
         />
       </div>
       {error && (
-        <p className="border border-crimson/30 bg-crimson/5 px-3 py-2 text-xs font-medium text-crimson">
+        <p className="border border-red-600/30 bg-red-600/5 px-3 py-2 text-xs font-medium text-red-700">
           {error}
         </p>
       )}
       <button
         type="submit"
         disabled={loading}
-        className="h-11 w-full bg-crimson font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark disabled:opacity-60"
+        className="h-11 w-full bg-pine font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-pine-deep disabled:opacity-60"
       >
         {loading ? '登录中…' : '登 录'}
       </button>

@@ -55,7 +55,7 @@ export default async function ContactPage({
             {contactItems.map((item, i) => (
               <Reveal key={item.label} delay={i * 80}>
                 <div className="flex items-center gap-4 border border-line bg-white p-5">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-ocean text-white clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-pine text-white clip-corner">
                     <item.icon className="size-5" />
                   </span>
                   <div className="min-w-0">
@@ -65,12 +65,12 @@ export default async function ContactPage({
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="mt-0.5 block truncate font-display text-lg font-semibold text-ocean transition-colors hover:text-crimson"
+                        className="mt-0.5 block truncate font-display text-lg font-semibold text-pine transition-colors hover:text-amber-dark"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="mt-0.5 font-display text-lg font-semibold text-ocean">
+                      <p className="mt-0.5 font-display text-lg font-semibold text-pine">
                         {item.value}
                       </p>
                     )}
@@ -82,8 +82,8 @@ export default async function ContactPage({
 
           {/* Form */}
           <Reveal className="lg:col-span-3" delay={120}>
-            <div className="border-t-2 border-crimson bg-white p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-ocean uppercase">
+            <div className="border-t-2 border-amber bg-white p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-semibold text-pine uppercase">
                 {dict.contactPage.formTitle}
               </h2>
               <div className="mt-6">

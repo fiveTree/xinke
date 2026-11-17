@@ -100,7 +100,8 @@ src/
 
 ### 设计规范（详见 DESIGN.md）
 
-- 品牌色：`ocean`（深海青蓝 #0B4A57，取自环模颗粒机机身）/ `crimson`（工业红 #C8102E，取自饲料机/粉碎机机身）/ `paper`（冷调浅灰白 #F4F7F8）/ `ink` / `line` / `sand`，定义于 `globals.css` `@theme`（shadcn 令牌同步映射）。
+- 品牌色：`pine`（松绿 #18614D，取自品牌 Logo 底色）/ `amber`（琥珀金 #E8A319，丰收金，强调色）/ `paper`（冷调浅灰白 #F4F7F3）/ `ink` / `line` / `sand`，定义于 `globals.css` `@theme`（shadcn 令牌同步映射）。浅色底强调文字用 `amber-dark`（#B97E0F），主 CTA 为 `bg-amber text-pine-deep`，删除/错误语义保留 red-600/700。
+- 品牌标识：Logo 源图为深绿底白 K 徽章，`public/logo-mark.png`（透明底白标）用于页头/页脚，`public/logo.png` 兼作 favicon（`src/app/icon.png`）；文字标 `XINKE` 中 `KE` 用 amber 点亮。
 - 字体：`font-display`=Oswald（标题，大写工业感），`font-sans`=Inter（正文），中文回退 Noto Sans SC。
 - 切角工业风：按钮/卡片用 `clip-corner` 工具类；禁止圆角气泡、科技蓝、紫色渐变。
 - 动效：滚动入场用 `<Reveal>`，位移+透明度，禁用缩放弹跳。

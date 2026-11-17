@@ -29,7 +29,7 @@ export default async function AboutPage({
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div>
             <Reveal>
-              <h2 className="font-display text-3xl leading-tight font-semibold text-ocean uppercase sm:text-4xl">
+              <h2 className="font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
                 {dict.about.heading}
               </h2>
             </Reveal>
@@ -42,7 +42,7 @@ export default async function AboutPage({
               <div className="mt-8 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
                 {dict.about.stats.map((stat) => (
                   <div key={stat.label} className="bg-white px-4 py-5">
-                    <p className="font-display text-3xl font-bold text-crimson">
+                    <p className="font-display text-3xl font-bold text-amber-dark">
                       {stat.value}
                     </p>
                     <p className="mt-1 text-xs leading-snug text-ink/60">
@@ -72,11 +72,11 @@ export default async function AboutPage({
       <section className="bg-sand py-14 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
-            <div className="h-full border-t-2 border-crimson bg-white p-8">
-              <span className="flex size-12 items-center justify-center bg-ocean text-white clip-corner">
+            <div className="h-full border-t-2 border-amber bg-white p-8">
+              <span className="flex size-12 items-center justify-center bg-pine text-white clip-corner">
                 <Factory className="size-6" />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-semibold text-ocean uppercase">
+              <h2 className="mt-5 font-display text-2xl font-semibold text-pine uppercase">
                 {dict.aboutPage.manufacturingTitle}
               </h2>
               <p className="mt-3 leading-relaxed text-ink/70">
@@ -85,11 +85,11 @@ export default async function AboutPage({
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <div className="h-full border-t-2 border-crimson bg-white p-6 sm:p-8">
-              <span className="flex size-12 items-center justify-center bg-ocean text-white clip-corner">
+            <div className="h-full border-t-2 border-amber bg-white p-6 sm:p-8">
+              <span className="flex size-12 items-center justify-center bg-pine text-white clip-corner">
                 <Target className="size-6" />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-semibold text-ocean uppercase">
+              <h2 className="mt-5 font-display text-2xl font-semibold text-pine uppercase">
                 {dict.aboutPage.missionTitle}
               </h2>
               <p className="mt-3 leading-relaxed text-ink/70">
@@ -104,7 +104,7 @@ export default async function AboutPage({
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="text-center font-display text-3xl font-semibold text-ocean uppercase sm:text-4xl">
+            <h2 className="text-center font-display text-3xl font-semibold text-pine uppercase sm:text-4xl">
               {dict.aboutPage.historyTitle}
             </h2>
           </Reveal>
@@ -112,8 +112,8 @@ export default async function AboutPage({
             {dict.aboutPage.history.map((milestone, i) => (
               <Reveal key={milestone.year} delay={i * 80}>
                 <li className="relative">
-                  <span className="absolute top-1 -left-[41px] flex size-5 items-center justify-center bg-crimson clip-corner sm:-left-11" />
-                  <p className="font-display text-2xl font-bold text-crimson">
+                  <span className="absolute top-1 -left-[41px] flex size-5 items-center justify-center bg-amber clip-corner sm:-left-11" />
+                  <p className="font-display text-2xl font-bold text-amber-dark">
                     {milestone.year}
                   </p>
                   <p className="mt-1 leading-relaxed text-ink/70">

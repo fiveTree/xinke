@@ -38,7 +38,7 @@ export function LanguageSwitcher({ lang }: { lang: Locale }) {
               className="flex w-full items-center justify-between"
             >
               {localeNames[locale]}
-              {locale === lang && <Check className="size-4 text-crimson" />}
+              {locale === lang && <Check className="size-4 text-amber-dark" />}
             </Link>
           </DropdownMenuItem>
         ))}

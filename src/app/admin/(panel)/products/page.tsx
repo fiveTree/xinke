@@ -46,14 +46,14 @@ export default async function AdminProductsPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-ocean uppercase">产品管理</h1>
+          <h1 className="font-display text-2xl font-bold text-pine uppercase">产品管理</h1>
           <p className="mt-1 text-sm text-ink/60">
             共 {products.length} 个产品，修改后前台实时生效。
           </p>
         </div>
         <Link
           href="/admin/products/new"
-          className="inline-flex h-10 items-center gap-2 bg-crimson px-5 font-display text-xs font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark"
+          className="inline-flex h-10 items-center gap-2 bg-pine px-5 font-display text-xs font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-pine-deep"
         >
           <Plus className="size-4" />
           新增产品
@@ -63,7 +63,7 @@ export default async function AdminProductsPage() {
       <div className="mt-6 space-y-8">
         {grouped.map((group) => (
           <section key={group.id}>
-            <h2 className="border-l-4 border-crimson pl-3 font-display text-base font-semibold text-ocean uppercase">
+            <h2 className="border-l-4 border-amber pl-3 font-display text-base font-semibold text-pine uppercase">
               {group.name}
               <span className="ml-2 text-xs font-normal text-ink/40">({group.items.length})</span>
             </h2>
@@ -96,7 +96,7 @@ export default async function AdminProductsPage() {
                           <div className="flex items-center justify-end gap-3">
                             <Link
                               href={`/admin/products/${p.id}`}
-                              className="text-xs font-semibold text-ocean hover:underline"
+                              className="text-xs font-semibold text-pine hover:underline"
                             >
                               编辑
                             </Link>

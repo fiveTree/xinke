@@ -16,7 +16,7 @@ export default async function AdminInquiriesPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-ocean uppercase">询盘管理</h1>
+      <h1 className="font-display text-2xl font-bold text-pine uppercase">询盘管理</h1>
       <p className="mt-1 text-sm text-ink/60">
         共 {inquiries.length} 条询盘，{unread} 条未读。
       </p>

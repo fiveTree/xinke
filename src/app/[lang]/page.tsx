@@ -35,14 +35,14 @@ export default async function HomePage({
       <HeroSlider slides={dict.hero.slides} />
 
       {/* Strengths */}
-      <section className="bg-ocean">
+      <section className="bg-pine">
         <div className="mx-auto grid max-w-7xl gap-px overflow-hidden px-4 py-12 sm:px-6 lg:grid-cols-3 lg:gap-8 lg:px-8 lg:py-16">
           {dict.strengths.items.map((item, i) => {
             const Icon = strengthIcons[i % strengthIcons.length];
             return (
               <Reveal key={item.title} delay={i * 120}>
                 <div className="flex h-full gap-4 border border-white/10 bg-white/[0.03] p-6 lg:p-8">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-crimson/15 text-crimson clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
                     <Icon className="size-6" />
                   </span>
                   <div>
@@ -74,7 +74,7 @@ export default async function HomePage({
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -right-3 -bottom-3 hidden bg-crimson px-6 py-4 text-white clip-corner sm:block">
+              <div className="absolute -right-3 -bottom-3 hidden bg-amber px-6 py-4 text-pine-deep clip-corner sm:block">
                 <p className="font-display text-3xl font-bold">{dict.about.stats[0].value}</p>
                 <p className="text-xs tracking-widest uppercase">{dict.about.stats[0].label}</p>
               </div>
@@ -82,10 +82,10 @@ export default async function HomePage({
           </Reveal>
           <div>
             <Reveal>
-              <p className="font-display text-sm font-semibold tracking-[0.25em] text-crimson uppercase">
+              <p className="font-display text-sm font-semibold tracking-[0.25em] text-amber-dark uppercase">
                 {dict.about.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-ocean uppercase sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
                 {dict.about.heading}
               </h2>
             </Reveal>
@@ -98,7 +98,7 @@ export default async function HomePage({
               <div className="mt-8 grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
                 {dict.about.stats.map((stat) => (
                   <div key={stat.label} className="bg-white px-4 py-5">
-                    <p className="font-display text-3xl font-bold text-crimson">
+                    <p className="font-display text-3xl font-bold text-amber-dark">
                       {stat.value}
                     </p>
                     <p className="mt-1 text-xs leading-snug text-ink/60">
@@ -111,7 +111,7 @@ export default async function HomePage({
             <Reveal>
               <Link
                 href={`/${lang}/about`}
-                className="mt-8 inline-flex h-12 items-center gap-2 bg-ocean px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-ocean-light"
+                className="mt-8 inline-flex h-12 items-center gap-2 bg-pine px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-pine-light"
               >
                 {dict.about.cta}
                 <ArrowRight className="size-4" />
@@ -126,10 +126,10 @@ export default async function HomePage({
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="order-2 lg:order-1">
             <Reveal>
-              <p className="font-display text-sm font-semibold tracking-[0.25em] text-crimson uppercase">
+              <p className="font-display text-sm font-semibold tracking-[0.25em] text-amber-dark uppercase">
                 {dict.hotProduct.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-ocean uppercase sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
                 {dict.hotProduct.title}
               </h2>
               <p className="mt-5 leading-relaxed text-ink/70">
@@ -140,7 +140,7 @@ export default async function HomePage({
               {dict.hotProduct.features.map((feature, i) => (
                 <Reveal key={feature} delay={i * 80}>
                   <li className="flex items-start gap-3 text-sm text-ink/80 sm:text-base">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-crimson" />
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-amber-dark" />
                     {feature}
                   </li>
                 </Reveal>
@@ -149,7 +149,7 @@ export default async function HomePage({
             <Reveal>
               <Link
                 href={`/${lang}/products/bio-850`}
-                className="mt-8 inline-flex h-12 items-center gap-2 bg-crimson px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark"
+                className="mt-8 inline-flex h-12 items-center gap-2 bg-amber px-7 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
               >
                 {dict.hotProduct.cta}
                 <ArrowRight className="size-4" />
@@ -165,7 +165,7 @@ export default async function HomePage({
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <span className="absolute top-4 left-4 bg-crimson px-3 py-1 font-display text-xs font-semibold tracking-widest text-white uppercase">
+              <span className="absolute top-4 left-4 bg-amber px-3 py-1 font-display text-xs font-semibold tracking-widest text-pine-deep uppercase">
                 {dict.hotProduct.eyebrow}
               </span>
             </div>
@@ -188,7 +188,7 @@ export default async function HomePage({
               <Reveal key={category.id} delay={(i % 4) * 100}>
                 <Link
                   href={`/${lang}/products#${category.id}`}
-                  className="group flex h-full flex-col border-t-2 border-crimson bg-white transition-shadow hover:shadow-xl hover:shadow-ocean/10"
+                  className="group flex h-full flex-col border-t-2 border-amber bg-white transition-shadow hover:shadow-xl hover:shadow-pine/10"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -201,13 +201,13 @@ export default async function HomePage({
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-lg leading-snug font-semibold text-ocean uppercase transition-colors group-hover:text-crimson">
+                    <h3 className="font-display text-lg leading-snug font-semibold text-pine uppercase transition-colors group-hover:text-amber-dark">
                       {category.name}
                     </h3>
                     <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/60">
                       {category.desc}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-dark">
                       {dict.products.readMore}
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
@@ -220,7 +220,7 @@ export default async function HomePage({
       </section>
 
       {/* Solutions / materials */}
-      <section className="bg-ocean py-16 lg:py-24">
+      <section className="bg-pine py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dict.solutions.eyebrow}
@@ -245,7 +245,7 @@ export default async function HomePage({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep/95 via-ocean-deep/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-pine-deep/95 via-pine-deep/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-display text-lg font-semibold text-white uppercase">
                       {material.name}
@@ -253,7 +253,7 @@ export default async function HomePage({
                     <p className="mt-1.5 line-clamp-2 text-sm text-white/70">
                       {material.description}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-crimson uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-amber uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       {dict.solutions.readMore}
                       <ArrowRight className="size-3.5" />
                     </span>
@@ -282,10 +282,10 @@ export default async function HomePage({
           </Reveal>
           <div>
             <Reveal>
-              <p className="font-display text-sm font-semibold tracking-[0.25em] text-crimson uppercase">
+              <p className="font-display text-sm font-semibold tracking-[0.25em] text-amber-dark uppercase">
                 {dict.tech.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-ocean uppercase sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
                 {dict.tech.heading}
               </h2>
             </Reveal>
@@ -293,7 +293,7 @@ export default async function HomePage({
               {dict.tech.points.map((point, i) => (
                 <Reveal key={point.slice(0, 32)} delay={i * 100}>
                   <li className="flex items-start gap-3 text-sm leading-relaxed text-ink/75 sm:text-base">
-                    <Award className="mt-1 size-5 shrink-0 text-crimson" />
+                    <Award className="mt-1 size-5 shrink-0 text-amber-dark" />
                     {point}
                   </li>
                 </Reveal>
@@ -325,7 +325,7 @@ export default async function HomePage({
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="absolute top-4 left-4 bg-ocean px-2.5 py-1 text-xs font-semibold tracking-wider text-white uppercase">
+                    <span className="absolute top-4 left-4 bg-pine px-2.5 py-1 text-xs font-semibold tracking-wider text-white uppercase">
                       {item.category}
                     </span>
                   </div>
@@ -333,12 +333,12 @@ export default async function HomePage({
                     <time className="text-xs font-medium tracking-wider text-ink/50 uppercase">
                       {item.date}
                     </time>
-                    <h3 className="mt-2 line-clamp-3 font-display text-lg leading-snug font-semibold text-ocean transition-colors group-hover:text-crimson">
+                    <h3 className="mt-2 line-clamp-3 font-display text-lg leading-snug font-semibold text-pine transition-colors group-hover:text-amber-dark">
                       <Link href={`/${lang}/news`}>{item.title}</Link>
                     </h3>
                     <Link
                       href={`/${lang}/news`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson"
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-dark"
                     >
                       {dict.news.readMore}
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -352,7 +352,7 @@ export default async function HomePage({
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-ocean-deep py-16 lg:py-24">
+      <section className="bg-pine-deep py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
           <div className="lg:col-span-2">
             <Reveal>
@@ -366,7 +366,7 @@ export default async function HomePage({
             <div className="mt-8 space-y-5">
               <Reveal delay={80}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-crimson/15 text-crimson clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
                     <Phone className="size-5" />
                   </span>
                   <div>
@@ -375,7 +375,7 @@ export default async function HomePage({
                     </p>
                     <a
                       href={`tel:${dict.contactCta.phone.replace(/[^+\d]/g, '')}`}
-                      className="font-display text-lg font-semibold text-white transition-colors hover:text-crimson"
+                      className="font-display text-lg font-semibold text-white transition-colors hover:text-amber"
                     >
                       {dict.contactCta.phone}
                     </a>
@@ -384,7 +384,7 @@ export default async function HomePage({
               </Reveal>
               <Reveal delay={160}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-crimson/15 text-crimson clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
                     <Mail className="size-5" />
                   </span>
                   <div>
@@ -393,7 +393,7 @@ export default async function HomePage({
                     </p>
                     <a
                       href={`mailto:${dict.contactCta.email}`}
-                      className="font-display text-lg font-semibold text-white transition-colors hover:text-crimson"
+                      className="font-display text-lg font-semibold text-white transition-colors hover:text-amber"
                     >
                       {dict.contactCta.email}
                     </a>
@@ -402,7 +402,7 @@ export default async function HomePage({
               </Reveal>
               <Reveal delay={240}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-crimson/15 text-crimson clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
                     <MessageSquare className="size-5" />
                   </span>
                   <div>

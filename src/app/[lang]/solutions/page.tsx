@@ -37,17 +37,17 @@ export default async function SolutionsPage({
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {dict.solutions.process.steps.map((step, i) => (
               <Reveal key={step.name} delay={(i % 3) * 100}>
-                <li className="group relative h-full border border-line bg-white p-6 transition-colors hover:border-crimson">
-                  <span className="font-display text-5xl leading-none font-bold text-sand transition-colors group-hover:text-crimson/30">
+                <li className="group relative h-full border border-line bg-white p-6 transition-colors hover:border-amber">
+                  <span className="font-display text-5xl leading-none font-bold text-sand transition-colors group-hover:text-amber/40">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-ocean uppercase">
+                  <h3 className="mt-4 font-display text-xl font-semibold text-pine uppercase">
                     {step.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink/60">
                     {step.description}
                   </p>
-                  <span className="absolute top-0 left-0 h-0.5 w-10 bg-crimson" />
+                  <span className="absolute top-0 left-0 h-0.5 w-10 bg-amber" />
                 </li>
               </Reveal>
             ))}
@@ -56,7 +56,7 @@ export default async function SolutionsPage({
       </section>
 
       {/* Materials */}
-      <section className="bg-ocean py-14 lg:py-20">
+      <section className="bg-pine py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dict.solutions.eyebrow}
@@ -75,7 +75,7 @@ export default async function SolutionsPage({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep/95 via-ocean-deep/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-pine-deep/95 via-pine-deep/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-display text-lg font-semibold text-white uppercase">
                       {material.name}
@@ -91,7 +91,7 @@ export default async function SolutionsPage({
           <Reveal className="mt-10 text-center">
             <Link
               href={`/${lang}/contact`}
-              className="inline-flex h-12 items-center gap-2 bg-crimson px-8 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark"
+              className="inline-flex h-12 items-center gap-2 bg-amber px-8 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
             >
               {dict.contactPage.formTitle}
               <ArrowRight className="size-4" />

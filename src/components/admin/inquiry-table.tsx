@@ -58,7 +58,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
   }
 
   return (
-    <div className="divide-y divide-line border-t-2 border-crimson bg-white">
+    <div className="divide-y divide-line border-t-2 border-pine bg-white">
       {inquiries.map((item) => {
         const isOpen = expanded === item.id;
         const pending = pendingId === item.id;
@@ -70,14 +70,14 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
               className="flex w-full items-start gap-4 px-5 py-4 text-left transition-colors hover:bg-paper/60"
             >
               <span
-                className={`mt-1.5 size-2 shrink-0 rounded-full ${item.is_read ? 'bg-line' : 'bg-crimson'}`}
+                className={`mt-1.5 size-2 shrink-0 rounded-full ${item.is_read ? 'bg-line' : 'bg-amber'}`}
               />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <p className="text-sm font-semibold text-ink">{item.name}</p>
                   {item.country && <span className="text-xs text-ink/50">{item.country}</span>}
                   {!item.is_read && (
-                    <span className="bg-crimson/10 px-1.5 py-0.5 text-[10px] font-bold text-crimson uppercase">
+                    <span className="bg-amber/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-dark uppercase">
                       新
                     </span>
                   )}
@@ -100,7 +100,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                   <div>
                     <dt className="text-xs text-ink/50">邮箱</dt>
                     <dd>
-                      <a href={`mailto:${item.email}`} className="font-medium text-ocean hover:underline">
+                      <a href={`mailto:${item.email}`} className="font-medium text-pine hover:underline">
                         {item.email}
                       </a>
                     </dd>
@@ -121,7 +121,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                     type="button"
                     onClick={() => toggleRead(item)}
                     disabled={pending}
-                    className="inline-flex h-8 items-center gap-1.5 border border-ocean px-3 text-xs font-semibold text-ocean transition-colors hover:bg-ocean hover:text-white disabled:opacity-50"
+                    className="inline-flex h-8 items-center gap-1.5 border border-pine px-3 text-xs font-semibold text-pine transition-colors hover:bg-pine hover:text-white disabled:opacity-50"
                   >
                     {item.is_read ? <Mail className="size-3.5" /> : <MailOpen className="size-3.5" />}
                     {item.is_read ? '标记未读' : '标记已读'}
@@ -130,7 +130,7 @@ export function InquiryTable({ inquiries }: { inquiries: InquiryRow[] }) {
                     type="button"
                     onClick={() => handleDelete(item)}
                     disabled={pending}
-                    className="inline-flex h-8 items-center gap-1.5 border border-crimson px-3 text-xs font-semibold text-crimson transition-colors hover:bg-crimson hover:text-white disabled:opacity-50"
+                    className="inline-flex h-8 items-center gap-1.5 border border-pine px-3 text-xs font-semibold text-pine transition-colors hover:bg-pine hover:text-white disabled:opacity-50"
                   >
                     <Trash2 className="size-3.5" />
                     删除

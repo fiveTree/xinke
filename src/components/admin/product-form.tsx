@@ -48,9 +48,9 @@ const CATEGORY_OPTIONS = [
 ];
 
 const inputCls =
-  'h-10 w-full border border-line bg-white px-3 text-sm outline-none transition-colors focus:border-ocean';
+  'h-10 w-full border border-line bg-white px-3 text-sm outline-none transition-colors focus:border-pine';
 const textareaCls =
-  'w-full border border-line bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-ocean';
+  'w-full border border-line bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-pine';
 const labelCls = 'mb-1.5 block text-xs font-semibold tracking-wider text-ink/70 uppercase';
 
 export function ProductForm({
@@ -126,8 +126,8 @@ export function ProductForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* 基础信息 */}
-      <section className="border-t-2 border-ocean bg-white p-5">
-        <h2 className="font-display text-base font-semibold text-ocean uppercase">基础信息</h2>
+      <section className="border-t-2 border-pine bg-white p-5">
+        <h2 className="font-display text-base font-semibold text-pine uppercase">基础信息</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label className={labelCls}>Slug（URL 标识，唯一）*</label>
@@ -192,9 +192,9 @@ export function ProductForm({
       </section>
 
       {/* 多语言内容 */}
-      <section className="border-t-2 border-crimson bg-white p-5">
+      <section className="border-t-2 border-pine bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-base font-semibold text-ocean uppercase">多语言内容</h2>
+          <h2 className="font-display text-base font-semibold text-pine uppercase">多语言内容</h2>
           <div className="flex gap-1">
             {LOCALES.map(({ key, label }) => (
               <button
@@ -202,7 +202,7 @@ export function ProductForm({
                 type="button"
                 onClick={() => setActiveTab(key)}
                 className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  activeTab === key ? 'bg-ocean text-white' : 'bg-sand text-ink/60 hover:text-ocean'
+                  activeTab === key ? 'bg-pine text-white' : 'bg-sand text-ink/60 hover:text-pine'
                 }`}
               >
                 {label}
@@ -264,7 +264,7 @@ export function ProductForm({
       </section>
 
       {error && (
-        <p className="border border-crimson/30 bg-crimson/5 px-4 py-3 text-sm font-medium text-crimson">
+        <p className="border border-red-600/30 bg-red-600/5 px-4 py-3 text-sm font-medium text-red-700">
           {error}
         </p>
       )}
@@ -273,14 +273,14 @@ export function ProductForm({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex h-11 items-center bg-crimson px-8 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark disabled:opacity-60"
+          className="inline-flex h-11 items-center bg-pine px-8 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-pine-deep disabled:opacity-60"
         >
           {saving ? '保存中…' : mode === 'create' ? '创建产品' : '保存修改'}
         </button>
         <button
           type="button"
           onClick={() => router.push('/admin/products')}
-          className="inline-flex h-11 items-center border-2 border-ocean px-8 font-display text-sm font-semibold tracking-widest text-ocean uppercase transition-colors hover:bg-ocean hover:text-white"
+          className="inline-flex h-11 items-center border-2 border-pine px-8 font-display text-sm font-semibold tracking-widest text-pine uppercase transition-colors hover:bg-pine hover:text-white"
         >
           返回列表
         </button>

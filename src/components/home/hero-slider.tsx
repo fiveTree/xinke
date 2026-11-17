@@ -34,7 +34,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
 
   return (
     <section
-      className="relative h-[560px] overflow-hidden bg-ocean-deep sm:h-[600px] lg:h-[680px]"
+      className="relative h-[560px] overflow-hidden bg-pine-deep sm:h-[600px] lg:h-[680px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
@@ -62,11 +62,11 @@ export function HeroSlider({ slides }: HeroSliderProps) {
               )}
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-ocean-deep/95 via-ocean-deep/70 to-ocean-deep/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-pine-deep/95 via-pine-deep/70 to-pine-deep/20" />
 
           <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 border-l-4 border-crimson bg-white/5 px-4 py-1.5 font-display text-sm font-medium tracking-[0.2em] text-crimson uppercase backdrop-blur-sm">
+              <p className="inline-flex items-center gap-2 border-l-4 border-amber bg-white/5 px-4 py-1.5 font-display text-sm font-medium tracking-[0.2em] text-amber uppercase backdrop-blur-sm">
                 {slide.eyebrow}
               </p>
               <h1 className="mt-5 font-display text-4xl leading-[1.08] font-semibold text-white uppercase sm:text-5xl lg:text-6xl">
@@ -78,7 +78,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
                     key={point}
                     className="flex items-start gap-3 text-sm text-white/85 sm:text-base"
                   >
-                    <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-crimson" />
+                    <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-amber" />
                     {point}
                   </li>
                 ))}
@@ -86,7 +86,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
               <div className="mt-8">
                 <Link
                   href={slide.href}
-                  className="inline-flex h-12 items-center bg-crimson px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark"
+                  className="inline-flex h-12 items-center bg-amber px-7 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
                 >
                   {slide.cta}
                 </Link>
@@ -101,7 +101,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
         type="button"
         onClick={() => go(-1)}
         aria-label="Previous slide"
-        className="absolute top-1/2 left-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-colors hover:border-crimson hover:bg-crimson sm:flex"
+        className="absolute top-1/2 left-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-colors hover:border-amber-dark hover:bg-amber-dark sm:flex"
       >
         <ChevronLeft className="size-5" />
       </button>
@@ -109,7 +109,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
         type="button"
         onClick={() => go(1)}
         aria-label="Next slide"
-        className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-colors hover:border-crimson hover:bg-crimson sm:flex"
+        className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-colors hover:border-amber-dark hover:bg-amber-dark sm:flex"
       >
         <ChevronRight className="size-6" />
       </button>
@@ -124,7 +124,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
             aria-label={`Go to slide ${i + 1}`}
             className={cn(
               'h-1 transition-all duration-500',
-              i === index ? 'w-10 bg-crimson' : 'w-5 bg-white/40 hover:bg-white/70',
+              i === index ? 'w-10 bg-amber' : 'w-5 bg-white/40 hover:bg-white/70',
             )}
           />
         ))}

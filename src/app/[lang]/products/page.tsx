@@ -37,7 +37,7 @@ export default async function ProductsPage({
               <Link
                 key={cat.id}
                 href={`/${lang}/products#${cat.id}`}
-                className="flex shrink-0 items-center border-b-2 border-transparent px-3 py-3.5 font-display text-xs font-semibold tracking-widest whitespace-nowrap text-ink/60 uppercase transition-colors hover:border-crimson hover:text-crimson sm:px-4 sm:text-sm"
+                className="flex shrink-0 items-center border-b-2 border-transparent px-3 py-3.5 font-display text-xs font-semibold tracking-widest whitespace-nowrap text-ink/60 uppercase transition-colors hover:border-amber hover:text-amber-dark sm:px-4 sm:text-sm"
               >
                 {cat.shortName}
               </Link>
@@ -50,7 +50,7 @@ export default async function ProductsPage({
       <section className="border-b border-line bg-sand/50 py-10 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="font-display text-sm font-semibold tracking-[0.25em] text-crimson uppercase">
+            <p className="font-display text-sm font-semibold tracking-[0.25em] text-amber-dark uppercase">
               {dict.products.categoriesLabel}
             </p>
           </Reveal>
@@ -68,7 +68,7 @@ export default async function ProductsPage({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep/90 via-ocean-deep/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-pine-deep/90 via-pine-deep/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-4">
                     <p className="font-display text-base leading-tight font-semibold text-white uppercase">
                       {cat.name}
@@ -77,7 +77,7 @@ export default async function ProductsPage({
                       {cat.items.length} {dict.productsPage.modelsLabel}
                     </p>
                   </div>
-                  <span className="absolute top-0 left-0 h-1 w-10 bg-crimson transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute top-0 left-0 h-1 w-10 bg-amber transition-all duration-300 group-hover:w-full" />
                 </Link>
               </Reveal>
             ))}
@@ -90,16 +90,16 @@ export default async function ProductsPage({
         <section key={cat.id} id={cat.id} className="scroll-mt-32 py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ocean pb-5">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-pine pb-5">
                 <div>
-                  <h2 className="font-display text-2xl font-semibold text-ocean uppercase sm:text-3xl">
+                  <h2 className="font-display text-2xl font-semibold text-pine uppercase sm:text-3xl">
                     {cat.name}
                   </h2>
                   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/60">
                     {cat.desc}
                   </p>
                 </div>
-                <span className="font-display text-sm font-semibold tracking-widest text-crimson uppercase">
+                <span className="font-display text-sm font-semibold tracking-widest text-amber-dark uppercase">
                   {cat.items.length} {dict.productsPage.modelsLabel}
                 </span>
               </div>
@@ -108,7 +108,7 @@ export default async function ProductsPage({
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {cat.items.map((product, i) => (
                 <Reveal key={product.slug} delay={(i % 4) * 80}>
-                  <div className="group flex h-full flex-col border-t-2 border-crimson bg-white transition-shadow hover:shadow-xl hover:shadow-ocean/10">
+                  <div className="group flex h-full flex-col border-t-2 border-amber bg-white transition-shadow hover:shadow-xl hover:shadow-pine/10">
                     <Link
                       href={`/${lang}/products/${product.slug}`}
                       className="relative block aspect-[4/3] overflow-hidden"
@@ -122,10 +122,10 @@ export default async function ProductsPage({
                       />
                     </Link>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="font-display text-base leading-snug font-semibold text-ocean uppercase">
+                      <h3 className="font-display text-base leading-snug font-semibold text-pine uppercase">
                         <Link
                           href={`/${lang}/products/${product.slug}`}
-                          className="transition-colors hover:text-crimson"
+                          className="transition-colors hover:text-amber-dark"
                         >
                           {product.name}
                         </Link>
@@ -133,14 +133,14 @@ export default async function ProductsPage({
                       {(product.power || product.output) && (
                         <div className="mt-3 flex flex-wrap gap-2">
                           {product.power && (
-                            <span className="inline-flex items-center gap-1 bg-sand px-2 py-1 text-xs font-semibold text-ocean">
-                              <Zap className="size-3 text-crimson" />
+                            <span className="inline-flex items-center gap-1 bg-sand px-2 py-1 text-xs font-semibold text-pine">
+                              <Zap className="size-3 text-amber-dark" />
                               {product.power}
                             </span>
                           )}
                           {product.output && (
-                            <span className="inline-flex items-center gap-1 bg-sand px-2 py-1 text-xs font-semibold text-ocean">
-                              <Gauge className="size-3 text-crimson" />
+                            <span className="inline-flex items-center gap-1 bg-sand px-2 py-1 text-xs font-semibold text-pine">
+                              <Gauge className="size-3 text-amber-dark" />
                               {product.output}
                             </span>
                           )}
@@ -152,14 +152,14 @@ export default async function ProductsPage({
                       <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Link
                           href={`/${lang}/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-crimson"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-dark"
                         >
                           {dict.productsPage.details}
                           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                         <Link
                           href={`/${lang}/contact`}
-                          className="inline-flex h-8 items-center bg-ocean px-3.5 font-display text-[11px] font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-ocean-light"
+                          className="inline-flex h-8 items-center bg-pine px-3.5 font-display text-[11px] font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-pine-light"
                         >
                           {dict.productsPage.inquiry}
                         </Link>

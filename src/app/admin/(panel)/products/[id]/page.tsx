@@ -56,7 +56,7 @@ export default async function EditProductPage({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-ocean uppercase">编辑产品</h1>
+      <h1 className="font-display text-2xl font-bold text-pine uppercase">编辑产品</h1>
       <p className="mt-1 mb-6 text-sm text-ink/60">
         {row.content?.zh?.name || row.content?.en?.name || row.slug}
       </p>

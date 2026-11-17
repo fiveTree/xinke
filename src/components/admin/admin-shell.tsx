@@ -32,7 +32,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             onClick={() => setMobileOpen(false)}
             className={`flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${
               active
-                ? 'border-l-2 border-crimson bg-white/10 text-white'
+                ? 'border-l-2 border-amber bg-white/10 text-white'
                 : 'border-l-2 border-transparent text-white/60 hover:bg-white/5 hover:text-white'
             }`}
           >
@@ -57,7 +57,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <button
         type="button"
         onClick={handleLogout}
-        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-white/60 transition-colors hover:text-crimson"
+        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-white/60 transition-colors hover:text-amber"
       >
         <LogOut className="size-4" />
         退出登录
@@ -68,7 +68,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
       {/* 桌面端侧边栏 */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-ocean-deep lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-pine-deep lg:flex">
         <div className="border-b border-white/10 px-5 py-5">
           <p className="font-display text-lg font-bold tracking-wide text-white uppercase">新颗重工</p>
           <p className="mt-0.5 text-[10px] tracking-[0.3em] text-white/40 uppercase">管理后台</p>
@@ -78,7 +78,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* 移动端顶栏 */}
-      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between bg-ocean-deep px-4 lg:hidden">
+      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between bg-pine-deep px-4 lg:hidden">
         <p className="font-display text-base font-bold tracking-wide text-white uppercase">新颗重工 · 后台</p>
         <button
           type="button"
@@ -95,7 +95,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-30 lg:hidden" onClick={() => setMobileOpen(false)}>
           <div className="absolute inset-0 bg-black/50" />
           <aside
-            className="absolute inset-y-0 left-0 flex w-64 flex-col bg-ocean-deep pt-14"
+            className="absolute inset-y-0 left-0 flex w-64 flex-col bg-pine-deep pt-14"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-1 flex-col py-4">{nav}</div>

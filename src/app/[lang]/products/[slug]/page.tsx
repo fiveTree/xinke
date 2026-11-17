@@ -35,7 +35,7 @@ export default async function ProductDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href={`/${lang}/products#${category.id}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-ink/60 transition-colors hover:text-crimson"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ink/60 transition-colors hover:text-amber-dark"
           >
             <ArrowLeft className="size-4" />
             {dict.productDetail.backToProducts}
@@ -59,7 +59,7 @@ export default async function ProductDetailPage({
               <Reveal>
                 <Link
                   href={`/${lang}/products#${category.id}`}
-                  className="font-display text-sm font-semibold tracking-[0.25em] text-crimson uppercase transition-colors hover:text-crimson-dark"
+                  className="font-display text-sm font-semibold tracking-[0.25em] text-amber-dark uppercase transition-colors hover:text-pine"
                 >
                   {category.name}
                 </Link>
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({
               {(product.power || product.output) && (
                 <Reveal delay={60}>
                   <div className="mt-5 border border-line bg-white">
-                    <h2 className="border-b border-line bg-sand/60 px-5 py-3 font-display text-sm font-semibold tracking-widest text-ocean uppercase">
+                    <h2 className="border-b border-line bg-sand/60 px-5 py-3 font-display text-sm font-semibold tracking-widest text-pine uppercase">
                       {dict.productDetail.specsTitle}
                     </h2>
                     <dl className="divide-y divide-line">
@@ -77,7 +77,7 @@ export default async function ProductDetailPage({
                           <dt className="text-sm text-ink/60">
                             {dict.productDetail.powerLabel}
                           </dt>
-                          <dd className="font-display text-lg font-semibold text-ocean">
+                          <dd className="font-display text-lg font-semibold text-pine">
                             {product.power}
                           </dd>
                         </div>
@@ -87,7 +87,7 @@ export default async function ProductDetailPage({
                           <dt className="text-sm text-ink/60">
                             {dict.productDetail.outputLabel}
                           </dt>
-                          <dd className="font-display text-lg font-semibold text-crimson">
+                          <dd className="font-display text-lg font-semibold text-amber-dark">
                             {product.output}
                           </dd>
                         </div>
@@ -103,7 +103,7 @@ export default async function ProductDetailPage({
               {product.features.length > 0 && (
                 <>
                   <Reveal delay={100}>
-                    <h2 className="mt-8 font-display text-2xl font-semibold text-ocean uppercase sm:text-3xl">
+                    <h2 className="mt-8 font-display text-2xl font-semibold text-pine uppercase sm:text-3xl">
                       {dict.productDetail.featuresTitle}
                     </h2>
                   </Reveal>
@@ -111,7 +111,7 @@ export default async function ProductDetailPage({
                     {product.features.map((feature, i) => (
                       <Reveal key={feature} delay={120 + i * 80}>
                         <li className="flex items-start gap-3 text-ink/80">
-                          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-crimson" />
+                          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-amber-dark" />
                           {feature}
                         </li>
                       </Reveal>
@@ -124,14 +124,14 @@ export default async function ProductDetailPage({
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href={`/${lang}/contact`}
-                    className="inline-flex h-12 items-center gap-2 bg-crimson px-7 font-display text-sm font-semibold tracking-widest text-white uppercase transition-colors clip-corner hover:bg-crimson-dark"
+                    className="inline-flex h-12 items-center gap-2 bg-amber px-7 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
                   >
                     {dict.productDetail.inquiryCta}
                     <ArrowRight className="size-4" />
                   </Link>
                   <Link
                     href={`/${lang}/solutions`}
-                    className="inline-flex h-12 items-center border-2 border-ocean px-7 font-display text-sm font-semibold tracking-widest text-ocean uppercase transition-colors hover:bg-ocean hover:text-white"
+                    className="inline-flex h-12 items-center border-2 border-pine px-7 font-display text-sm font-semibold tracking-widest text-pine uppercase transition-colors hover:bg-pine hover:text-white"
                   >
                     {dict.solutions.cta}
                   </Link>
@@ -144,7 +144,7 @@ export default async function ProductDetailPage({
           {others.length > 0 && (
             <div className="mt-16 lg:mt-24">
               <Reveal>
-                <h2 className="font-display text-2xl font-semibold text-ocean uppercase sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold text-pine uppercase sm:text-3xl">
                   {dict.productDetail.relatedTitle}
                 </h2>
               </Reveal>
@@ -153,7 +153,7 @@ export default async function ProductDetailPage({
                   <Reveal key={item.slug} delay={i * 100}>
                     <Link
                       href={`/${lang}/products/${item.slug}`}
-                      className="group block border-t-2 border-crimson bg-white transition-shadow hover:shadow-xl hover:shadow-ocean/10"
+                      className="group block border-t-2 border-amber bg-white transition-shadow hover:shadow-xl hover:shadow-pine/10"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">
                         <Image
@@ -166,7 +166,7 @@ export default async function ProductDetailPage({
                         />
                       </div>
                       <div className="p-5">
-                        <h3 className="font-display text-base leading-snug font-semibold text-ocean uppercase transition-colors group-hover:text-crimson">
+                        <h3 className="font-display text-base leading-snug font-semibold text-pine uppercase transition-colors group-hover:text-amber-dark">
                           {item.name}
                         </h3>
                         {(item.power || item.output) && (
