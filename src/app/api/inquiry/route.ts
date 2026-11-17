@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getSupabaseClient } from '@/storage/database/supabase-client';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -33,15 +34,23 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
   }
 
-  // Record the inquiry (visible in server logs). Integrate with email/CRM here.
-  console.log('[inquiry]', {
+  const record = {
     name: name.trim(),
     email: email.trim(),
     phone: typeof phone === 'string' ? phone.trim() : '',
     country: typeof country === 'string' ? country.trim() : '',
     message: message.trim().slice(0, 2000),
-    receivedAt: new Date().toISOString(),
-  });
+  };
+
+  // 落库保存（后台可查看）；失败时记录完整内容到日志，避免线索丢失
+  try {
+    const client = getSupabaseClient();
+    const { error } = await client.from('inquiries').insert(record);
+    if (error) throw new Error(error.message);
+  } catch (err) {
+    console.error('[inquiry] 数据库写入失败，询盘内容已保留在日志中:', err);
+    console.log('[inquiry]', { ...record, receivedAt: new Date().toISOString() });
+  }
 
   return NextResponse.json({ success: true });
 }

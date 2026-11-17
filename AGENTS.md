@@ -41,10 +41,30 @@ src/
 │   │   ├── about/page.tsx             # 关于我们
 │   │   ├── news/page.tsx              # 新闻案例
 │   │   └── contact/page.tsx           # 联系我们
-│   └── api/inquiry/route.ts   # 询盘表单 API：校验 name/email/message，合法邮箱格式
+│   ├── admin/                 # 管理后台（独立于 [lang]，自带根布局，middleware 已放行）
+│   │   ├── layout.tsx         # 独立根布局（html/body，不含营销站 Header/Footer）
+│   │   ├── login/page.tsx     # 登录页
+│   │   └── (panel)/           # 受保护路由组：layout 校验会话 Cookie，未登录跳 /admin/login
+│   │       ├── page.tsx       # 仪表盘（产品/询盘统计+最新询盘）
+│   │       ├── products/      # 产品管理：列表 + new + [id] 编辑
+│   │       └── inquiries/     # 询盘管理：已读/删除
+│   └── api/
+│       ├── inquiry/route.ts           # 询盘表单：校验后写入 inquiries 表（失败保留日志兜底）
+│       └── admin/                     # 管理端 API（全部需 isAdminRequest 鉴权）
+│           ├── login|logout/          # 登录签发 HMAC 会话 Cookie / 登出清除
+│           ├── products/ + [id]/      # 产品 CRUD（POST 创建 / PUT 更新 / DELETE 删除）
+│           └── inquiries/ + [id]/     # 询盘列表 / PATCH 已读 / DELETE
+├── lib/
+│   ├── admin-auth.ts          # 账号密码校验 + HMAC 签名会话（7天），密钥可用 ADMIN_SECRET 覆盖
+│   ├── product-validation.ts  # 产品请求体校验（slug/分类/四语内容清洗）
+│   └── products-store.ts      # 产品数据层：DB 优先 + 字典兜底 + 懒播种 + 30s 缓存
+├── storage/database/
+│   ├── supabase-client.ts     # Supabase 客户端模板（service_role_key，绕过 RLS）
+│   └── shared/schema.ts       # Drizzle 表定义（改表后执行 coze-coding-ai db upgrade）
 ├── components/
 │   ├── layout/                # site-header(client) / site-footer / language-switcher
 │   ├── home/hero-slider.tsx   # 首页轮播（client，自动播放+手势+箭头+圆点）
+│   ├── admin/                 # 后台组件：admin-shell / login-form / product-form / inquiry-table / delete-product-button
 │   ├── contact-form.tsx       # 询盘表单（client，POST /api/inquiry）
 │   ├── reveal.tsx             # IntersectionObserver 滚动入场动画包装器
 │   ├── page-hero.tsx          # 子页面包屑页头
@@ -52,8 +72,17 @@ src/
 └── public/                    # hero-*/material-*/news-*/about-* AI 图 + products/ 37 张 PDF 画册真实产品图
 ```
 
+### 管理后台（重要）
+
+- **入口**：`/admin`（如 `https://<域名>/admin`），登录页 `/admin/login`；账号 `18937850121`，密码 `nancy0121`（按客户要求硬编码于 `lib/admin-auth.ts`）。
+- **会话**：登录签发 HMAC-SHA256 签名 Cookie（`xk_admin_session`，httpOnly，7 天）；`(panel)/layout.tsx` 与所有 `/api/admin/*` 均校验。
+- **数据存储**：Supabase（Postgres）。`admin_products` 表存产品（`content` JSONB 含 en/zh/es/ru 四语），`inquiries` 表存询盘；RLS 已启用、无 policy，后端 service_role_key 绕过。
+- **数据流**：前台产品中心（列表+详情）经 `lib/products-store.ts` 读 DB；表为空时自动从四份字典播种；DB 不可用时回退字典。后台增删改后 `invalidateProductsCache()` 清缓存，前台实时生效。
+- **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`（先 `db generate-models` 同步远端，防止覆盖）。
+
 ### 产品数据结构（重要）
 
+- **运行时数据在数据库**：前台产品中心读取 `admin_products` 表（见"管理后台"章节）；字典 `dict.products.categories` 仍提供分类元数据（名称/描述/封面图）与播种默认值。
 - `dict.products.categories`：4 个分类，顺序固定为 `feed-pellet-machines`（饲料颗粒机）→ `feed-line-equipment`（饲料颗粒生产线设备）→ `biomass-pellet-machines`（生物质颗粒机）→ `biomass-line-equipment`（生物质颗粒生产线设备）。
 - 每个分类含 `id/name/shortName/desc/image/items[]`；每个产品含 `slug/name/power/output/desc/features[]/image`。
 - 产品图片统一 `/products/xxx.jpg`（来自公司 PDF 画册裁剪，真实机器图，禁止换回 AI 占位图）。
@@ -86,4 +115,5 @@ src/
 ### 已知注意事项
 
 - **`.next/dev/prerender-manifest.json` 并发写损坏**：dev 模式下并发请求未编译路由可能写坏该文件（报错 `Unexpected non-whitespace character after JSON at position 800`）。修复：用 `json.JSONDecoder().raw_decode` 截取首个完整 JSON 重写文件，然后**顺序**预热路由。新增带 generateStaticParams 的路由后建议顺序预热。
-- 询盘 API 目前为校验+服务端日志（`[inquiry]` 前缀，见 app.log），未接邮件/CRM；如需对接再引入集成。
+- 询盘 API 校验后写入 `inquiries` 表（后台可管理）；DB 写入失败时完整内容保留在服务端日志（`[inquiry]` 前缀，见 app.log）兜底。未接邮件通知；如需对接再引入集成。
+- 后台登录态为自定义 HMAC Cookie，不是 Supabase Auth；改密码请改 `lib/admin-auth.ts` 中常量。

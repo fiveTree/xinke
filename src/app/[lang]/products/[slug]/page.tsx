@@ -2,29 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { isLocale, locales } from '@/i18n/config';
+import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { getProductBySlug } from '@/lib/products-store';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
 
-type Dict = ReturnType<typeof getDictionary>;
-
-function findProduct(dict: Dict, slug: string) {
-  for (const category of dict.products.categories) {
-    const product = category.items.find((item) => item.slug === slug);
-    if (product) return { product, category };
-  }
-  return null;
-}
-
-export function generateStaticParams() {
-  return locales.flatMap((lang) => {
-    const dict = getDictionary(lang);
-    return dict.products.categories.flatMap((category) =>
-      category.items.map((product) => ({ lang, slug: product.slug })),
-    );
-  });
-}
+export const dynamic = 'force-dynamic';
 
 export default async function ProductDetailPage({
   params,
@@ -34,11 +18,9 @@ export default async function ProductDetailPage({
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
-  const found = findProduct(dict, slug);
+  const found = await getProductBySlug(lang, slug);
   if (!found) notFound();
-  const { product, category } = found;
-
-  const others = category.items.filter((item) => item.slug !== slug).slice(0, 4);
+  const { product, category, related: others } = found;
 
   return (
     <>
