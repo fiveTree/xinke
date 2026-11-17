@@ -220,13 +220,12 @@ export default async function HomePage({
       </section>
 
       {/* Solutions / materials */}
-      <section className="bg-pine py-16 lg:py-24">
+      <section className="bg-sand py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dict.solutions.eyebrow}
             heading={dict.solutions.heading}
             description={dict.solutions.description}
-            dark
             align="left"
             cta={{ href: `/${lang}/solutions`, label: dict.solutions.cta }}
           />
@@ -235,7 +234,7 @@ export default async function HomePage({
               <Reveal key={material.name} delay={(i % 3) * 100}>
                 <Link
                   href={`/${lang}/solutions`}
-                  className="group relative block aspect-[4/3] overflow-hidden"
+                  className="group relative block aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm"
                 >
                   <Image
                     src={material.image}
@@ -245,7 +244,7 @@ export default async function HomePage({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-pine-deep/95 via-pine-deep/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-display text-lg font-semibold text-white uppercase">
                       {material.name}
@@ -352,7 +351,7 @@ export default async function HomePage({
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-pine-deep py-16 lg:py-24">
+      <section className="bg-ink py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
           <div className="lg:col-span-2">
             <Reveal>
