@@ -22,6 +22,11 @@ export const es: Dictionary = {
     topEmail: 'llcz2025@gmail.com',
     topPhone: '+86 189 3785 0121',
   },
+  float: {
+    whatsappLabel: 'Chatear por WhatsApp',
+    emailLabel: 'Escríbenos',
+    backToTop: 'Volver arriba',
+  },
   hero: {
     slides: [
       {

@@ -5,6 +5,7 @@ import { isLocale, localeHtmlLang, locales, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
+import { FloatingContact } from '@/components/floating-contact';
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -41,11 +42,18 @@ export default async function RootLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={localeHtmlLang[locale]} className="scroll-smooth">
+    <html lang={localeHtmlLang[locale]} className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="bg-paper font-sans text-ink antialiased">
         <SiteHeader lang={locale} dict={dict} />
         <main>{children}</main>
         <SiteFooter lang={locale} dict={dict} />
+        <FloatingContact
+          phone={dict.header.topPhone}
+          email={dict.header.topEmail}
+          whatsappLabel={dict.float.whatsappLabel}
+          emailLabel={dict.float.emailLabel}
+          backToTop={dict.float.backToTop}
+        />
       </body>
     </html>
   );

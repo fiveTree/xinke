@@ -20,6 +20,11 @@ export const en = {
     topEmail: 'llcz2025@gmail.com',
     topPhone: '+86 189 3785 0121',
   },
+  float: {
+    whatsappLabel: 'Chat on WhatsApp',
+    emailLabel: 'Email Us',
+    backToTop: 'Back to Top',
+  },
   hero: {
     slides: [
       {

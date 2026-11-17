@@ -22,6 +22,11 @@ export const zh: Dictionary = {
     topEmail: 'llcz2025@gmail.com',
     topPhone: '+86 189 3785 0121',
   },
+  float: {
+    whatsappLabel: 'WhatsApp 咨询',
+    emailLabel: '发送邮件',
+    backToTop: '回到顶部',
+  },
   hero: {
     slides: [
       {
