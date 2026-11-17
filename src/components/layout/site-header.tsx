@@ -83,14 +83,14 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
           {/* Logo */}
           <Link href={`/${lang}`} className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center bg-amber font-display text-xl font-bold text-white clip-corner">
-              G
+              X
             </span>
             <span className="leading-none">
               <span className="block font-display text-lg font-semibold tracking-wide text-white">
-                GRAND<span className="text-amber">PELLET</span>
+                XIN<span className="text-amber">KE</span>
               </span>
-              <span className="mt-0.5 block text-[10px] font-medium tracking-[0.3em] text-white/60">
-                MACHINERY
+              <span className="mt-0.5 block text-[10px] font-medium tracking-[0.2em] text-white/60">
+                HEAVY INDUSTRY
               </span>
             </span>
           </Link>
@@ -138,10 +138,10 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
               <SheetHeader className="border-b border-white/10 px-6 py-5">
                 <SheetTitle className="flex items-center gap-2.5 text-left">
                   <span className="flex size-8 items-center justify-center bg-amber font-display text-lg font-bold text-white clip-corner">
-                    G
+                    X
                   </span>
                   <span className="font-display text-base font-semibold tracking-wide text-white">
-                    GRAND<span className="text-amber">PELLET</span>
+                    XIN<span className="text-amber">KE</span>
                   </span>
                 </SheetTitle>
               </SheetHeader>

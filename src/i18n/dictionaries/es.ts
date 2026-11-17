@@ -2,9 +2,9 @@ import type { Dictionary } from './en';
 
 export const es: Dictionary = {
   meta: {
-    title: 'Máquina de Pellets de Biomasa y Líneas Llave en Mano | GRANDPELLET',
+    title: 'Máquinas de Pellets para Alimento y Biomasa, Líneas de Producción | XINKE',
     description:
-      'GRANDPELLET MACHINERY fabrica máquinas de pellets, molinos de martillos, secadores y líneas completas de producción de pellets de biomasa llave en mano. Más de 27 años de experiencia, entregas en más de 80 países.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. — 12 años en equipos de procesamiento de pellets, integrando diseño, I+D, producción y venta de máquinas de pellets para alimento y biomasa, trituradoras, mezcladoras, enfriadores y líneas de producción personalizadas.',
   },
   nav: {
     home: 'Inicio',
@@ -19,14 +19,14 @@ export const es: Dictionary = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     languageLabel: 'Idioma',
-    topEmail: 'sales@grandpellet.com',
-    topPhone: '+86-531-8888-6666',
+    topEmail: 'sales@xinkeheavy.com',
+    topPhone: '+86-371-0000-0000',
   },
   hero: {
     slides: [
       {
-        eyebrow: 'Máquina de Pellets de 8.ª Generación',
-        title: 'Diseño Patentado para Peletización de Larga Duración',
+        eyebrow: 'Máquina de Pellets de Biomasa',
+        title: 'Diseñada para una Peletización Duradera',
         points: [
           'Matriz de doble capa para alta eficiencia',
           'Rodillos de aleación resistentes al desgaste',
@@ -65,42 +65,42 @@ export const es: Dictionary = {
   strengths: {
     items: [
       {
-        title: 'Experiencia en Ingeniería y Entrega Global',
+        title: '12 Años de Experiencia en Pellets',
         description:
-          'Más de 27 años de experiencia en la industria con amplia ejecución de proyectos de líneas de pellets en todo el mundo.',
+          '12 años dedicados a los equipos de procesamiento de pellets: un fabricante integral que combina diseño mecánico, I+D, producción y ventas.',
       },
       {
-        title: 'Fabricación Avanzada y Garantía de Calidad',
+        title: 'Base de Fabricación de 66.000+ m²',
         description:
-          '4 modernas bases de fabricación con mecanizado CNC y un centro independiente de inspección de calidad.',
+          'Con sede en el Parque Industrial Huaixi, Zhengzhou, Henan, con tecnología madura, amplia gama de modelos y sólida reputación empresarial.',
       },
       {
-        title: 'Soluciones Llave en Mano y Control de Proyectos',
+        title: 'Experiencia de Compra Integral',
         description:
-          'Soluciones personalizadas llave en mano con procesos estandarizados y ejecución confiable de proyectos.',
+          'Sistema de precios transparente y soporte postventa completo: elegir Xinke es elegir comodidad, confianza y tranquilidad.',
       },
     ],
   },
   about: {
-    eyebrow: 'Sobre GRANDPELLET',
-    heading: 'Fundada en 1998, Fabricante Líder de Equipos de Peletización',
+    eyebrow: 'Sobre Xinke',
+    heading: 'Elevando el Procesamiento de Pellets a Nuevas Alturas',
     paragraphs: [
-      'GRANDPELLET MACHINERY se especializa en soluciones llave en mano para líneas de producción de pellets de biomasa de mediana y gran escala, cubriendo diseño, fabricación, instalación y puesta en marcha.',
-      'Nuestra gama de productos incluye máquinas de pellets, molinos de martillos, trituradoras, secadores, enfriadores de pellets, empacadoras y equipos auxiliares, ampliamente aplicados en líneas de producción de pellets y sistemas de densificación de materiales.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. lleva 12 años profundamente dedicada a la industria de equipos de procesamiento de pellets. Con sede en el Parque Industrial Huaixi, ciudad de Zhengzhou, provincia de Henan, y una superficie de más de 66.000 m², somos un fabricante integral que combina diseño mecánico, I+D, producción y ventas.',
+      'Nuestros productos principales incluyen máquinas de pellets para alimento, máquinas de pellets de biomasa, series completas de trituradoras, mezcladoras, enfriadores y diversas líneas de producción de pellets personalizadas. La maquinaria Xinke se vende ampliamente en mercados nacionales e internacionales y goza de gran reconocimiento en la ganadería moderna, la nueva energía de biomasa, el reciclaje de plásticos y fibras, la producción de fertilizantes orgánicos y otros campos.',
     ],
     cta: 'Leer Más',
     stats: [
-      { value: '27+', label: 'Años de Experiencia' },
-      { value: '4', label: 'Bases de Fabricación' },
-      { value: '80+', label: 'Países Atendidos' },
-      { value: '500+', label: 'Proyectos Entregados' },
+      { value: '12+', label: 'Años de Experiencia' },
+      { value: '66.000+', label: 'm² de Base de Fabricación' },
+      { value: '3', label: 'Sectores de Aplicación' },
+      { value: 'Integral', label: 'Compra y Servicio' },
     ],
   },
   hotProduct: {
     eyebrow: 'Producto Destacado',
-    title: 'Máquina de Pellets de 8.ª Generación',
+    title: 'Máquina de Pellets de Biomasa',
     description:
-      'Una solución de peletización patentada y de alta eficiencia diseñada para operación industrial continua. Ideal para procesar astillas de madera, aserrín, paja, bambú y otros residuos agrícolas; también admite valorización de residuos sólidos, producción de carbón activado y procesamiento de materiales de ánodo para baterías de litio.',
+      'Una solución de peletización de alta eficiencia diseñada para operación industrial continua. Ideal para procesar astillas de madera, aserrín, paja, cáscaras de arroz, cáscaras de maní y otras materias primas de biomasa; también admite procesamiento de pellets de alimento y valorización de residuos sólidos.',
     features: [
       'Rodillos de alta precisión en acero aleado resistente al desgaste para larga vida útil',
       'Reductor de engranajes endurecidos para transmisión de potencia estable',
@@ -115,7 +115,7 @@ export const es: Dictionary = {
     eyebrow: 'Nuestros Productos',
     heading: 'Equipos Integrados para Producción de Pellets',
     description:
-      'Nuestra gama incluye máquinas de pellets, molinos de martillos, trituradoras, secadores, enfriadores, empacadoras y equipos auxiliares, ampliamente aplicados en líneas de producción de pellets de biomasa de mediana y gran escala.',
+      'Nuestra gama de productos cubre máquinas de pellets para alimento y biomasa, trituradoras, mezcladoras, enfriadores y líneas de producción de pellets personalizadas, ampliamente aplicadas en ganadería moderna, energía de biomasa, reciclaje y producción de fertilizantes orgánicos.',
     cta: 'Ver Todos los Productos',
     readMore: 'Leer Más',
     items: [
@@ -124,7 +124,7 @@ export const es: Dictionary = {
         name: 'Máquina de Pellets',
         image: '/product-pellet-mill.jpg',
         description:
-          'Matriz patentada de doble capa y rodillos de aleación resistente al desgaste para peletización continua y eficiente de biomasa.',
+          'Matriz de doble capa y rodillos de aleación resistente al desgaste para peletización continua y eficiente de biomasa y alimento.',
         features: [
           'Matriz anular de doble capa para alto rendimiento',
           'Rodillos de acero aleado resistente al desgaste',
@@ -203,7 +203,7 @@ export const es: Dictionary = {
     eyebrow: 'Soluciones por Materia Prima',
     heading: 'Soluciones de Pellets Confiables para Biomasa y Residuos Diversos',
     description:
-      'Con más de 27 años de experiencia, procesamos biomasa y residuos diversos, entregando soluciones de pellets confiables y de alta calidad en todo el mundo. Nuestras cadenas de proceso completas — desde corte, secado y molienda hasta peletización, enfriamiento y empaque — se adaptan a cada material.',
+      'Procesamos diversas materias primas de biomasa, alimento y materiales especiales, entregando soluciones de pellets confiables y de alta calidad. Nuestras cadenas de proceso completas — desde corte, secado y molienda hasta peletización, enfriamiento y empaque — se adaptan a cada material.',
     cta: 'Explorar Soluciones',
     readMore: 'Leer Más',
     materials: [
@@ -253,18 +253,18 @@ export const es: Dictionary = {
     },
   },
   tech: {
-    eyebrow: 'Tecnología',
-    heading: 'Ocho Generaciones de Avance en Tecnología de Peletización',
+    eyebrow: 'Concepto de Desarrollo',
+    heading: 'Calidad e Integridad, Innovación y Excelencia',
     points: [
-      'Desde la primera máquina de pellets introducida en 2009 hasta el modelo centrífugo de alta eficiencia de 8.ª generación lanzado en 2020, cada iteración ha sido impulsada por un verdadero progreso tecnológico, no por cambios estéticos.',
-      'En 2010 obtuvimos la primera patente de invención del país para una máquina de pellets, un avance fundamental que estableció una vía de innovación a largo plazo.',
-      'Respaldados por décadas de acumulación de ingeniería y decenas de tecnologías patentadas, nuestras máquinas están diseñadas para materiales en evolución, producción a escala industrial y operación estable a largo plazo.',
+      'Xinke Heavy Industry se adhiere a la filosofía empresarial de calidad e integridad, dedicada a ofrecer productos y servicios excelentes tanto a clientes nuevos como actuales.',
+      'Nuestro objetivo es innovar, perseguir la excelencia y minimizar los costos de producción de nuestros usuarios: su satisfacción es nuestra única búsqueda.',
+      'Esperamos sinceramente cooperar con usted para crear un futuro mejor en el procesamiento de pellets.',
     ],
     image: '/about-factory.jpg',
   },
   news: {
     eyebrow: 'Noticias y Casos',
-    heading: 'Lo Último de GRANDPELLET',
+    heading: 'Lo Último de XINKE',
     readMore: 'Leer Más',
     viewAll: 'Ver Todas las Noticias',
     items: [
@@ -293,7 +293,7 @@ export const es: Dictionary = {
         date: '2024-09-30',
         image: '/news-3.jpg',
         excerpt:
-          'Nuestro equipo de ingeniería entregó una línea de producción de pellets de biomasa de 100.000 toneladas anuales equipada con múltiples máquinas de pellets industriales de 8.ª generación.',
+          'Nuestro equipo de ingeniería entregó una línea de producción de pellets de biomasa de 100.000 toneladas anuales equipada con múltiples máquinas de pellets industriales.',
       },
     ],
   },
@@ -302,9 +302,9 @@ export const es: Dictionary = {
     description:
       'Deje sus datos de contacto y nuestro equipo se comunicará con usted para analizar su material, capacidad y requisitos del proyecto.',
     phoneLabel: 'Teléfono',
-    phone: '+86-531-8888-6666',
+    phone: '+86-371-0000-0000',
     emailLabel: 'Correo Electrónico',
-    email: 'sales@grandpellet.com',
+    email: 'sales@xinkeheavy.com',
     whatsappLabel: 'WhatsApp',
     whatsapp: '+86-138-0000-0000',
   },
@@ -327,17 +327,17 @@ export const es: Dictionary = {
   },
   footer: {
     description:
-      'GRANDPELLET MACHINERY es un fabricante líder de equipos de densificación y peletización, especializado en soluciones llave en mano para líneas de producción de pellets de biomasa de mediana y gran escala.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. lleva 12 años dedicada a los equipos de procesamiento de pellets, integrando diseño, I+D, producción y venta de máquinas de pellets para alimento y biomasa, trituradoras, mezcladoras, enfriadores y líneas de producción personalizadas.',
     quickLinks: 'Enlaces Rápidos',
     productsTitle: 'Productos',
     contactTitle: 'Contáctenos',
-    address: 'Parque Industrial, Ciudad de Jinan, Provincia de Shandong, China',
+    address: 'Parque Industrial Huaixi, Zhengzhou, Henan, China',
     rights: 'Todos los Derechos Reservados.',
   },
   productsPage: {
     title: 'Productos',
     subtitle:
-      'Equipos completos para líneas de producción de pellets de biomasa — desde reducción de tamaño hasta secado, peletización, enfriamiento y empaque.',
+      'Equipos completos para producción de pellets de alimento y biomasa — desde reducción de tamaño hasta secado, peletización, enfriamiento y empaque.',
     inquiry: 'Enviar Consulta',
     details: 'Ver Detalles',
   },
@@ -356,25 +356,23 @@ export const es: Dictionary = {
   aboutPage: {
     title: 'Nosotros',
     subtitle:
-      'Un fabricante líder de equipos de densificación y peletización desde 1998.',
-    manufacturingTitle: 'Fabricación Avanzada y Garantía de Calidad',
+      'Un fabricante integral de equipos de procesamiento de pellets que combina diseño, I+D, producción y ventas.',
+    manufacturingTitle: 'Nuestras Ventajas',
     manufacturingText:
-      'Cuatro modernas bases de fabricación con centros de mecanizado CNC y un centro independiente de inspección de calidad garantizan la precisión y fiabilidad de cada máquina que entregamos.',
+      'Como fabricante integral y sólido, contamos con tecnología madura, una amplia gama de modelos, buena imagen y reputación empresarial, un sistema de precios transparente y un soporte postventa completo. Como referente de la industria de equipos de procesamiento de pellets, nos comprometemos a ofrecer a cada cliente una experiencia de compra integral.',
     missionTitle: 'Nuestra Misión',
     missionText:
-      'Ayudar a clientes de todo el mundo a convertir biomasa y residuos en energía limpia y valiosa mediante equipos confiables y servicio profesional llave en mano.',
-    historyTitle: 'Hitos',
+      'La calidad como fundamento y la reputación como raíz. Con tecnología de primera clase y servicio integral, Xinke sirve a la agricultura, las zonas rurales y los agricultores: ganando el mercado con calidad, construyendo el éxito con reputación y protegiendo su camino hacia la prosperidad.',
+    historyTitle: 'Actividad Principal',
     history: [
-      { year: '1998', text: 'Fundación de la empresa, enfocada en la fabricación de maquinaria.' },
-      { year: '2009', text: 'Primera generación de máquina de pellets introducida al mercado.' },
-      { year: '2010', text: 'Primera patente de invención del país para una máquina de pellets.' },
-      { year: '2020', text: 'Lanzamiento de la máquina de pellets centrífuga de alta eficiencia de 8.ª generación.' },
-      { year: '2025', text: 'Líneas de pellets entregadas en más de 80 países de los cinco continentes.' },
+      { year: '01', text: 'Ganadería moderna: trituración de diversos pastos, cultivos, paja y granos; procesamiento de pellets de alimento; líneas de producción de piensos personalizadas.' },
+      { year: '02', text: 'Sector de nueva energía: procesamiento de pellets de biomasa con astillas de madera, paja, cáscaras de arroz, cáscaras de maní, palitos de hongos, cáscaras de frutas y otras materias primas combustibles; líneas de producción personalizadas.' },
+      { year: '03', text: 'Materias primas especiales: procesamiento de pellets de plásticos, fibras, residuos sólidos, estiércol animal y otras materias primas.' },
     ],
   },
   newsPage: {
     title: 'Noticias y Casos',
-    subtitle: 'Historias de entrega de proyectos y novedades de GRANDPELLET.',
+    subtitle: 'Historias de entrega de proyectos y novedades de XINKE.',
   },
   contactPage: {
     title: 'Contáctenos',

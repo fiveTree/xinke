@@ -2,7 +2,7 @@
 
 ## 项目概览
 
-生物质颗粒机制造商 B2B 外贸网站（参考 bisonpelletmachine.com 结构），支持英 / 中 / 西 / 俄四语切换，PC + 移动端自适应。品牌名 **GRANDPELLET MACHINERY** 为占位符，可在 `src/i18n/dictionaries/*.ts` 中全局替换。
+生物质颗粒机制造商 B2B 外贸网站（参考 bisonpelletmachine.com 结构），支持英 / 中 / 西 / 俄四语切换，PC + 移动端自适应。公司为 **郑州新颗重工机械有限公司（XINKE Heavy Industry）**：12 年颗粒设备经验，总部郑州槐西工业园区，产品覆盖饲料/生物质颗粒机、粉碎机、搅拌机、冷却机及成套生产线。公司介绍文案来源于官方产品画册 PDF，四份字典需保持同步。联系方式（电话/邮箱/WhatsApp）仍为占位符，待客户确认后替换。
 
 ### 版本技术栈
 

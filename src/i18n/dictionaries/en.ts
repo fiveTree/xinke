@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: 'Biomass Pellet Machine & Turnkey Pellet Production Lines | GRANDPELLET',
+    title: 'Feed & Biomass Pellet Machines, Pellet Production Lines | XINKE',
     description:
-      'GRANDPELLET MACHINERY manufactures pellet machines, hammer mills, dryers and complete turnkey biomass pellet production lines. 27+ years of engineering experience, delivered to 80+ countries.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. — 12 years in pellet processing equipment, integrating design, R&D, production and sales of feed pellet machines, biomass pellet machines, crushers, mixers, coolers and customized pellet production lines.',
   },
   nav: {
     home: 'Home',
@@ -17,14 +17,14 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     languageLabel: 'Language',
-    topEmail: 'sales@grandpellet.com',
-    topPhone: '+86-531-8888-6666',
+    topEmail: 'sales@xinkeheavy.com',
+    topPhone: '+86-371-0000-0000',
   },
   hero: {
     slides: [
       {
-        eyebrow: '8th Generation Pellet Machine',
-        title: 'Patented Design for Long-Term Pelletizing',
+        eyebrow: 'Biomass Pellet Machine',
+        title: 'Engineered for Long-Term Pelletizing',
         points: [
           'Double-layer die for high efficiency',
           'Wear-resistant alloy rollers',
@@ -63,42 +63,42 @@ export const en = {
   strengths: {
     items: [
       {
-        title: 'Engineering Experience & Global Delivery',
+        title: '12 Years of Pellet Expertise',
         description:
-          '27+ years of industry experience with extensive global pellet line project execution.',
+          'Deeply engaged in the pellet processing equipment industry for 12 years — a comprehensive manufacturer integrating mechanical design, R&D, production and sales.',
       },
       {
-        title: 'Advanced Manufacturing & Quality Assurance',
+        title: '66,000+ m² Manufacturing Base',
         description:
-          '4 modern manufacturing bases supported by CNC machining and an independent quality inspection center.',
+          'Headquartered in Huaixi Industrial Park, Zhengzhou, Henan, with mature technology, a wide range of models and a solid corporate reputation.',
       },
       {
-        title: 'Turnkey Solutions & Project Control',
+        title: 'One-Stop Purchasing Experience',
         description:
-          'Customized turnkey pellet line solutions with standardized processes and reliable project execution.',
+          'Transparent pricing system and complete after-sales support — choose Xinke, choose convenience, confidence and peace of mind.',
       },
     ],
   },
   about: {
-    eyebrow: 'About GRANDPELLET',
-    heading: 'Founded in 1998, a Leading Manufacturer of Pelletizing Equipment',
+    eyebrow: 'About Xinke',
+    heading: 'Pioneering Pellet Processing to New Heights',
     paragraphs: [
-      'GRANDPELLET MACHINERY specializes in turnkey solutions for medium and large-scale biomass pellet production lines, covering design, manufacturing, installation and commissioning.',
-      'Our core product range includes pellet machines, hammer mills, crushers, dryers, pellet coolers, packing machines and auxiliary equipment, widely applied in biomass pellet production lines and material densification systems.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. has been deeply engaged in the pellet processing equipment industry for 12 years. Headquartered in Huaixi Industrial Park, Zhengzhou City, Henan Province and covering over 66,000 m², we are a comprehensive manufacturer integrating mechanical design, R&D, production and sales.',
+      'Our main products include feed pellet machines, biomass pellet machines, full series of crushers, mixers, coolers and various customized pellet production lines. Xinke machinery is sold widely both domestically and internationally, and is well recognized in modern livestock farming, new biomass energy, plastic & fiber recycling, organic fertilizer production and other fields.',
     ],
     cta: 'Read More',
     stats: [
-      { value: '27+', label: 'Years of Experience' },
-      { value: '4', label: 'Manufacturing Bases' },
-      { value: '80+', label: 'Countries Served' },
-      { value: '500+', label: 'Projects Delivered' },
+      { value: '12+', label: 'Years of Experience' },
+      { value: '66,000+', label: 'm² Manufacturing Base' },
+      { value: '3', label: 'Core Application Sectors' },
+      { value: '1-Stop', label: 'Purchasing & Service' },
     ],
   },
   hotProduct: {
     eyebrow: 'Hot Product',
-    title: '8th Generation Pellet Machine',
+    title: 'Biomass Pellet Machine',
     description:
-      'A patented, high-efficiency pelletizing solution designed for continuous industrial operation. Ideal for processing wood chips, sawdust, straw, bamboo and other agricultural residues, and also supports solid waste valorization, activated carbon production and lithium battery anode material processing.',
+      'A high-efficiency pelletizing solution designed for continuous industrial operation. Ideal for processing wood chips, sawdust, straw, rice husks, peanut shells and other biomass raw materials, and also supports feed pellet processing and solid waste valorization.',
     features: [
       'High-precision rollers with wear-resistant alloy steel for long service life',
       'Hardened gear reducer ensures stable power transmission',
@@ -113,7 +113,7 @@ export const en = {
     eyebrow: 'Our Products',
     heading: 'Integrated Pellet Production Equipment',
     description:
-      'Our core product range includes pellet machines, hammer mills, crushers, dryers, pellet coolers, packing machines and auxiliary equipment, widely applied in medium and large-scale biomass pellet production lines.',
+      'Our core product range covers feed pellet machines, biomass pellet machines, crushers, mixers, coolers and customized complete pellet production lines — widely applied in modern livestock farming, biomass energy, recycling and organic fertilizer production.',
     cta: 'View All Products',
     readMore: 'Read More',
     items: [
@@ -122,7 +122,7 @@ export const en = {
         name: 'Pellet Machine',
         image: '/product-pellet-mill.jpg',
         description:
-          'Patented double-layer die and wear-resistant alloy rollers for continuous, high-efficiency pelletizing of biomass materials.',
+          'Double-layer die and wear-resistant alloy rollers for continuous, high-efficiency pelletizing of biomass and feed materials.',
         features: [
           'Double-layer ring die design for high throughput',
           'Wear-resistant alloy steel rollers, long service life',
@@ -201,7 +201,7 @@ export const en = {
     eyebrow: 'Raw Material Solutions',
     heading: 'Reliable Pellet Solutions for Diverse Biomass & Waste',
     description:
-      'With 27+ years of experience, we handle diverse biomass and waste, delivering reliable, high-quality pellet solutions worldwide. Our complete process chains — from cutting, drying, grinding to pelletizing, cooling and packaging — are tailored per material.',
+      'We handle diverse biomass, feed and special raw materials, delivering reliable, high-quality pellet solutions. Our complete process chains — from cutting, drying, grinding to pelletizing, cooling and packaging — are tailored per material.',
     cta: 'Explore Solutions',
     readMore: 'Read More',
     materials: [
@@ -251,18 +251,18 @@ export const en = {
     },
   },
   tech: {
-    eyebrow: 'Technology',
-    heading: 'Eight Generations of Pelletizing Technology Advancement',
+    eyebrow: 'Development Concept',
+    heading: 'Quality & Integrity, Innovation & Excellence',
     points: [
-      'From the first-generation pellet machine introduced in 2009 to the 8th-generation centrifugal high-efficiency model launched in 2020, every iteration has been driven by genuine technological progress rather than visual updates.',
-      'In 2010, we secured the nation\'s first invention patent for a pellet machine, marking a foundational breakthrough in pelletizing technology and establishing a long-term innovation pathway.',
-      'Backed by decades of engineering accumulation and dozens of patented technologies, our pellet machines are designed to meet evolving materials, industrial-scale production and long-term stable operation requirements.',
+      'Xinke Heavy Industry adheres to the business philosophy of quality and integrity, and is dedicated to providing excellent products and services to both new and existing customers.',
+      'Our goal is to innovate, pursue excellence and minimize production costs for our users — your satisfaction is our only pursuit.',
+      'We sincerely look forward to cooperating with you to create a better future in pellet processing.',
     ],
     image: '/about-factory.jpg',
   },
   news: {
     eyebrow: 'News & Cases',
-    heading: 'The Latest at GRANDPELLET',
+    heading: 'The Latest at XINKE',
     readMore: 'Read More',
     viewAll: 'View All News',
     items: [
@@ -291,7 +291,7 @@ export const en = {
         date: '2024-09-30',
         image: '/news-3.jpg',
         excerpt:
-          'Our engineering team delivered a 100,000-ton-per-year biomass pellet production line equipped with multiple 8th-generation industrial pellet machines.',
+          'Our engineering team delivered a 100,000-ton-per-year biomass pellet production line equipped with multiple industrial pellet machines.',
       },
     ],
   },
@@ -300,9 +300,9 @@ export const en = {
     description:
       'Leave your contact details and our team will get in touch to discuss your material, capacity and project requirements.',
     phoneLabel: 'Telephone',
-    phone: '+86-531-8888-6666',
+    phone: '+86-371-0000-0000',
     emailLabel: 'Email',
-    email: 'sales@grandpellet.com',
+    email: 'sales@xinkeheavy.com',
     whatsappLabel: 'WhatsApp',
     whatsapp: '+86-138-0000-0000',
   },
@@ -325,17 +325,17 @@ export const en = {
   },
   footer: {
     description:
-      'GRANDPELLET MACHINERY is a leading manufacturer of densification and pelletizing equipment, specializing in turnkey solutions for medium and large-scale biomass pellet production lines.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. has been deeply engaged in pellet processing equipment for 12 years, integrating design, R&D, production and sales of feed & biomass pellet machines, crushers, mixers, coolers and customized pellet production lines.',
     quickLinks: 'Quick Links',
     productsTitle: 'Products',
     contactTitle: 'Contact Us',
-    address: 'Industrial Park, Jinan City, Shandong Province, China',
+    address: 'Huaixi Industrial Park, Zhengzhou, Henan, China',
     rights: 'All Rights Reserved.',
   },
   productsPage: {
     title: 'Products',
     subtitle:
-      'Complete equipment for biomass pellet production lines — from size reduction to drying, pelletizing, cooling and packing.',
+      'Complete equipment for feed & biomass pellet production — from size reduction to drying, pelletizing, cooling and packing.',
     inquiry: 'Send Inquiry',
     details: 'View Details',
   },
@@ -354,25 +354,23 @@ export const en = {
   aboutPage: {
     title: 'About Us',
     subtitle:
-      'A leading manufacturer of densification and pelletizing equipment since 1998.',
-    manufacturingTitle: 'Advanced Manufacturing & Quality Assurance',
+      'A comprehensive manufacturer of pellet processing equipment, integrating design, R&D, production and sales.',
+    manufacturingTitle: 'Our Advantages',
     manufacturingText:
-      'Four modern manufacturing bases supported by CNC machining centers and an independent quality inspection center guarantee the precision and reliability of every machine we deliver.',
+      'As a comprehensive and strong manufacturer, we have mature technology, a wide range of models, a good corporate image and reputation, a transparent pricing system and complete after-sales support. As a benchmark in the pellet processing equipment industry, we are committed to providing every customer with a one-stop purchasing experience.',
     missionTitle: 'Our Mission',
     missionText:
-      'To help customers worldwide turn biomass and waste into valuable, clean energy through reliable equipment and professional turnkey service.',
-    historyTitle: 'Milestones',
+      'Quality as the foundation, reputation as the root. With first-class technology and comprehensive service, Xinke serves agriculture, rural areas and farmers — winning the market with quality, building success through reputation, and protecting your path to prosperity.',
+    historyTitle: 'Main Business',
     history: [
-      { year: '1998', text: 'Company founded, focusing on machinery manufacturing.' },
-      { year: '2009', text: 'First-generation pellet machine introduced to the market.' },
-      { year: '2010', text: 'Secured the nation\'s first invention patent for a pellet machine.' },
-      { year: '2020', text: '8th-generation centrifugal high-efficiency pellet machine launched.' },
-      { year: '2025', text: 'Pellet lines delivered to 80+ countries across five continents.' },
+      { year: '01', text: 'Modern Livestock Farming — crushing of various grasses, crops, straw and grains; feed pellet processing; customized feed mill production lines.' },
+      { year: '02', text: 'New Energy Sector — biomass pellet processing with wood chips, straw, rice husks, peanut shells, mushroom sticks, fruit peels and other combustible raw materials; customized production lines.' },
+      { year: '03', text: 'Special Raw Materials — pellet processing of plastics, fibers, solid waste, animal manure and other raw materials.' },
     ],
   },
   newsPage: {
     title: 'News & Cases',
-    subtitle: 'Project delivery stories and company updates from GRANDPELLET.',
+    subtitle: 'Project delivery stories and company updates from XINKE.',
   },
   contactPage: {
     title: 'Contact Us',

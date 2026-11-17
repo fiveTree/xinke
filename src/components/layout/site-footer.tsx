@@ -28,14 +28,14 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
           <div>
             <Link href={`/${lang}`} className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center bg-amber font-display text-xl font-bold text-white clip-corner">
-                G
+                X
               </span>
               <span className="leading-none">
                 <span className="block font-display text-lg font-semibold tracking-wide">
-                  GRAND<span className="text-amber">PELLET</span>
+                  XIN<span className="text-amber">KE</span>
                 </span>
-                <span className="mt-0.5 block text-[10px] font-medium tracking-[0.3em] text-white/50">
-                  MACHINERY
+                <span className="mt-0.5 block text-[10px] font-medium tracking-[0.2em] text-white/50">
+                  HEAVY INDUSTRY
                 </span>
               </span>
             </Link>
@@ -118,7 +118,7 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:px-6 lg:px-8">
           <p>
-            © {new Date().getFullYear()} GRANDPELLET MACHINERY.{' '}
+            © {new Date().getFullYear()} Zhengzhou Xinke Heavy Industry Machinery Co., Ltd.{' '}
             {dict.footer.rights}
           </p>
           <p className="tracking-widest uppercase">

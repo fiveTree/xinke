@@ -75,8 +75,8 @@ export default async function HomePage({
                 />
               </div>
               <div className="absolute -right-3 -bottom-3 hidden bg-amber px-6 py-4 text-white clip-corner sm:block">
-                <p className="font-display text-3xl font-bold">1998</p>
-                <p className="text-xs tracking-widest uppercase">Founded</p>
+                <p className="font-display text-3xl font-bold">{dict.about.stats[0].value}</p>
+                <p className="text-xs tracking-widest uppercase">{dict.about.stats[0].label}</p>
               </div>
             </div>
           </Reveal>
