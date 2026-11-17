@@ -35,21 +35,21 @@ export default async function HomePage({
       <HeroSlider slides={dict.hero.slides} />
 
       {/* Strengths */}
-      <section className="bg-pine">
-        <div className="mx-auto grid max-w-7xl gap-px overflow-hidden px-4 py-12 sm:px-6 lg:grid-cols-3 lg:gap-8 lg:px-8 lg:py-16">
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:gap-8 lg:px-8 lg:py-16">
           {dict.strengths.items.map((item, i) => {
             const Icon = strengthIcons[i % strengthIcons.length];
             return (
               <Reveal key={item.title} delay={i * 120}>
-                <div className="flex h-full gap-4 border border-white/10 bg-white/[0.03] p-6 lg:p-8">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
+                <div className="flex h-full gap-4 border border-line bg-paper p-6 lg:p-8">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber-dark clip-corner">
                     <Icon className="size-6" />
                   </span>
                   <div>
-                    <h3 className="font-display text-lg leading-snug font-semibold text-white">
+                    <h3 className="font-display text-lg leading-snug font-semibold text-pine">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/60">
+                    <p className="mt-2 text-sm leading-relaxed text-ink/60">
                       {item.description}
                     </p>
                   </div>

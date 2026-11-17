@@ -28,13 +28,13 @@ export function HeroSlider({ slides }: HeroSliderProps) {
     if (paused) return;
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % slides.length);
-    }, 6000);
+    }, 5000);
     return () => clearInterval(timer);
   }, [paused, slides.length]);
 
   return (
     <section
-      className="relative h-[560px] overflow-hidden bg-pine-deep sm:h-[600px] lg:h-[680px]"
+      className="relative h-[560px] overflow-hidden bg-ink sm:h-[600px] lg:h-[680px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
@@ -62,7 +62,7 @@ export function HeroSlider({ slides }: HeroSliderProps) {
               )}
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-pine-deep/95 via-pine-deep/70 to-pine-deep/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/15" />
 
           <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
