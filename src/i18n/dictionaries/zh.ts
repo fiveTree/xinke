@@ -685,6 +685,7 @@ export const zh: Dictionary = {
     phone: '电话 / WhatsApp',
     phonePlaceholder: '+86 138 0000 0000',
     country: '国家',
+    productLabel: '意向产品',
     countryPlaceholder: '您所在的国家',
     message: '留言内容',
     messagePlaceholder: '请告诉我们您的物料、产能与项目需求……',

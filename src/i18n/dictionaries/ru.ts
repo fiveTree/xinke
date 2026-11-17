@@ -699,6 +699,7 @@ export const ru: Dictionary = {
     phone: 'Телефон / WhatsApp',
     phonePlaceholder: '+7 900 000 00 00',
     country: 'Страна',
+    productLabel: 'Интересующий продукт',
     countryPlaceholder: 'Ваша страна',
     message: 'Сообщение',
     messagePlaceholder: 'Расскажите о вашем сырье, производительности и требованиях проекта...',

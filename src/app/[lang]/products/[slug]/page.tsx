@@ -65,6 +65,13 @@ export default async function ProductDetailPage({
                 </Link>
               </Reveal>
 
+              {/* Product name */}
+              <Reveal delay={30}>
+                <h1 className="mt-3 font-display text-3xl font-semibold text-pine uppercase sm:text-4xl">
+                  {product.name}
+                </h1>
+              </Reveal>
+
               {(product.power || product.output) && (
                 <Reveal delay={60}>
                   <div className="mt-5 border border-line bg-white">
@@ -123,7 +130,7 @@ export default async function ProductDetailPage({
               <Reveal delay={160}>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
-                    href={`/${lang}/contact`}
+                    href={`/${lang}/contact?product=${encodeURIComponent(product.name)}`}
                     className="inline-flex h-12 items-center gap-2 bg-amber px-7 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
                   >
                     {dict.productDetail.inquiryCta}

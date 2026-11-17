@@ -8,12 +8,16 @@ import { ContactForm } from '@/components/contact-form';
 
 export default async function ContactPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<{ product?: string }>;
 }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
+  const { product } = await searchParams;
+  const productName = product?.trim().slice(0, 120) || undefined;
 
   const contactItems = [
     {
@@ -87,7 +91,7 @@ export default async function ContactPage({
                 {dict.contactPage.formTitle}
               </h2>
               <div className="mt-6">
-                <ContactForm dict={dict.form} />
+                <ContactForm dict={dict.form} productName={productName} />
               </div>
             </div>
           </Reveal>

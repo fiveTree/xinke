@@ -699,6 +699,7 @@ export const es: Dictionary = {
     phone: 'Teléfono / WhatsApp',
     phonePlaceholder: '+34 600 000 000',
     country: 'País',
+    productLabel: 'Producto de interés',
     countryPlaceholder: 'Su país',
     message: 'Mensaje',
     messagePlaceholder: 'Cuéntenos sobre su material, capacidad y requisitos del proyecto...',

@@ -697,6 +697,7 @@ export const en = {
     phone: 'Phone / WhatsApp',
     phonePlaceholder: '+1 555 000 0000',
     country: 'Country',
+    productLabel: 'Interested Product',
     countryPlaceholder: 'Your country',
     message: 'Message',
     messagePlaceholder: 'Tell us about your material, capacity and project requirements...',

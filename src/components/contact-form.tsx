@@ -11,7 +11,13 @@ type FormDict = Dictionary['form'];
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-export function ContactForm({ dict }: { dict: FormDict }) {
+export function ContactForm({
+  dict,
+  productName,
+}: {
+  dict: FormDict;
+  productName?: string;
+}) {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -20,12 +26,15 @@ export function ContactForm({ dict }: { dict: FormDict }) {
     const form = event.currentTarget;
     const data = new FormData(form);
 
+    const userMessage = String(data.get('message') ?? '').trim();
     const payload = {
       name: String(data.get('name') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
       phone: String(data.get('phone') ?? '').trim(),
       country: String(data.get('country') ?? '').trim(),
-      message: String(data.get('message') ?? '').trim(),
+      message: productName
+        ? `${dict.productLabel}: ${productName}\n${userMessage}`
+        : userMessage,
     };
 
     if (!payload.name || !payload.email || !payload.message) {
@@ -69,6 +78,18 @@ export function ContactForm({ dict }: { dict: FormDict }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {productName && (
+        <div className="space-y-1.5">
+          <Label htmlFor="inquiry-product">{dict.productLabel}</Label>
+          <Input
+            id="inquiry-product"
+            name="product"
+            readOnly
+            value={productName}
+            className="h-11 rounded-sm border-amber/60 bg-amber/10 font-semibold text-pine"
+          />
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="inquiry-name">{dict.name} *</Label>
