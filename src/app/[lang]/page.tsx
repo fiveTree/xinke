@@ -351,30 +351,30 @@ export default async function HomePage({
       </section>
 
       {/* Contact CTA */}
-      <section className="bg-ink py-16 lg:py-24">
+      <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
           <div className="lg:col-span-2">
             <Reveal>
-              <h2 className="font-display text-3xl leading-tight font-semibold text-white uppercase sm:text-4xl">
+              <h2 className="font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
                 {dict.contactCta.heading}
               </h2>
-              <p className="mt-4 leading-relaxed text-white/70">
+              <p className="mt-4 leading-relaxed text-ink/70">
                 {dict.contactCta.description}
               </p>
             </Reveal>
             <div className="mt-8 space-y-5">
               <Reveal delay={80}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber-dark clip-corner">
                     <Phone className="size-5" />
                   </span>
                   <div>
-                    <p className="text-xs tracking-widest text-white/50 uppercase">
+                    <p className="text-xs tracking-widest text-ink/50 uppercase">
                       {dict.contactCta.phoneLabel}
                     </p>
                     <a
                       href={`tel:${dict.contactCta.phone.replace(/[^+\d]/g, '')}`}
-                      className="font-display text-lg font-semibold text-white transition-colors hover:text-amber"
+                      className="font-display text-lg font-semibold text-pine transition-colors hover:text-amber-dark"
                     >
                       {dict.contactCta.phone}
                     </a>
@@ -383,16 +383,16 @@ export default async function HomePage({
               </Reveal>
               <Reveal delay={160}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber-dark clip-corner">
                     <Mail className="size-5" />
                   </span>
                   <div>
-                    <p className="text-xs tracking-widest text-white/50 uppercase">
+                    <p className="text-xs tracking-widest text-ink/50 uppercase">
                       {dict.contactCta.emailLabel}
                     </p>
                     <a
                       href={`mailto:${dict.contactCta.email}`}
-                      className="font-display text-lg font-semibold text-white transition-colors hover:text-amber"
+                      className="font-display text-lg font-semibold text-pine transition-colors hover:text-amber-dark"
                     >
                       {dict.contactCta.email}
                     </a>
@@ -401,14 +401,14 @@ export default async function HomePage({
               </Reveal>
               <Reveal delay={240}>
                 <div className="flex items-center gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber clip-corner">
+                  <span className="flex size-12 shrink-0 items-center justify-center bg-amber/15 text-amber-dark clip-corner">
                     <MessageSquare className="size-5" />
                   </span>
                   <div>
-                    <p className="text-xs tracking-widest text-white/50 uppercase">
+                    <p className="text-xs tracking-widest text-ink/50 uppercase">
                       {dict.contactCta.whatsappLabel}
                     </p>
-                    <p className="font-display text-lg font-semibold text-white">
+                    <p className="font-display text-lg font-semibold text-pine">
                       {dict.contactCta.whatsapp}
                     </p>
                   </div>
@@ -417,7 +417,7 @@ export default async function HomePage({
             </div>
           </div>
           <Reveal className="lg:col-span-3" delay={120}>
-            <div className="bg-paper p-6 sm:p-8">
+            <div className="border border-line bg-paper p-6 sm:p-8">
               <ContactForm dict={dict.form} />
             </div>
           </Reveal>
