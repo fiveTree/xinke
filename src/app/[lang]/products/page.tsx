@@ -111,14 +111,14 @@ export default async function ProductsPage({
                   <div className="group flex h-full flex-col border-t-2 border-amber bg-white transition-shadow hover:shadow-xl hover:shadow-pine/10">
                     <Link
                       href={`/${lang}/products/${product.slug}`}
-                      className="relative block aspect-[4/3] overflow-hidden"
+                      className="relative block aspect-[4/3] overflow-hidden bg-white"
                     >
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="object-contain p-3 transition-transform duration-700 group-hover:scale-105"
                       />
                     </Link>
                     <div className="flex flex-1 flex-col p-5">

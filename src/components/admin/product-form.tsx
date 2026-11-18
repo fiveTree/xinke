@@ -231,7 +231,7 @@ export function ProductForm({
             <img
               src={form.image}
               alt="产品图片预览"
-              className="h-40 border border-line object-cover"
+              className="h-40 border border-line bg-white object-contain"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}
