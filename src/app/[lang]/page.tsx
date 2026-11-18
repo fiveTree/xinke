@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { getLatestArticles } from '@/lib/articles-store';
 import { notFound } from 'next/navigation';
 import { HeroSlider } from '@/components/home/hero-slider';
 import { SectionHeading } from '@/components/section-heading';
@@ -28,6 +29,7 @@ export default async function HomePage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
+  const latestNews = await getLatestArticles(lang, 'news', 3);
 
   return (
     <>
@@ -312,10 +314,13 @@ export default async function HomePage({
             cta={{ href: `/${lang}/news`, label: dict.news.viewAll }}
           />
           <div className="grid gap-6 md:grid-cols-3">
-            {dict.news.items.map((item, i) => (
+            {latestNews.map((item, i) => (
               <Reveal key={item.slug} delay={i * 100}>
                 <article className="group h-full bg-white">
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <Link
+                    href={`/${lang}/news/${item.slug}`}
+                    className="relative block aspect-[16/10] overflow-hidden"
+                  >
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -327,16 +332,16 @@ export default async function HomePage({
                     <span className="absolute top-4 left-4 bg-pine px-2.5 py-1 text-xs font-semibold tracking-wider text-white uppercase">
                       {item.category}
                     </span>
-                  </div>
+                  </Link>
                   <div className="p-6">
                     <time className="text-xs font-medium tracking-wider text-ink/50 uppercase">
                       {item.date}
                     </time>
                     <h3 className="mt-2 line-clamp-3 font-display text-lg leading-snug font-semibold text-pine transition-colors group-hover:text-amber-dark">
-                      <Link href={`/${lang}/news`}>{item.title}</Link>
+                      <Link href={`/${lang}/news/${item.slug}`}>{item.title}</Link>
                     </h3>
                     <Link
-                      href={`/${lang}/news`}
+                      href={`/${lang}/news/${item.slug}`}
                       className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-dark"
                     >
                       {dict.news.readMore}

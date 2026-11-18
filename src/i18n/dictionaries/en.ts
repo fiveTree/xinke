@@ -10,6 +10,7 @@ export const en = {
     solutions: 'Solutions',
     about: 'About Us',
     news: 'News',
+    cases: 'Case Studies',
     contact: 'Contact',
   },
   header: {
@@ -801,6 +802,14 @@ export const en = {
   newsPage: {
     title: 'News & Cases',
     subtitle: 'Project delivery stories and company updates from XINKE.',
+  },
+  casesPage: {
+    title: 'Case Studies',
+    subtitle: 'XINKE project delivery stories worldwide — complete pellet lines from raw material to finished pellets.',
+  },
+  articlePage: {
+    backToList: 'Back to List',
+    ctaLabel: 'Discuss a Similar Project',
   },
   contactPage: {
     title: 'Contact Us',

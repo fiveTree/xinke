@@ -10,8 +10,8 @@ interface LocalePayload {
   body?: unknown;
 }
 
-/** 富文本基础消毒：去 script/iframe/事件属性/javascript: 链接 */
-function sanitizeHtml(html: string): string {
+/** 富文本基础消毒：去 script/iframe/事件属性/javascript: 链接（方案与文章共用） */
+export function sanitizeHtml(html: string): string {
   return html
     .replace(/<\s*(script|iframe|object|embed|form)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
     .replace(/<\s*(script|iframe|object|embed|form)[^>]*\/?>/gi, '')

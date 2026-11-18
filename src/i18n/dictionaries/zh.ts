@@ -12,6 +12,7 @@ export const zh: Dictionary = {
     solutions: '解决方案',
     about: '关于我们',
     news: '新闻动态',
+    cases: '案例研究',
     contact: '联系我们',
   },
   header: {
@@ -786,6 +787,14 @@ export const zh: Dictionary = {
   newsPage: {
     title: '新闻与案例',
     subtitle: '来自新颗重工的项目交付故事与公司动态。',
+  },
+  casesPage: {
+    title: '案例研究',
+    subtitle: '新颗重工全球项目交付实录——从原料到颗粒的完整产线落地。',
+  },
+  articlePage: {
+    backToList: '返回列表',
+    ctaLabel: '咨询类似项目',
   },
   contactPage: {
     title: '联系我们',

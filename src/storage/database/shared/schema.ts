@@ -1,4 +1,4 @@
-import { pgTable, serial, timestamp, varchar, integer, boolean, text, jsonb, index } from "drizzle-orm/pg-core"
+import { pgTable, serial, timestamp, varchar, integer, boolean, text, jsonb, index, unique } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 
 
@@ -48,6 +48,28 @@ export const adminSolutions = pgTable(
 	]
 );
 
+// 管理后台可编辑的文章（新闻 + 案例研究共用）。kind 区分类型：news=公司新闻, case=案例研究。
+// content 结构：{ en: { title, category, excerpt, body(富文本HTML) }, zh: {...}, es: {...}, ru: {...} }
+export const adminArticles = pgTable(
+	"admin_articles",
+	{
+		id: varchar("id", { length: 36 }).primaryKey().default(sql`gen_random_uuid()`),
+		slug: varchar("slug", { length: 128 }).notNull(),
+		kind: varchar("kind", { length: 16 }).notNull(),
+		image: varchar("image", { length: 512 }).notNull().default(""),
+		date: varchar("date", { length: 16 }).notNull().default(""),
+		sort_order: integer("sort_order").notNull().default(0),
+		content: jsonb("content").notNull(),
+		created_at: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+		updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+	},
+	(table) => [
+		index("admin_articles_kind_idx").on(table.kind),
+		index("admin_articles_sort_order_idx").on(table.sort_order),
+		unique("admin_articles_kind_slug_unique").on(table.kind, table.slug),
+	]
+);
+
 // 联系表单询盘
 export const inquiries = pgTable(
 	"inquiries",
@@ -69,4 +91,5 @@ export const inquiries = pgTable(
 
 export type AdminProduct = typeof adminProducts.$inferSelect;
 export type AdminSolution = typeof adminSolutions.$inferSelect;
+export type AdminArticle = typeof adminArticles.$inferSelect;
 export type Inquiry = typeof inquiries.$inferSelect;

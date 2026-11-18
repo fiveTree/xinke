@@ -12,6 +12,7 @@ export const ru: Dictionary = {
     solutions: 'Решения',
     about: 'О компании',
     news: 'Новости',
+    cases: 'Кейсы',
     contact: 'Контакты',
   },
   header: {
@@ -802,6 +803,14 @@ export const ru: Dictionary = {
   newsPage: {
     title: 'Новости и проекты',
     subtitle: 'Истории реализации проектов и новости компании XINKE.',
+  },
+  casesPage: {
+    title: 'Кейсы',
+    subtitle: 'Истории поставок проектов XINKE по всему миру — комплексные линии гранулирования от сырья до готовых гранул.',
+  },
+  articlePage: {
+    backToList: 'Назад к списку',
+    ctaLabel: 'Обсудить похожий проект',
   },
   contactPage: {
     title: 'Контакты',

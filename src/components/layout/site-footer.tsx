@@ -15,6 +15,7 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
     { href: `/${lang}/solutions`, label: dict.nav.solutions },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/news`, label: dict.nav.news },
+    { href: `/${lang}/cases`, label: dict.nav.cases },
     { href: `/${lang}/contact`, label: dict.nav.contact },
   ];
 

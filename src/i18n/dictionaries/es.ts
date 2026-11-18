@@ -12,6 +12,7 @@ export const es: Dictionary = {
     solutions: 'Soluciones',
     about: 'Nosotros',
     news: 'Noticias',
+    cases: 'Casos de éxito',
     contact: 'Contacto',
   },
   header: {
@@ -803,6 +804,14 @@ export const es: Dictionary = {
   newsPage: {
     title: 'Noticias y Casos',
     subtitle: 'Historias de entrega de proyectos y novedades de XINKE.',
+  },
+  casesPage: {
+    title: 'Casos de éxito',
+    subtitle: 'Historias de entrega de proyectos XINKE en todo el mundo: líneas completas de peletización, de la materia prima al pellet final.',
+  },
+  articlePage: {
+    backToList: 'Volver a la lista',
+    ctaLabel: 'Consultar un proyecto similar',
   },
   contactPage: {
     title: 'Contáctenos',

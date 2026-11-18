@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ExternalLink, Layers, LayoutDashboard, LogOut, Mail, Menu, Package, X } from 'lucide-react';
+import { Briefcase, ExternalLink, Layers, LayoutDashboard, LogOut, Mail, Menu, Newspaper, Package, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/admin', label: '仪表盘', icon: LayoutDashboard, exact: true },
   { href: '/admin/products', label: '产品管理', icon: Package, exact: false },
   { href: '/admin/solutions', label: '解决方案', icon: Layers, exact: false },
+  { href: '/admin/news', label: '新闻管理', icon: Newspaper, exact: false },
+  { href: '/admin/cases', label: '案例研究', icon: Briefcase, exact: false },
   { href: '/admin/inquiries', label: '询盘管理', icon: Mail, exact: false },
 ];
 

@@ -41,7 +41,8 @@ src/
 │   │   ├── solutions/list/page.tsx        # 方案列表（force-dynamic）：粘性分类锚点导航 + 两分类方案卡（图/名称/适配场景/查看详情）
 │   │   ├── solutions/detail/[slug]/page.tsx # 方案详情（force-dynamic）：主图 + 适配场景 + 富文本正文 + CTA（/contact?product=方案名）
 │   │   ├── about/page.tsx             # 关于我们
-│   │   ├── news/page.tsx              # 新闻案例
+│   │   ├── news/page.tsx + news/[slug]/page.tsx      # 新闻列表 + 详情（force-dynamic，接 articles-store）
+│   │   └── cases/page.tsx + cases/[slug]/page.tsx    # 案例研究列表 + 详情（同上，kind=case）
 │   │   └── contact/page.tsx           # 联系我们
 │   ├── admin/                 # 管理后台（独立于 [lang]，自带根布局，middleware 已放行）
 │   │   ├── layout.tsx         # 独立根布局（html/body，不含营销站 Header/Footer）
@@ -50,6 +51,8 @@ src/
 │   │       ├── page.tsx       # 仪表盘（产品/询盘统计+最新询盘）
 │   │       ├── products/      # 产品管理：列表 + new + edit?id=xx 编辑（不用 [id] 动态段，避开部署丢 chunk 问题）
 │   │       ├── solutions/     # 方案管理：列表 + new + edit?id=xx（同产品查询参数模式；表单含四语 Tab + 富文本编辑器）
+│   │       ├── news/          # 新闻管理：列表 + new + edit?id=xx（kind=news）
+│   │       ├── cases/         # 案例研究管理：同上（kind=case），与新闻共用 articles API/表单
 │   │       └── inquiries/     # 询盘管理：已读/删除
 │   └── api/
 │       ├── inquiry/route.ts           # 询盘表单：校验后写入 inquiries 表（失败保留日志兜底）
@@ -57,6 +60,7 @@ src/
 │           ├── login|logout/          # 登录签发 HMAC 会话 Cookie / 登出清除
 │           ├── products/ + [id]/      # 产品 CRUD（POST 创建 / PUT 更新 / DELETE 删除）
 │           ├── solutions/ + [id]/     # 方案 CRUD（同产品结构）
+│           ├── articles/ + [id]/      # 文章 CRUD（kind=news|case 区分新闻/案例，GET 支持 ?kind= 过滤）
 │           └── inquiries/ + [id]/     # 询盘列表 / PATCH 已读 / DELETE
 ├── lib/
 │   ├── admin-auth.ts          # 账号密码校验 + HMAC 签名会话（7天），密钥可用 ADMIN_SECRET 覆盖
@@ -64,6 +68,8 @@ src/
 │   └── products-store.ts      # 产品数据层：DB 优先 + 字典兜底 + 懒播种 + 30s 缓存
 │   ├── solutions-store.ts     # 方案数据层：同产品模式（懒播种 16 条：10 动物 + 6 原料；BODY_TEMPLATES 四语富文本种子正文）
 │   ├── solution-validation.ts # 方案请求体校验 + sanitizeHtml 富文本消毒（去 script/事件属性/javascript:）
+│   ├── articles-store.ts      # 新闻/案例数据层：admin_articles 表按 kind 区分，DB 优先 + 懒播种 5 条（3 新闻 + 2 案例取自字典 Case Studies 分类）+ 30s 缓存
+│   ├── article-validation.ts  # 文章请求体校验（slug/kind/date/四语 content），消毒复用 solution-validation.sanitizeHtml
 ├── storage/database/
 │   ├── supabase-client.ts     # Supabase 客户端模板（service_role_key，绕过 RLS）
 │   └── shared/schema.ts       # Drizzle 表定义（改表后执行 coze-coding-ai db upgrade）
@@ -85,6 +91,7 @@ src/
 - **数据存储**：Supabase（Postgres）。`admin_products` 表存产品（`content` JSONB 含 en/zh/es/ru 四语），`inquiries` 表存询盘；RLS 已启用、无 policy，后端 service_role_key 绕过。
 - **数据流**：前台产品中心（列表+详情）经 `lib/products-store.ts` 读 DB；表为空时自动从四份字典播种；DB 不可用时回退字典。后台增删改后 `invalidateProductsCache()` 清缓存，前台实时生效。
 - **解决方案 CMS**：`admin_solutions` 表（slug unique / category_id∈{animal-feed,biomass} / image / sort_order / content JSONB 四语 {name, scenario, body 富文本HTML}）。前台 `/solutions` 概览（两张分类卡）→ `/solutions/list`（两分类锚点分区）→ `/solutions/detail/[slug]`（富文本正文），数据经 `lib/solutions-store.ts`（DB 优先 + 懒播种 16 条：10 动物 slug 同 animals 图名 + 6 原料 slug 剥除 material- 前缀；正文种子为 BODY_TEMPLATES 四语模板）。后台 `/admin/solutions`（列表/new/edit?id=，复用上传接口；富文本编辑器 `components/admin/rich-text-editor.tsx`，contentEditable+execCommand）。后台增删改后 `invalidateSolutionsCache()` 清缓存。
+- **新闻/案例 CMS**：`admin_articles` 表（(kind,slug) 联合唯一 / kind∈{news,case} / image / date / sort_order / content JSONB 四语 {title, category, excerpt, body 富文本HTML}）。前台 `/news` 与 `/cases` 列表（ArticleCard）→ `/news/[slug]` 与 `/cases/[slug]` 详情（ArticleDetail：标题/分类徽章/日期/主图/富文本正文/CTA），首页新闻区取 `getLatestArticles(lang,'news',3)`。数据经 `lib/articles-store.ts`（同方案模式，空表懒播种 3 新闻 + 2 案例）。后台 `/admin/news` 与 `/admin/cases` 两个菜单，共用 `article-form.tsx`（四语 Tab + 富文本）/`article-list.tsx`/`edit-article-page.tsx`。
 - **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`。⚠️ **新增表时不要先跑 `db generate-models`**：它会从远端回写覆盖 `schema.ts`，把尚未推库的新表定义冲掉，且生成语法损坏的 `.default(')`（引号未闭合）；仅当需要同步远端既有表结构到代码时才用它，用后必须人工检查修复。
 
 ### 产品图片上传
