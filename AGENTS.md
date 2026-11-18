@@ -46,7 +46,7 @@ src/
 │   │   ├── login/page.tsx     # 登录页
 │   │   └── (panel)/           # 受保护路由组：layout 校验会话 Cookie，未登录跳 /admin/login
 │   │       ├── page.tsx       # 仪表盘（产品/询盘统计+最新询盘）
-│   │       ├── products/      # 产品管理：列表 + new + [id] 编辑
+│   │       ├── products/      # 产品管理：列表 + new + edit?id=xx 编辑（不用 [id] 动态段，避开部署丢 chunk 问题）
 │   │       └── inquiries/     # 询盘管理：已读/删除
 │   └── api/
 │       ├── inquiry/route.ts           # 询盘表单：校验后写入 inquiries 表（失败保留日志兜底）
@@ -119,4 +119,5 @@ src/
 - 询盘 API 校验后写入 `inquiries` 表（后台可管理）；DB 写入失败时完整内容保留在服务端日志（`[inquiry]` 前缀，见 app.log）兜底。未接邮件通知；如需对接再引入集成。
 - 后台登录态为自定义 HMAC Cookie，不是 Supabase Auth；改密码请改 `lib/admin-auth.ts` 中常量。
 - **会话 Cookie 必须区分协议下发**（`lib/admin-auth.ts#getSessionCookieOptions`）：公网/HTTPS（Host 非 localhost 或 x-forwarded-proto=https）→ `Secure + SameSite=None + Partitioned`（CHIPS），否则预览 iframe（第三方上下文）中浏览器拒存 Cookie，表现为"登录成功但跳回登录页"；HTTP localhost → `SameSite=Lax`（SameSite=None 无 Secure 会被拒）。登出清除须用相同属性。
+- **后台产品编辑页固定使用 `/admin/products/edit?id=xx` 查询参数形式**：`admin/(panel)/products/[id]` 动态路由的页面 chunk 在生产部署中两次丢失（路径同时含圆括号路由组与方括号动态段），已弃用该目录，不要恢复。
 - **后台登录/登出后的跳转禁止用 router.push**：未登录时 `/admin` 的 307 重定向结果会残留于客户端路由缓存，导致登录后 push 命中缓存被拉回登录页；必须用 `window.location.assign` 整页跳转。

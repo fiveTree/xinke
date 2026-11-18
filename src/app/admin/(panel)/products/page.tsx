@@ -95,7 +95,7 @@ export default async function AdminProductsPage() {
                         <td className="px-4 py-3">
                           <div className="flex items-center justify-end gap-3">
                             <Link
-                              href={`/admin/products/${p.id}`}
+                              href={`/admin/products/edit?id=${p.id}`}
                               className="text-xs font-semibold text-pine hover:underline"
                             >
                               编辑

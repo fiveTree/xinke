@@ -38,11 +38,13 @@ function toFormState(row: ProductRow): ProductFormInitial {
 }
 
 export default async function EditProductPage({
-  params,
+  searchParams,
 }: {
-  params: Promise<{ id: string }>;
+  searchParams: Promise<{ id?: string }>;
 }) {
-  const { id } = await params;
+  const { id } = await searchParams;
+  if (!id) notFound();
+
   const client = getSupabaseClient();
   const { data, error } = await client
     .from('admin_products')
