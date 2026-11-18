@@ -80,6 +80,10 @@ src/
 - **数据流**：前台产品中心（列表+详情）经 `lib/products-store.ts` 读 DB；表为空时自动从四份字典播种；DB 不可用时回退字典。后台增删改后 `invalidateProductsCache()` 清缓存，前台实时生效。
 - **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`（先 `db generate-models` 同步远端，防止覆盖）。
 
+### 产品图片上传
+
+- 后台产品表单支持上传图片：`POST /api/admin/upload`（需登录，限 JPG/PNG/WebP ≤5MB）→ S3 对象存储，返回 `/api/images/<key>` 永久路径写入产品 image 字段；`GET /api/images/[...key]` 负责读图（长缓存）。DB 只存该路径不存签名 URL（签名会过期）。
+- 表单内标注推荐尺寸：正方形 800×800 px 及以上白底产品图。
 ### 产品数据结构（重要）
 
 - **运行时数据在数据库**：前台产品中心读取 `admin_products` 表（见"管理后台"章节）；字典 `dict.products.categories` 仍提供分类元数据（名称/描述/封面图）与播种默认值。

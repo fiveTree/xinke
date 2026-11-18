@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import { ImagePlus, Loader2 } from 'lucide-react';
 
 const LOCALES = [
   { key: 'zh', label: '中文' },
@@ -67,6 +68,31 @@ export function ProductForm({
   const [activeTab, setActiveTab] = useState<LocaleKey>('zh');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+
+  const handleImageUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploadError('');
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        throw new Error(data.error ?? '上传失败，请重试');
+      }
+      setForm((prev) => ({ ...prev, image: data.url as string }));
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : '上传失败，请重试');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   function setLocaleField(locale: LocaleKey, field: keyof LocaleFormState, value: string) {
     setForm((prev) => ({
@@ -162,13 +188,39 @@ export function ProductForm({
               className={inputCls}
             />
           </div>
-          <div>
-            <label className={labelCls}>图片路径（如 /products/xxx.jpg）</label>
+          <div className="sm:col-span-2">
+            <label className={labelCls}>产品图片</label>
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+                className="inline-flex h-10 items-center gap-2 border border-pine px-4 text-xs font-semibold text-pine transition-colors clip-corner hover:bg-pine hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {uploading ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
+                {uploading ? '上传中…' : form.image ? '上传新图片' : '上传图片'}
+              </button>
+              {form.image && (
+                <span className="text-xs break-all text-ink/50">{form.image}</span>
+              )}
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-ink/50">
+              推荐尺寸：<span className="font-semibold text-amber-dark">正方形 800×800 px 及以上</span>
+              （1:1 白底产品图在列表与详情页展示效果最佳），支持 JPG / PNG / WebP，单张不超过 5MB
+            </p>
+            {uploadError && <p className="mt-1 text-xs font-medium text-red-600">{uploadError}</p>}
             <input
               value={form.image}
               onChange={(e) => setForm({ ...form, image: e.target.value })}
-              placeholder="/products/xxx.jpg"
-              className={inputCls}
+              placeholder="/products/xxx.jpg，或点击上方按钮上传后自动填充"
+              className={`${inputCls} mt-2`}
             />
           </div>
         </div>
