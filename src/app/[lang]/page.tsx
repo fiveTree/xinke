@@ -221,47 +221,58 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Solutions / materials */}
+      {/* Solutions / categories */}
       <section className="bg-sand py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dict.solutions.eyebrow}
-            heading={dict.solutions.heading}
-            description={dict.solutions.description}
-            align="left"
-            cta={{ href: `/${lang}/solutions`, label: dict.solutions.cta }}
+            heading={dict.solutions.listHeading}
+            description={dict.solutions.listDescription}
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {dict.solutions.materials.map((material, i) => (
-              <Reveal key={material.name} delay={(i % 3) * 100}>
-                <Link
-                  href={`/${lang}/solutions`}
-                  className="group relative block aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm"
-                >
-                  <Image
-                    src={material.image}
-                    alt={material.name}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <h3 className="font-display text-lg font-semibold text-white uppercase">
-                      {material.name}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm text-white/70">
-                      {material.description}
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-amber uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      {dict.solutions.readMore}
-                      <ArrowRight className="size-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {(['animal-feed', 'biomass'] as const).map((catId, i) => {
+              const cat = dict.solutions.categories[catId];
+              return (
+                <Reveal key={catId} delay={i * 120}>
+                  <Link
+                    href={`/${lang}/solutions/list#${catId}`}
+                    className="group relative block aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm sm:aspect-[16/10]"
+                  >
+                    <Image
+                      src={cat.image}
+                      alt={cat.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                      <div className="mb-3 flex max-w-md flex-wrap gap-1.5">
+                        {cat.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-white/25 bg-white/10 px-2 py-0.5 text-xs text-white/90 backdrop-blur-sm"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-white uppercase sm:text-3xl">
+                        {cat.name}
+                      </h3>
+                      <p className="mt-2 hidden max-w-md text-sm leading-relaxed text-white/75 sm:block">
+                        {cat.desc}
+                      </p>
+                      <span className="mt-5 inline-flex items-center gap-2 bg-amber px-5 py-2.5 font-display text-xs font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner group-hover:bg-amber-dark">
+                        {dict.solutions.viewSolutions}
+                        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
