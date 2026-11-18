@@ -642,11 +642,13 @@ export const en = {
         name: 'Animal Feed Pellet Solutions',
         desc: 'Tailored pelletizing solutions for poultry, livestock and specialty animals — matched dies, formulas and process flow.',
         image: '/animals/cattle.jpg',
+        tags: ['Chicken', 'Duck', 'Goose', 'Pig', 'Cattle', 'Sheep', 'Horse', 'Deer', 'Rabbit', 'Camel'],
       },
       biomass: {
         name: 'Biomass & Waste Pellet Solutions',
         desc: 'Reliable pelletizing solutions for wood, agro residues and solid waste — from single machines to complete lines.',
         image: '/material-log.jpg',
+        tags: ['Logs', 'Sawdust', 'Agro Waste', 'Nail Wood', 'EFB & Soft Biomass', 'RDF & Special Materials'],
       },
     },
     viewSolutions: 'View Solutions',

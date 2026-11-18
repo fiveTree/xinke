@@ -632,11 +632,13 @@ export const zh: Dictionary = {
         name: '动物饲料颗粒方案',
         desc: '面向家禽、家畜与特种养殖动物的制粒方案，匹配模具、配方与工艺流程。',
         image: '/animals/cattle.jpg',
+        tags: ['鸡', '鸭', '鹅', '猪', '牛', '羊', '马', '鹿', '兔子', '骆驼'],
       },
       biomass: {
         name: '生物质与固废制粒方案',
         desc: '面向木材、农业剩余物与固废的可靠制粒方案，覆盖单机到成套生产线。',
         image: '/material-log.jpg',
+        tags: ['原木', '锯末', '农业废物', '含钉木材', 'EFB 与软质生物质', 'RDF 与特殊材料'],
       },
     },
     viewSolutions: '查看具体方案',

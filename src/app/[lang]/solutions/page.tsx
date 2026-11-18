@@ -70,7 +70,7 @@ export default async function SolutionsPage({
                 <Reveal key={catId} delay={i * 120}>
                   <Link
                     href={`/${lang}/solutions/list#${catId}`}
-                    className="group relative block aspect-[16/10] overflow-hidden border border-line bg-white shadow-sm"
+                    className="group relative block aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm sm:aspect-[16/10]"
                   >
                     <Image
                       src={cat.image}
@@ -81,14 +81,24 @@ export default async function SolutionsPage({
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                       <h3 className="font-display text-2xl font-semibold text-white uppercase sm:text-3xl">
                         {cat.name}
                       </h3>
-                      <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">
+                      <p className="mt-2 hidden max-w-md text-sm leading-relaxed text-white/75 sm:block">
                         {cat.desc}
                       </p>
-                      <span className="mt-5 inline-flex items-center gap-2 bg-amber px-5 py-2.5 font-display text-xs font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner group-hover:bg-amber-dark">
+                      <div className="mt-3 flex max-w-md flex-wrap gap-1.5 sm:mt-4">
+                        {cat.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white/85 backdrop-blur-sm"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="mt-4 inline-flex items-center gap-2 bg-amber px-5 py-2.5 font-display text-xs font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner group-hover:bg-amber-dark sm:mt-5">
                         {dict.solutions.viewSolutions}
                         <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>

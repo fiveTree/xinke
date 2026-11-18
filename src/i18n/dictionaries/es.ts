@@ -644,11 +644,13 @@ export const es: Dictionary = {
         name: 'Soluciones de pellets para alimento animal',
         desc: 'Soluciones de peletización para aves, ganado y animales especiales: matrices, fórmulas y procesos a medida.',
         image: '/animals/cattle.jpg',
+        tags: ['Pollo', 'Pato', 'Ganso', 'Cerdo', 'Ganado bovino', 'Oveja', 'Caballo', 'Ciervo', 'Conejo', 'Camello'],
       },
       biomass: {
         name: 'Soluciones de pellets de biomasa y residuos',
         desc: 'Soluciones fiables para madera, residuos agrícolas y desechos sólidos, desde máquinas hasta líneas completas.',
         image: '/material-log.jpg',
+        tags: ['Troncos', 'Aserrín', 'Residuos agrícolas', 'Madera con clavos', 'EFB y biomasa blanda', 'RDF y materiales especiales'],
       },
     },
     viewSolutions: 'Ver soluciones',
