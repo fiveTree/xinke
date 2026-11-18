@@ -86,13 +86,15 @@ src/
 
 ### 管理后台（重要）
 
-- **入口**：`/admin`（如 `https://<域名>/admin`），登录页 `/admin/login`；账号 `18937850121`，密码 `nancy0121`（按客户要求硬编码于 `lib/admin-auth.ts`）。
+- **入口**：`/admin`（如 `https://<域名>/admin`），登录页 `/admin/login`；默认账号 `18937850121`，密码 `nancy0121`（首次访问 `admin_users` 表为空时自动播种，登录后可在后台新增/删除账号）。
+- **账号管理**：`admin_users` 表（id / username unique / password_hash / created_at，RLS 已启用无 policy）。密码用 `crypto.scryptSync` 加盐哈希存储（`salt:hash`），绝不落库明文；`lib/users-store.ts` 提供列表/新增/删除/校验（DB 不可用时登录一律 fail-closed，防被删账号在 DB 故障时复活）。会话 Cookie（`xk_admin_session`）为 `{exp}.{usernameBase64url}.{sig}` 三段式，签名载荷携带用户名，`verifySessionToken` 返回用户名；`/api/admin/users`（GET/POST）+ `[id]`（DELETE 禁止删除当前登录账号）。后台页面 `/admin/users`（UsersManager），导航含「账号管理」。
 - **会话**：登录签发 HMAC-SHA256 签名 Cookie（`xk_admin_session`，httpOnly，7 天）；`(panel)/layout.tsx` 与所有 `/api/admin/*` 均校验。
 - **数据存储**：Supabase（Postgres）。`admin_products` 表存产品（`content` JSONB 含 en/zh/es/ru 四语），`inquiries` 表存询盘；RLS 已启用、无 policy，后端 service_role_key 绕过。
 - **数据流**：前台产品中心（列表+详情）经 `lib/products-store.ts` 读 DB；表为空时自动从四份字典播种；DB 不可用时回退字典。后台增删改后 `invalidateProductsCache()` 清缓存，前台实时生效。
 - **解决方案 CMS**：`admin_solutions` 表（slug unique / category_id∈{animal-feed,biomass} / image / sort_order / content JSONB 四语 {name, scenario, body 富文本HTML}）。前台 `/solutions` 概览（两张分类卡）→ `/solutions/list`（两分类锚点分区）→ `/solutions/detail/[slug]`（富文本正文），数据经 `lib/solutions-store.ts`（DB 优先 + 懒播种 16 条：10 动物 slug 同 animals 图名 + 6 原料 slug 剥除 material- 前缀；正文种子为 BODY_TEMPLATES 四语模板）。后台 `/admin/solutions`（列表/new/edit?id=，复用上传接口；富文本编辑器 `components/admin/rich-text-editor.tsx`，contentEditable+execCommand）。后台增删改后 `invalidateSolutionsCache()` 清缓存。
 - **新闻/案例 CMS**：`admin_articles` 表（(kind,slug) 联合唯一 / kind∈{news,case} / image / date / sort_order / content JSONB 四语 {title, category, excerpt, body 富文本HTML}）。前台 `/news` 与 `/cases` 列表（ArticleCard）→ `/news/[slug]` 与 `/cases/[slug]` 详情（ArticleDetail：标题/分类徽章/日期/主图/富文本正文/CTA），首页新闻区取 `getLatestArticles(lang,'news',3)`。数据经 `lib/articles-store.ts`（同方案模式，空表懒播种 3 新闻 + 2 案例）。后台 `/admin/news` 与 `/admin/cases` 两个菜单，共用 `article-form.tsx`（四语 Tab + 富文本）/`article-list.tsx`/`edit-article-page.tsx`。
 - **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`。⚠️ **新增表时不要先跑 `db generate-models`**：它会从远端回写覆盖 `schema.ts`，把尚未推库的新表定义冲掉，且生成语法损坏的 `.default(')`（引号未闭合）；仅当需要同步远端既有表结构到代码时才用它，用后必须人工检查修复。
+- ⚠️ **`db upgrade`（drizzle-kit push --force）有交互提示且可能静默跳表**：新增表时若输出只有「Database schema updated successfully」而无任何 diff 说明，很可能表没建出来（`关注重复唯一约束名告警`）。此时用 `coze-coding-ai db upgrade -v` 看真实 diff；仍缺失则从项目环境变量取 `PGDATABASE_URL`（`coze_workload_identity`）直连 pg 手工建表（DDL 与 schema.ts 定义一致，开启 `ENABLE ROW LEVEL SECURITY`），并执行 `NOTIFY pgrst, 'reload schema'` 刷新 PostgREST 缓存后接口才能查到该表（`Could not find the table ... in the schema cache` 即缓存未刷新）。
 
 ### 产品图片上传
 

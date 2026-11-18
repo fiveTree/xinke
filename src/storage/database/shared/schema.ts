@@ -89,7 +89,22 @@ export const inquiries = pgTable(
 	]
 );
 
+// 管理后台登录账号（密码以 scrypt 哈希存储，绝不落库明文）
+export const adminUsers = pgTable(
+	"admin_users",
+	{
+		id: varchar("id", { length: 36 }).primaryKey().default(sql`gen_random_uuid()`),
+		username: varchar("username", { length: 64 }).notNull(),
+		password_hash: varchar("password_hash", { length: 255 }).notNull(),
+		created_at: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+	},
+	(table) => [
+		unique("admin_users_username_unique").on(table.username),
+	]
+);
+
 export type AdminProduct = typeof adminProducts.$inferSelect;
 export type AdminSolution = typeof adminSolutions.$inferSelect;
 export type AdminArticle = typeof adminArticles.$inferSelect;
+export type AdminUser = typeof adminUsers.$inferSelect;
 export type Inquiry = typeof inquiries.$inferSelect;

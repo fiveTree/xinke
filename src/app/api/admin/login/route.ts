@@ -16,18 +16,19 @@ export async function POST(request: NextRequest) {
   }
 
   const { username, password } = (body ?? {}) as Record<string, unknown>;
-  if (
-    typeof username !== 'string' ||
-    typeof password !== 'string' ||
-    !verifyAdminCredentials(username.trim(), password)
-  ) {
+  const ok =
+    typeof username === 'string' &&
+    typeof password === 'string' &&
+    (await verifyAdminCredentials(username.trim(), password));
+  if (!ok) {
     return NextResponse.json({ error: '账号或密码错误' }, { status: 401 });
   }
+  const cleanUsername = typeof username === 'string' ? username.trim() : '';
 
   const response = NextResponse.json({ success: true });
   response.cookies.set(
     ADMIN_COOKIE,
-    createSessionToken(),
+    createSessionToken(cleanUsername),
     getSessionCookieOptions(isHttpsRequest(request)),
   );
   return response;
