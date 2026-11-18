@@ -37,7 +37,9 @@ src/
 │   │   ├── page.tsx           # 首页：Hero轮播/实力/关于/热销产品/产品矩阵/解决方案/技术/新闻/表单
 │   │   ├── products/page.tsx          # 产品列表：粘性四分类锚点导航 + 分区产品卡（功率/产量徽章）
 │   │   ├── products/[slug]/page.tsx   # 产品详情（4语言×35产品静态生成，跨 categories 扁平查找）
-│   │   ├── solutions/page.tsx         # 解决方案（工艺流程+原料）
+│   │   ├── solutions/page.tsx         # 解决方案概览：工艺流程 + 两张方案分类卡（动物饲料/生物质固废）→ /solutions/list#锚点
+│   │   ├── solutions/list/page.tsx        # 方案列表（force-dynamic）：粘性分类锚点导航 + 两分类方案卡（图/名称/适配场景/查看详情）
+│   │   ├── solutions/detail/[slug]/page.tsx # 方案详情（force-dynamic）：主图 + 适配场景 + 富文本正文 + CTA（/contact?product=方案名）
 │   │   ├── about/page.tsx             # 关于我们
 │   │   ├── news/page.tsx              # 新闻案例
 │   │   └── contact/page.tsx           # 联系我们
@@ -47,17 +49,21 @@ src/
 │   │   └── (panel)/           # 受保护路由组：layout 校验会话 Cookie，未登录跳 /admin/login
 │   │       ├── page.tsx       # 仪表盘（产品/询盘统计+最新询盘）
 │   │       ├── products/      # 产品管理：列表 + new + edit?id=xx 编辑（不用 [id] 动态段，避开部署丢 chunk 问题）
+│   │       ├── solutions/     # 方案管理：列表 + new + edit?id=xx（同产品查询参数模式；表单含四语 Tab + 富文本编辑器）
 │   │       └── inquiries/     # 询盘管理：已读/删除
 │   └── api/
 │       ├── inquiry/route.ts           # 询盘表单：校验后写入 inquiries 表（失败保留日志兜底）
 │       └── admin/                     # 管理端 API（全部需 isAdminRequest 鉴权）
 │           ├── login|logout/          # 登录签发 HMAC 会话 Cookie / 登出清除
 │           ├── products/ + [id]/      # 产品 CRUD（POST 创建 / PUT 更新 / DELETE 删除）
+│           ├── solutions/ + [id]/     # 方案 CRUD（同产品结构）
 │           └── inquiries/ + [id]/     # 询盘列表 / PATCH 已读 / DELETE
 ├── lib/
 │   ├── admin-auth.ts          # 账号密码校验 + HMAC 签名会话（7天），密钥可用 ADMIN_SECRET 覆盖
 │   ├── product-validation.ts  # 产品请求体校验（slug/分类/四语内容清洗）
 │   └── products-store.ts      # 产品数据层：DB 优先 + 字典兜底 + 懒播种 + 30s 缓存
+│   ├── solutions-store.ts     # 方案数据层：同产品模式（懒播种 16 条：10 动物 + 6 原料；BODY_TEMPLATES 四语富文本种子正文）
+│   ├── solution-validation.ts # 方案请求体校验 + sanitizeHtml 富文本消毒（去 script/事件属性/javascript:）
 ├── storage/database/
 │   ├── supabase-client.ts     # Supabase 客户端模板（service_role_key，绕过 RLS）
 │   └── shared/schema.ts       # Drizzle 表定义（改表后执行 coze-coding-ai db upgrade）
@@ -78,7 +84,8 @@ src/
 - **会话**：登录签发 HMAC-SHA256 签名 Cookie（`xk_admin_session`，httpOnly，7 天）；`(panel)/layout.tsx` 与所有 `/api/admin/*` 均校验。
 - **数据存储**：Supabase（Postgres）。`admin_products` 表存产品（`content` JSONB 含 en/zh/es/ru 四语），`inquiries` 表存询盘；RLS 已启用、无 policy，后端 service_role_key 绕过。
 - **数据流**：前台产品中心（列表+详情）经 `lib/products-store.ts` 读 DB；表为空时自动从四份字典播种；DB 不可用时回退字典。后台增删改后 `invalidateProductsCache()` 清缓存，前台实时生效。
-- **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`（先 `db generate-models` 同步远端，防止覆盖）。
+- **解决方案 CMS**：`admin_solutions` 表（slug unique / category_id∈{animal-feed,biomass} / image / sort_order / content JSONB 四语 {name, scenario, body 富文本HTML}）。前台 `/solutions` 概览（两张分类卡）→ `/solutions/list`（两分类锚点分区）→ `/solutions/detail/[slug]`（富文本正文），数据经 `lib/solutions-store.ts`（DB 优先 + 懒播种 16 条：10 动物 slug 同 animals 图名 + 6 原料 slug 剥除 material- 前缀；正文种子为 BODY_TEMPLATES 四语模板）。后台 `/admin/solutions`（列表/new/edit?id=，复用上传接口；富文本编辑器 `components/admin/rich-text-editor.tsx`，contentEditable+execCommand）。后台增删改后 `invalidateSolutionsCache()` 清缓存。
+- **改表流程**：改 `schema.ts` → `coze-coding-ai db upgrade`。⚠️ **新增表时不要先跑 `db generate-models`**：它会从远端回写覆盖 `schema.ts`，把尚未推库的新表定义冲掉，且生成语法损坏的 `.default(')`（引号未闭合）；仅当需要同步远端既有表结构到代码时才用它，用后必须人工检查修复。
 
 ### 产品图片上传
 

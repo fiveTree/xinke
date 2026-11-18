@@ -637,6 +637,27 @@ export const en = {
         { name: 'Deer', image: '/animals/deer.jpg', description: 'Deer feed pellets, 4-6 mm, for venison and velvet farms.' },
       ],
     },
+    categories: {
+      'animal-feed': {
+        name: 'Animal Feed Pellet Solutions',
+        desc: 'Tailored pelletizing solutions for poultry, livestock and specialty animals — matched dies, formulas and process flow.',
+        image: '/animals/cattle.jpg',
+      },
+      biomass: {
+        name: 'Biomass & Waste Pellet Solutions',
+        desc: 'Reliable pelletizing solutions for wood, agro residues and solid waste — from single machines to complete lines.',
+        image: '/material-log.jpg',
+      },
+    },
+    viewSolutions: 'View Solutions',
+    scenarioLabel: 'Suitable For',
+    detailLabel: 'View Details',
+    backToList: 'Back to Solutions',
+    listEyebrow: 'Solution Library',
+    listHeading: 'Complete Pellet Solutions',
+    listDescription:
+      'Browse our proven pelletizing solutions by application — each with recommended equipment, process flow and on-site cases.',
+    detailCta: 'Get a Tailored Proposal',
     process: {
       heading: 'Complete Pellet Production Process',
       description:

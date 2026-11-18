@@ -639,6 +639,27 @@ export const es: Dictionary = {
         { name: 'Ciervo', image: '/animals/deer.jpg', description: 'Pellets para ciervos, 4-6 mm, para granjas de carne y cuerna.' },
       ],
     },
+    categories: {
+      'animal-feed': {
+        name: 'Soluciones de pellets para alimento animal',
+        desc: 'Soluciones de peletización para aves, ganado y animales especiales: matrices, fórmulas y procesos a medida.',
+        image: '/animals/cattle.jpg',
+      },
+      biomass: {
+        name: 'Soluciones de pellets de biomasa y residuos',
+        desc: 'Soluciones fiables para madera, residuos agrícolas y desechos sólidos, desde máquinas hasta líneas completas.',
+        image: '/material-log.jpg',
+      },
+    },
+    viewSolutions: 'Ver soluciones',
+    scenarioLabel: 'Adecuado para',
+    detailLabel: 'Ver detalles',
+    backToList: 'Volver a soluciones',
+    listEyebrow: 'Biblioteca de soluciones',
+    listHeading: 'Soluciones completas de peletización',
+    listDescription:
+      'Explore nuestras soluciones probadas por aplicación: equipos recomendados, proceso y casos reales.',
+    detailCta: 'Solicitar propuesta a medida',
     process: {
       heading: 'Proceso Completo de Producción de Pellets',
       description:

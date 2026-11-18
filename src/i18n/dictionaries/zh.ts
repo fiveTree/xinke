@@ -627,6 +627,26 @@ export const zh: Dictionary = {
         { name: '鹿', image: '/animals/deer.jpg', description: '鹿用颗粒料，粒径 4~6mm，适配养鹿场饲喂。' },
       ],
     },
+    categories: {
+      'animal-feed': {
+        name: '动物饲料颗粒方案',
+        desc: '面向家禽、家畜与特种养殖动物的制粒方案，匹配模具、配方与工艺流程。',
+        image: '/animals/cattle.jpg',
+      },
+      biomass: {
+        name: '生物质与固废制粒方案',
+        desc: '面向木材、农业剩余物与固废的可靠制粒方案，覆盖单机到成套生产线。',
+        image: '/material-log.jpg',
+      },
+    },
+    viewSolutions: '查看具体方案',
+    scenarioLabel: '适配场景',
+    detailLabel: '查看详情',
+    backToList: '返回方案列表',
+    listEyebrow: '方案库',
+    listHeading: '完整制粒方案',
+    listDescription: '按应用场景浏览我们成熟的制粒方案——每套方案包含推荐设备、工艺流程与现场案例。',
+    detailCta: '获取定制方案',
     process: {
       heading: '完整的颗粒生产工艺',
       description:

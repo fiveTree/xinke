@@ -55,73 +55,48 @@ export default async function SolutionsPage({
         </div>
       </section>
 
-      {/* Animal feed solutions */}
+      {/* Solution categories */}
       <section className="bg-sand py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow={dict.solutions.animals.eyebrow}
-            heading={dict.solutions.animals.heading}
-            description={dict.solutions.animals.description}
-          />
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
-            {dict.solutions.animals.items.map((animal, i) => (
-              <Reveal key={animal.name} delay={(i % 5) * 60}>
-                <div className="group relative aspect-[3/4] overflow-hidden border border-line bg-white shadow-sm">
-                  <Image
-                    src={animal.image}
-                    alt={animal.name}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <h3 className="font-display text-base font-semibold text-white uppercase">
-                      {animal.name}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
-                      {animal.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Materials */}
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
             eyebrow={dict.solutions.eyebrow}
-            heading={dict.solutions.heading}
+            heading={dict.solutions.listHeading}
+            description={dict.solutions.listDescription}
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {dict.solutions.materials.map((material, i) => (
-              <Reveal key={material.name} delay={(i % 3) * 100}>
-                <div className="group relative aspect-[4/3] overflow-hidden border border-line bg-white shadow-sm">
-                  <Image
-                    src={material.image}
-                    alt={material.name}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <h3 className="font-display text-lg font-semibold text-white uppercase">
-                      {material.name}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-white/70">
-                      {material.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {(['animal-feed', 'biomass'] as const).map((catId, i) => {
+              const cat = dict.solutions.categories[catId];
+              return (
+                <Reveal key={catId} delay={i * 120}>
+                  <Link
+                    href={`/${lang}/solutions/list#${catId}`}
+                    className="group relative block aspect-[16/10] overflow-hidden border border-line bg-white shadow-sm"
+                  >
+                    <Image
+                      src={cat.image}
+                      alt={cat.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                      <h3 className="font-display text-2xl font-semibold text-white uppercase sm:text-3xl">
+                        {cat.name}
+                      </h3>
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">
+                        {cat.desc}
+                      </p>
+                      <span className="mt-5 inline-flex items-center gap-2 bg-amber px-5 py-2.5 font-display text-xs font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner group-hover:bg-amber-dark">
+                        {dict.solutions.viewSolutions}
+                        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
           <Reveal className="mt-10 text-center">
             <Link

@@ -28,6 +28,26 @@ export const adminProducts = pgTable(
 	]
 );
 
+// 管理后台可编辑的解决方案。content 结构：
+// { en: { name, scenario, body(富文本HTML) }, zh: {...}, es: {...}, ru: {...} }
+export const adminSolutions = pgTable(
+	"admin_solutions",
+	{
+		id: varchar("id", { length: 36 }).primaryKey().default(sql`gen_random_uuid()`),
+		slug: varchar("slug", { length: 128 }).notNull().unique(),
+		category_id: varchar("category_id", { length: 64 }).notNull(),
+		image: varchar("image", { length: 512 }).notNull().default(""),
+		sort_order: integer("sort_order").notNull().default(0),
+		content: jsonb("content").notNull(),
+		created_at: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+		updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+	},
+	(table) => [
+		index("admin_solutions_category_id_idx").on(table.category_id),
+		index("admin_solutions_sort_order_idx").on(table.sort_order),
+	]
+);
+
 // 联系表单询盘
 export const inquiries = pgTable(
 	"inquiries",
@@ -48,4 +68,5 @@ export const inquiries = pgTable(
 );
 
 export type AdminProduct = typeof adminProducts.$inferSelect;
+export type AdminSolution = typeof adminSolutions.$inferSelect;
 export type Inquiry = typeof inquiries.$inferSelect;
