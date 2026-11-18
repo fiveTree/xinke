@@ -86,16 +86,18 @@ export default async function AdminProductsPage() {
                     {group.items.map((p) => (
                       <tr key={p.id} className="transition-colors hover:bg-paper/60">
                         <td className="px-4 py-3">
-                          <img
-                            src={
-                              (p.content.zh as { image?: string } | undefined)?.image ||
-                              (p.content.en as { image?: string } | undefined)?.image ||
-                              ''
-                            }
-                            alt={p.content.zh?.name || p.content.en?.name || p.slug}
-                            className="h-10 w-10 bg-white object-contain"
-                            loading="lazy"
-                          />
+                          {p.image ? (
+                            <img
+                              src={p.image}
+                              alt={p.content.zh?.name || p.content.en?.name || p.slug}
+                              className="h-10 w-10 bg-white object-contain"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span className="flex h-10 w-10 items-center justify-center bg-paper text-[10px] text-ink/40">
+                              无图
+                            </span>
+                          )}
                         </td>
                         <td className="px-4 py-3 font-medium text-ink">
                           {p.content.zh?.name || p.content.en?.name || p.slug}
