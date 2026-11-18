@@ -609,6 +609,24 @@ export const zh: Dictionary = {
         description: '成分复杂多样的工业或城市固废。',
       },
     ],
+    animals: {
+      eyebrow: '动物饲料方案',
+      heading: '面向多种动物的饲料制粒方案',
+      description:
+        '一条饲料颗粒生产线即可覆盖家禽、家畜与特种养殖动物。2~10mm 多种孔径模具可按动物品种与生长阶段定制粒径，熟化杀菌、采食率高。',
+      items: [
+        { name: '鸡', image: '/animals/chicken.jpg', description: '肉鸡/蛋鸡颗粒料，粒径 2~4mm，熟化度高易消化。' },
+        { name: '鸭', image: '/animals/duck.jpg', description: '肉鸭/蛋鸭颗粒料，粒径 3~4mm，适口性好浪费少。' },
+        { name: '鹅', image: '/animals/goose.jpg', description: '鹅用颗粒料，粒径 4~5mm，可利用粗纤维原料。' },
+        { name: '猪', image: '/animals/pig.jpg', description: '乳猪至育肥猪全阶段颗粒料，粒径 3~6mm。' },
+        { name: '羊', image: '/animals/sheep.jpg', description: '反刍颗粒料，粒径 4~6mm，适配草粉 TMR 配方。' },
+        { name: '牛', image: '/animals/cattle.jpg', description: '肉牛/奶牛颗粒料，粒径 6~8mm，兼容高纤维原料。' },
+        { name: '马', image: '/animals/horse.jpg', description: '马用颗粒料，粒径 6~8mm，粉尘少采食安全。' },
+        { name: '兔', image: '/animals/rabbit.jpg', description: '兔用颗粒料，粒径 3~4mm，适配高纤维配方。' },
+        { name: '骆驼', image: '/animals/camel.jpg', description: '骆驼粗饲料颗粒，粒径 6~10mm，可处理荒漠饲草。' },
+        { name: '鹿', image: '/animals/deer.jpg', description: '鹿用颗粒料，粒径 4~6mm，适配养鹿场饲喂。' },
+      ],
+    },
     process: {
       heading: '完整的颗粒生产工艺',
       description:

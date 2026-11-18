@@ -55,8 +55,44 @@ export default async function SolutionsPage({
         </div>
       </section>
 
-      {/* Materials */}
+      {/* Animal feed solutions */}
       <section className="bg-sand py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={dict.solutions.animals.eyebrow}
+            heading={dict.solutions.animals.heading}
+            description={dict.solutions.animals.description}
+          />
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
+            {dict.solutions.animals.items.map((animal, i) => (
+              <Reveal key={animal.name} delay={(i % 5) * 60}>
+                <div className="group relative aspect-[3/4] overflow-hidden border border-line bg-white shadow-sm">
+                  <Image
+                    src={animal.image}
+                    alt={animal.name}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <h3 className="font-display text-base font-semibold text-white uppercase">
+                      {animal.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-white/70">
+                      {animal.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Materials */}
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dict.solutions.eyebrow}

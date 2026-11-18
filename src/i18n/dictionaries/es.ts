@@ -621,6 +621,24 @@ export const es: Dictionary = {
         description: 'Residuos industriales o municipales mixtos, heterogéneos y variables.',
       },
     ],
+    animals: {
+      eyebrow: 'Soluciones de alimento animal',
+      heading: 'Soluciones de peletización para todo tipo de ganado y aves',
+      description:
+        'Una sola línea de peletización cubre aves, ganado y animales especiales. Matrices intercambiables de 2 a 10 mm producen pellets a medida para cada especie y etapa de crecimiento.',
+      items: [
+        { name: 'Pollo', image: '/animals/chicken.jpg', description: 'Pellets para pollos de engorde y ponedoras, 2-4 mm, bien cocidos y digestibles.' },
+        { name: 'Pato', image: '/animals/duck.jpg', description: 'Pellets para patos de carne y postura, 3-4 mm, apetecibles y con menos desperdicio.' },
+        { name: 'Ganso', image: '/animals/goose.jpg', description: 'Pellets para gansos, 4-5 mm, admite ingredientes ricos en fibra.' },
+        { name: 'Cerdo', image: '/animals/pig.jpg', description: 'Pellets de lechón a finalización, 3-6 mm, cocidos y muy digestibles.' },
+        { name: 'Oveja', image: '/animals/sheep.jpg', description: 'Pellets para rumiantes, 4-6 mm, aptos para fórmulas TMR con forraje.' },
+        { name: 'Ganado bovino', image: '/animals/cattle.jpg', description: 'Pellets para carne y leche, 6-8 mm, procesa materiales ricos en fibra.' },
+        { name: 'Caballo', image: '/animals/horse.jpg', description: 'Pellets para caballos, 6-8 mm, bajo polvo y alimentación segura.' },
+        { name: 'Conejo', image: '/animals/rabbit.jpg', description: 'Pellets para conejos, 3-4 mm, ideales para fórmulas altas en fibra.' },
+        { name: 'Camello', image: '/animals/camel.jpg', description: 'Pellets de forraje para camellos, 6-10 mm, procesa forraje desértico.' },
+        { name: 'Ciervo', image: '/animals/deer.jpg', description: 'Pellets para ciervos, 4-6 mm, para granjas de carne y cuerna.' },
+      ],
+    },
     process: {
       heading: 'Proceso Completo de Producción de Pellets',
       description:

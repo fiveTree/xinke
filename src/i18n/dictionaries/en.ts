@@ -619,6 +619,24 @@ export const en = {
         description: 'Mixed industrial or municipal waste, heterogeneous and variable.',
       },
     ],
+    animals: {
+      eyebrow: 'Animal Feed Solutions',
+      heading: 'Feed Pellet Solutions for All Livestock & Poultry',
+      description:
+        'One feed pellet line covers poultry, livestock and specialty animals. Interchangeable dies from 2 to 10 mm produce pellets tailored to each species and growth stage.',
+      items: [
+        { name: 'Chicken', image: '/animals/chicken.jpg', description: 'Broiler & layer feed pellets, 2-4 mm, well-cooked and easy to digest.' },
+        { name: 'Duck', image: '/animals/duck.jpg', description: 'Meat & laying duck pellets, 3-4 mm, palatable with less waste.' },
+        { name: 'Goose', image: '/animals/goose.jpg', description: 'Goose feed pellets, 4-5 mm, tolerates coarse-fiber ingredients.' },
+        { name: 'Pig', image: '/animals/pig.jpg', description: 'Piglet to finisher pellets, 3-6 mm, cooked and highly digestible.' },
+        { name: 'Sheep', image: '/animals/sheep.jpg', description: 'Ruminant pellets, 4-6 mm, fits forage-based TMR formulas.' },
+        { name: 'Cattle', image: '/animals/cattle.jpg', description: 'Beef & dairy pellets, 6-8 mm, handles high-fiber materials.' },
+        { name: 'Horse', image: '/animals/horse.jpg', description: 'Horse feed pellets, 6-8 mm, low dust for safe feeding.' },
+        { name: 'Rabbit', image: '/animals/rabbit.jpg', description: 'Rabbit pellets, 3-4 mm, suits high-fiber formulas.' },
+        { name: 'Camel', image: '/animals/camel.jpg', description: 'Camel roughage pellets, 6-10 mm, processes desert forage.' },
+        { name: 'Deer', image: '/animals/deer.jpg', description: 'Deer feed pellets, 4-6 mm, for venison and velvet farms.' },
+      ],
+    },
     process: {
       heading: 'Complete Pellet Production Process',
       description:
