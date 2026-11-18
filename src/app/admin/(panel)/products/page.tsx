@@ -74,6 +74,7 @@ export default async function AdminProductsPage() {
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-line text-xs tracking-wider text-ink/50 uppercase">
+                      <th className="px-4 py-3 font-semibold">图片</th>
                       <th className="px-4 py-3 font-semibold">产品名称</th>
                       <th className="px-4 py-3 font-semibold">Slug</th>
                       <th className="px-4 py-3 font-semibold">排序</th>
@@ -84,6 +85,18 @@ export default async function AdminProductsPage() {
                   <tbody className="divide-y divide-line">
                     {group.items.map((p) => (
                       <tr key={p.id} className="transition-colors hover:bg-paper/60">
+                        <td className="px-4 py-3">
+                          <img
+                            src={
+                              (p.content.zh as { image?: string } | undefined)?.image ||
+                              (p.content.en as { image?: string } | undefined)?.image ||
+                              ''
+                            }
+                            alt={p.content.zh?.name || p.content.en?.name || p.slug}
+                            className="h-10 w-10 bg-white object-contain"
+                            loading="lazy"
+                          />
+                        </td>
                         <td className="px-4 py-3 font-medium text-ink">
                           {p.content.zh?.name || p.content.en?.name || p.slug}
                         </td>
