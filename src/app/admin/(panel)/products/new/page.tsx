@@ -1,4 +1,5 @@
-import { ProductForm, emptyInitial } from '@/components/admin/product-form';
+import { ProductForm } from '@/components/admin/product-form';
+import { emptyInitial } from '@/components/admin/form-initials';
 
 export const dynamic = 'force-dynamic';
 

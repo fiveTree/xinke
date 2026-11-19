@@ -1,4 +1,5 @@
-import { SolutionForm, emptySolutionInitial } from '@/components/admin/solution-form';
+import { SolutionForm } from '@/components/admin/solution-form';
+import { emptySolutionInitial } from '@/components/admin/form-initials';
 
 export const dynamic = 'force-dynamic';
 

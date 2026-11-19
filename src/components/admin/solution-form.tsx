@@ -28,17 +28,7 @@ export interface SolutionFormInitial {
   content: Record<LocaleKey, SolutionLocaleFormState>;
 }
 
-const EMPTY_LOCALE: SolutionLocaleFormState = { name: '', scenario: '', body: '' };
-
-export function emptySolutionInitial(): SolutionFormInitial {
-  return {
-    slug: '',
-    category_id: 'animal-feed',
-    image: '',
-    sort_order: 0,
-    content: { zh: { ...EMPTY_LOCALE }, en: { ...EMPTY_LOCALE }, es: { ...EMPTY_LOCALE }, ru: { ...EMPTY_LOCALE } },
-  };
-}
+// 初始值工厂见 ./form-initials（服务端页面不能调用 client 模块的普通导出函数）
 
 const CATEGORY_OPTIONS = [
   { value: 'animal-feed', label: '动物饲料方案' },

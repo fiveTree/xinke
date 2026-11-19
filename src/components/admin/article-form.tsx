@@ -30,17 +30,7 @@ export interface ArticleFormInitial {
   content: Record<LocaleKey, ArticleLocaleFormState>;
 }
 
-const EMPTY_LOCALE: ArticleLocaleFormState = { title: '', category: '', excerpt: '', body: '' };
-
-export function emptyArticleInitial(): ArticleFormInitial {
-  return {
-    slug: '',
-    image: '',
-    date: '',
-    sort_order: 0,
-    content: { zh: { ...EMPTY_LOCALE }, en: { ...EMPTY_LOCALE }, es: { ...EMPTY_LOCALE }, ru: { ...EMPTY_LOCALE } },
-  };
-}
+// 初始值工厂见 ./form-initials（服务端页面不能调用 client 模块的普通导出函数）
 
 const KIND_META: Record<ArticleKind, { label: string; listPath: string }> = {
   news: { label: '公司新闻', listPath: '/admin/news' },

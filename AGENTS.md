@@ -140,4 +140,5 @@ src/
 - 后台登录态为自定义 HMAC Cookie，不是 Supabase Auth；改密码请改 `lib/admin-auth.ts` 中常量。
 - **会话 Cookie 必须区分协议下发**（`lib/admin-auth.ts#getSessionCookieOptions`）：公网/HTTPS（Host 非 localhost 或 x-forwarded-proto=https）→ `Secure + SameSite=None + Partitioned`（CHIPS），否则预览 iframe（第三方上下文）中浏览器拒存 Cookie，表现为"登录成功但跳回登录页"；HTTP localhost → `SameSite=Lax`（SameSite=None 无 Secure 会被拒）。登出清除须用相同属性。
 - **后台产品编辑页固定使用 `/admin/products/edit?id=xx` 查询参数形式**：`admin/(panel)/products/[id]` 动态路由的页面 chunk 在生产部署中两次丢失（路径同时含圆括号路由组与方括号动态段），已弃用该目录，不要恢复。
+- **服务端页面禁止调用 client 模块的普通导出函数**：`'use client'` 表单组件（product-form / solution-form / article-form）内不得导出供服务端页面调用的普通函数（会报 `Attempted to call xxx() from the server but xxx is on the client`，页面 500）。三个表单的初始值工厂统一放在非 client 模块 `components/admin/form-initials.ts`（emptyInitial / emptySolutionInitial / emptyArticleInitial），新增页从这里导入；类型（type-only）从 client 模块导入是安全的。
 - **后台登录/登出后的跳转禁止用 router.push**：未登录时 `/admin` 的 307 重定向结果会残留于客户端路由缓存，导致登录后 push 命中缓存被拉回登录页；必须用 `window.location.assign` 整页跳转。

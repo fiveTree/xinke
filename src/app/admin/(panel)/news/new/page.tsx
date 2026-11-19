@@ -1,4 +1,5 @@
-import { ArticleForm, emptyArticleInitial } from '@/components/admin/article-form';
+import { ArticleForm } from '@/components/admin/article-form';
+import { emptyArticleInitial } from '@/components/admin/form-initials';
 
 export const dynamic = 'force-dynamic';
 
