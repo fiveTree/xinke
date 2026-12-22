@@ -163,3 +163,7 @@ Desktop.ini
 # Misc
 .coze-logs
 .codegraph/
+
+# 对话截图，勿入仓库
+assets/image*.png
+assets/image_*.png
