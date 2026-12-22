@@ -167,3 +167,4 @@ Desktop.ini
 # 对话截图，勿入仓库
 assets/image*.png
 assets/image_*.png
+.deploy/
