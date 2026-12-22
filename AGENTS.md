@@ -22,6 +22,16 @@
 | 静态检查 | `pnpm ts-check` / `pnpm lint` |
 | 接口测试 | 一律使用 test_run 工具，禁止 shell curl 绕过 |
 
+## 交付与远程推送（CRITICAL）
+
+- **done 工具只做本地提交（git commit），不会自动执行 git push**。交付流程必须显式推送并核对，禁止在未真正推送时对外称「已推送远程」。
+- **交付推送标准流程**（每次代码改动交付时强制执行）：
+  1. 代码改动完成 → `done` 提交（生成本地 commit）
+  2. 显式执行 `git push origin main`
+  3. 执行 `git status -sb` 核对：必须显示 `## main...origin/main`（无 `ahead`/`behind`），或 `git log --oneline origin/main -1` 与本地最新 commit 一致
+  4. 仅在确认上述同步后才可在总结中写「已推送远程仓库」；若未推送或推送失败，如实写「已提交本地，待推送」，并说明原因
+- 历史教训：曾多次把「已提交」误述为「已推送」，导致远程实际落后本地却被用户追问才补推——杜绝再犯。
+
 ## 目录结构
 
 ```
