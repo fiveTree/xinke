@@ -79,6 +79,18 @@ create table if not exists admin_users (
 );
 create unique index if not exists admin_users_username_unique on admin_users(username);
 
+-- ------------------------------------------------------------
+-- 行级安全（RLS）：无 policy 时默认拒绝所有外部访问，
+-- 后端 service_role key（BYPASSRLS）可正常读写，anon/authenticated 无法读取业务数据。
+-- 双保险：即使页面 "Enable RLS on new tables automatically" 未勾选，此处也会显式开启。
+-- ------------------------------------------------------------
+alter table health_check enable row level security;
+alter table admin_products enable row level security;
+alter table admin_solutions enable row level security;
+alter table admin_articles enable row level security;
+alter table inquiries enable row level security;
+alter table admin_users enable row level security;
+
 -- 提示：执行完成后可运行以下命令自查（结果应为 6 行）
 -- select tablename from pg_tables where schemaname = 'public' and tablename in
 --   ('health_check','admin_products','admin_solutions','admin_articles','inquiries','admin_users');
