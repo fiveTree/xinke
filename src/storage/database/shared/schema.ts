@@ -103,6 +103,16 @@ export const adminUsers = pgTable(
 	]
 );
 
+// 站点级 key-value 配置（如询盘邮件提醒收件人、客户回执开关等），后台「系统设置」维护
+export const siteConfig = pgTable(
+	"site_config",
+	{
+		key: varchar("key", { length: 64 }).primaryKey(),
+		value: jsonb("value").notNull(),
+		updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+	}
+);
+
 export type AdminProduct = typeof adminProducts.$inferSelect;
 export type AdminSolution = typeof adminSolutions.$inferSelect;
 export type AdminArticle = typeof adminArticles.$inferSelect;

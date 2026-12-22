@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Briefcase, ExternalLink, Layers, LayoutDashboard, LogOut, Mail, Menu, Newspaper, Package, UserCog, X } from 'lucide-react';
+import { Briefcase, ExternalLink, Layers, LayoutDashboard, LogOut, Mail, Menu, Newspaper, Package, Settings, UserCog, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { href: '/admin', label: '仪表盘', icon: LayoutDashboard, exact: true },
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '/admin/news', label: '新闻管理', icon: Newspaper, exact: false },
   { href: '/admin/cases', label: '案例研究', icon: Briefcase, exact: false },
   { href: '/admin/inquiries', label: '询盘管理', icon: Mail, exact: false },
+  { href: '/admin/settings', label: '系统设置', icon: Settings, exact: false },
   { href: '/admin/users', label: '账号管理', icon: UserCog, exact: false },
 ];
 

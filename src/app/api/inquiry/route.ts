@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { after } from 'next/server';
 import { getSupabaseClient } from '@/storage/database/supabase-client';
+import { notifyInquiry } from '@/lib/inquiry-mail';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -51,6 +53,11 @@ export async function POST(request: NextRequest) {
     console.error('[inquiry] 数据库写入失败，询盘内容已保留在日志中:', err);
     console.log('[inquiry]', { ...record, receivedAt: new Date().toISOString() });
   }
+
+  // 响应后异步发送邮件提醒 + 客户回执（不阻塞提交；服务端会等待 after 回调完成）
+  after(async () => {
+    await notifyInquiry(record);
+  });
 
   return NextResponse.json({ success: true });
 }
