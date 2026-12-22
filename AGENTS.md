@@ -142,8 +142,13 @@ src/
 - **robots**：`src/app/robots.ts` 禁止 `/api/ /admin/ /_next/ /static/`，引用 `${getSiteOrigin()}/sitemap.xml`。
 - **JSON-LD 结构化数据**：根布局（`[lang]/layout.tsx`）注入 Organization（公司名/URL/logo/联系方式/地址 Huaixi Industrial Park Zhengzhou/sameAs）；产品详情注入 Product + BreadcrumbList；方案/新闻/案例详情注入 BreadcrumbList。新增详情页需按此模式补 JSON-LD。
 - **页面级 metadata**：每个页面（或路由段 fillMetadata）必须提供独立 title/description + canonical/languages（四语 hreflang）+ OG 图。列表页默认 OG 图 `public/og-cover.jpg`（1200×630 品牌风）；产品/文章详情 OG 用自己的图，用 `absUrl()` 转绝对地址。列表页 title 用原文案标题 + `| XINKE`。
-- **llms.txt（AI 索引）**：`src/app/llms.txt/route.ts`（force-dynamic，text/plain）——站点简介 + 四语核心链接，域名运行时读取。改动导航/文案后同步更新此文件。
-- **GEO 第二轮（待做）**：FAQPage 问题清单（置入内页）、Google Business Profile / 外链等站外信号（需用户确认正式域名）。
+- **llms.txt（AI 索引）**：`src/app/llms.txt/route.ts`（force-dynamic，text/plain）——站点简介 + 核心产品/原料/应用词目录 + 四语核心链接，域名运行时读取。改动导航/文案后同步更新此文件。
+- **核心关键词布局（已完成）**：四语字典新增 `seo` 节点——`keywords[]`（品类核心词：饲料/生物质/特殊材料颗粒机 + 生产线 + 采购意图词，四语各一组）与 `faq[]`（5 条 Q&A：厂家/原料/生产线/报价/定制）。落地位置：
+  - 所有 page 的 generateMetadata 输出 `keywords: dict.seo.keywords`（meta keywords）
+  - 首页注入 FAQPage JSON-LD（来自 `dict.seo.faq`，四语自动对应）
+  - 产品详情页 title 公式=`${name} ${power} - ${category.name} Manufacturer | XINKE`（型号/产能+设备类型+Manufacturer），Product JSON-LD 含 manufacturer + additionalProperty（Power/Output）
+  - 首页/列表页 meta.title/description 均已融入核心词（如 zh：河南饲料颗粒机、生物质颗粒机生产厂家）
+- **GEO 第二轮（待做）**：FAQPage 问题清单可继续扩充（置入内页）、Google Business Profile / 外链等站外信号（需用户确认正式域名）。
 
 ### 已知注意事项
 

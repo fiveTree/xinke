@@ -20,12 +20,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const dict = getDictionary(isLocale(lang) ? lang : 'en');
-  const title = `${dict.products.heading} | XINKE`;
+  const title = `${dict.products.heading} - Pellet Machine Manufacturer & Supplier | XINKE`;
   const description = dict.products.description;
   const path = '/products';
   return {
     title,
     description,
+    keywords: dict.seo.keywords,
     alternates: {
       canonical: absUrl(`/${lang}${path}`),
       languages: localizedUrls(path),

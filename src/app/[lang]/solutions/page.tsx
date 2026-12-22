@@ -24,6 +24,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: dict.seo.keywords,
     alternates: {
       canonical: absUrl(`/${lang}${path}`),
       languages: localizedUrls(path),

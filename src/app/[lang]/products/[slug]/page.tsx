@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { getProductBySlug } from '@/lib/products-store';
-import { absUrl, localizedUrls } from '@/lib/site-url';
+import { absUrl, BRAND, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
 
@@ -27,12 +27,15 @@ export async function generateMetadata({
   const found = await getProductBySlug(lang, slug);
   if (!found) notFound();
   const { product, category } = found;
-  const title = `${product.name} – ${category.name} | XINKE`;
+  const dict = getDictionary(lang);
+  // SEO 标题公式：【型号/产能】+ 核心原料 + 设备类型 + Manufacturer
+  const title = `${product.name} ${product.power} - ${category.name} Manufacturer | XINKE`;
   const description = clampText(product.desc);
   const relPath = `/${lang}/products/${product.slug}`;
   return {
     title,
     description,
+    keywords: dict.seo.keywords,
     alternates: {
       canonical: absUrl(relPath),
       languages: localizedUrls(`/products/${product.slug}`),
@@ -65,8 +68,13 @@ export default async function ProductDetailPage({
     image: absUrl(product.image),
     description: product.desc,
     brand: { '@type': 'Brand', name: 'XINKE' },
+    manufacturer: { '@type': 'Organization', name: BRAND.companyName },
     category: category.name,
     url: absUrl(`/${lang}/products/${product.slug}`),
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Power', value: product.power },
+      { '@type': 'PropertyValue', name: 'Output', value: product.output },
+    ],
   };
   const breadcrumbLd = {
     '@context': 'https://schema.org',

@@ -1,8 +1,58 @@
 export const en = {
   meta: {
-    title: 'Feed & Biomass Pellet Machines, Pellet Production Lines | XINKE',
+    title: 'Feed Pellet Machine & Biomass Pellet Mill Manufacturer | XINKE',
     description:
-      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. — 12 years in pellet processing equipment, integrating design, R&D, production and sales of feed pellet machines, biomass pellet machines, crushers, mixers, coolers and customized pellet production lines.',
+      'XINKE Heavy Industry (Zhengzhou, China) is a direct factory and supplier of feed pellet machines, biomass pellet mills, wood sawdust pellet machines, organic fertilizer pellet machines, crushers, mixers, coolers and complete pellet production lines — with 12 years of manufacturing experience, factory price and customization available.',
+  },
+  seo: {
+    keywords: [
+      'feed pellet machine',
+      'feed pellet mill',
+      'animal feed pellet machine',
+      'poultry feed pellet machine',
+      'fish feed pellet machine',
+      'biomass pellet machine',
+      'wood pellet mill',
+      'sawdust pellet machine',
+      'rice husk pellet machine',
+      'straw pellet mill',
+      'biomass fuel pellet equipment',
+      'organic fertilizer pellet machine',
+      'RDF pellet machine',
+      'carbon powder granulator',
+      'bamboo pellet mill',
+      'pellet production line',
+      'complete pellet plant',
+      'ring die pellet mill',
+      'flat die pellet machine',
+      'pellet mill spare parts',
+      'pellet machine manufacturer',
+      'pellet mill price',
+      'pellet machine for sale',
+      'industrial pellet machine supplier',
+    ],
+    faq: [
+      {
+        q: 'Are you a direct pellet machine manufacturer?',
+        a: 'Yes. XINKE Heavy Industry is a direct factory-based manufacturer in Zhengzhou, Henan, China, with 12 years of experience producing feed pellet machines, biomass pellet machines and organic fertilizer pellet machines.',
+      },
+      {
+        q: 'What raw materials can your pellet machines process?',
+        a: 'Wood sawdust, wood shavings, straw, rice husk, peanut shell, cotton stalk, corn stalk, bamboo powder, animal manure (chicken and pig), EFB, RDF and other biomass and special materials can be pelletized by our machines.',
+      },
+      {
+        q: 'Do you provide complete pellet production lines?',
+        a: 'Yes. We supply complete pellet plants from around 1 to 10 tons per hour, including crushers, dryers, mixers, ring die or flat die pellet mills, coolers, screens and packing systems, plus spare parts such as dies and rollers.',
+      },
+      {
+        q: 'Can I get a factory price and quotation?',
+        a: 'You can contact us via WhatsApp at +86 189 3785 0121 or email llcz2025@gmail.com with your raw material, capacity and destination, and we will reply with a competitive factory quotation.',
+      },
+      {
+        q: 'Do you support custom pellet machine design?',
+        a: 'Yes, we customize machine models, die specifications, motors and production line configurations according to your raw material and required output.',
+      },
+    ],
   },
   nav: {
     home: 'Home',

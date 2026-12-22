@@ -2,9 +2,56 @@ import type { Dictionary } from './en';
 
 export const es: Dictionary = {
   meta: {
-    title: 'Máquinas de Pellets para Alimento y Biomasa, Líneas de Producción | XINKE',
+    title: 'Fabricante de Máquinas de Pellets para Alimento y Biomasa | XINKE',
     description:
-      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. — 12 años en equipos de procesamiento de pellets, integrando diseño, I+D, producción y venta de máquinas de pellets para alimento y biomasa, trituradoras, mezcladoras, enfriadores y líneas de producción personalizadas.',
+      'Zhengzhou Xinke Heavy Industry Machinery Co., Ltd. es un fabricante directo de peletizadoras de alimento, peletizadoras de biomasa, peletizadoras de aserrín, peletizadoras de fertilizante orgánico, trituradoras, mezcladoras, enfriadores y líneas completas de peletización — con 12 años de experiencia, precio de fábrica y personalización disponible.',
+  },
+  seo: {
+    keywords: [
+      'máquina de pellets para alimento',
+      'molino de pellets para alimento',
+      'peletizadora de pienso',
+      'peletizadora de alimento para aves',
+      'máquina de pellets de biomasa',
+      'molino de pellets de madera',
+      'peletizadora de aserrín',
+      'peletizadora de cascarilla de arroz',
+      'molino de pellets de paja',
+      'peletizadora de fertilizante orgánico',
+      'peletizadora RDF',
+      'granuladora de polvo de carbón',
+      'molino de pellets de bambú',
+      'línea de producción de pellets',
+      'planta completa de pellets',
+      'molino de pellets de anillo',
+      'peletizadora de matriz plana',
+      'fabricante de peletizadoras',
+      'precio de peletizadora',
+      'peletizadora en venta',
+      'proveedor industrial de peletizadoras',
+    ],
+    faq: [
+      {
+        q: '¿Son ustedes un fabricante directo de peletizadoras?',
+        a: 'Sí. XINKE Heavy Industry es un fabricante con fábrica propia en Zhengzhou, Henan, China, con 12 años de experiencia en peletizadoras de alimento, biomasa y fertilizante orgánico.',
+      },
+      {
+        q: '¿Qué materias primas pueden procesar sus peletizadoras?',
+        a: 'Aserrín, virutas de madera, paja, cascarilla de arroz, cáscara de maní, tallo de algodón, tallo de maíz, polvo de bambú, estiércol animal, EFB, RDF y otros materiales de biomasa y especiales.',
+      },
+      {
+        q: '¿Ofrecen líneas completas de producción de pellets?',
+        a: 'Sí. Suministramos plantas completas de aproximadamente 1 a 10 toneladas por hora, incluyendo trituradoras, secadoras, mezcladoras, peletizadoras de anillo o matriz plana, enfriadores, cribas, sistemas de empaque y repuestos como matrices y rodillos.',
+      },
+      {
+        q: '¿Puedo obtener precio y cotización de fábrica?',
+        a: 'Contáctenos por WhatsApp al +86 189 3785 0121 o por correo llcz2025@gmail.com con su materia prima, capacidad y destino, y responderemos con una cotización competitiva de fábrica.',
+      },
+      {
+        q: '¿Soportan diseño personalizado de peletizadoras?',
+        a: 'Sí, personalizamos modelos, especificaciones de matriz, motores y configuraciones de línea según su materia prima y producción requerida.',
+      },
+    ],
   },
   nav: {
     home: 'Inicio',

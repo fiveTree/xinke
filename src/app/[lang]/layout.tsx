@@ -32,6 +32,7 @@ export async function generateMetadata({
     metadataBase: new URL(origin),
     title,
     description,
+    keywords: dict.seo.keywords,
     alternates: {
       canonical: `${origin}/${locale}`,
       languages: localizedUrls('', origin),

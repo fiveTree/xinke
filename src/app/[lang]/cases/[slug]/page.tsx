@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/i18n';
-import type { Locale } from '@/i18n/config';
+import { isLocale, type Locale } from '@/i18n/config';
 import { getArticleBySlug } from '@/lib/articles-store';
 import { absUrl, localizedUrls } from '@/lib/site-url';
 import { ArticleDetail } from '@/components/article-detail';
@@ -19,6 +19,8 @@ export async function generateMetadata({
   params: Promise<{ lang: Locale; slug: string }>;
 }): Promise<Metadata> {
   const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
   const article = await getArticleBySlug(lang, 'case', slug);
   if (!article) notFound();
   const title = `${article.title} | XINKE Case Study`;
@@ -26,6 +28,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: dict.seo.keywords,
     alternates: {
       canonical: absUrl(`/${lang}/cases/${article.slug}`),
       languages: localizedUrls(`/cases/${article.slug}`),

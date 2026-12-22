@@ -31,8 +31,22 @@ export default async function HomePage({
   const dict = getDictionary(lang);
   const latestNews = await getLatestArticles(lang, 'news', 3);
 
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: dict.seo.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       {/* Hero */}
       <HeroSlider slides={dict.hero.slides} />
 

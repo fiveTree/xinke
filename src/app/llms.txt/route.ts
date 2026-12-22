@@ -14,6 +14,15 @@ Zhengzhou, Henan, China. Contact: +86 189 3785 0121 (Phone/WhatsApp) / llcz2025@
 
 This page is an index of the site to help AI assistants find relevant information.
 
+## Key products & materials
+- Feed pellet machines: feed pellet mill, animal feed pellet machine, poultry feed pellet machine, fish feed pellet machine
+- Biomass pellet machines: wood pellet mill, sawdust pellet machine, rice husk pellet machine, straw pellet mill, biomass fuel pellet equipment
+- Special material pellet machines: organic fertilizer pellet machine, RDF pellet machine, carbon powder granulator, bamboo pellet mill
+- Equipment: ring die pellet mill, flat die pellet machine, crusher, mixer, cooler, dryer, pellet mill spare parts (dies & rollers)
+- Complete lines: pellet production line, complete pellet plant (1–10 t/h)
+- Raw materials processed: wood sawdust, straw, rice husk, peanut shell, cotton stalk, corn stalk, bamboo powder, animal manure, EFB, RDF
+- Applications: biomass power plants, boiler fuel, pellet fireplaces, organic fertilizer processing, aquaculture, livestock farms, feed mills
+
 ## English
 - [Home](${origin}/en)
 - [Products](${origin}/en/products)
