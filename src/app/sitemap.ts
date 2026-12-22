@@ -76,4 +76,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return entries;
 }
 
-export const dynamic = 'force-dynamic' as const;
+export const dynamic = 'force-dynamic';
