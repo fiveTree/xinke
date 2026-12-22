@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, MessageSquareQuote } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { isLocale } from '@/i18n/config';
@@ -8,10 +9,46 @@ import {
   getSolutionBySlug,
   type SolutionCategoryId,
 } from '@/lib/solutions-store';
+import { absUrl, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
 
 export const dynamic = 'force-dynamic';
+
+function clampText(text: string, max = 160): string {
+  const t = text.trim().replace(/\s+/g, ' ');
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
+  const solution = await getSolutionBySlug(lang, slug);
+  if (!solution) notFound();
+  const category =
+    dict.solutions.categories[solution.category_id as SolutionCategoryId];
+  const title = `${solution.name} – ${category.name} | XINKE`;
+  const description = clampText(solution.scenario);
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(`/${lang}/solutions/detail/${solution.slug}`),
+      languages: localizedUrls(`/solutions/detail/${solution.slug}`),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl(solution.image), alt: solution.name }],
+    },
+  };
+}
 
 export default async function SolutionDetailPage({
   params,
@@ -26,8 +63,23 @@ export default async function SolutionDetailPage({
   const category =
     dict.solutions.categories[solution.category_id as SolutionCategoryId];
 
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: dict.nav.home, item: absUrl(`/${lang}`) },
+      { '@type': 'ListItem', position: 2, name: dict.nav.solutions, item: absUrl(`/${lang}/solutions`) },
+      { '@type': 'ListItem', position: 3, name: dict.solutions.listHeading, item: absUrl(`/${lang}/solutions/list`) },
+      { '@type': 'ListItem', position: 4, name: solution.name },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <PageHero
         lang={lang}
         title={solution.name}

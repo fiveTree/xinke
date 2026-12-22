@@ -1,10 +1,39 @@
 import { notFound } from 'next/navigation';
 import { Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import type { Metadata } from 'next';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { absUrl, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
 import { ContactForm } from '@/components/contact-form';
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = getDictionary(isLocale(lang) ? lang : 'en');
+  const title = `${dict.contactPage.title} | XINKE`;
+  const description = dict.contactPage.subtitle;
+  const path = '/contact';
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(`/${lang}${path}`),
+      languages: localizedUrls(path),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl('/og-cover.jpg') }],
+    },
+  };
+}
 
 export default async function ContactPage({
   params,

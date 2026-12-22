@@ -1,10 +1,39 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Factory, Target } from 'lucide-react';
+import type { Metadata } from 'next';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { absUrl, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = getDictionary(isLocale(lang) ? lang : 'en');
+  const title = `${dict.aboutPage.title} | XINKE`;
+  const description = dict.aboutPage.subtitle;
+  const path = '/about';
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(`/${lang}${path}`),
+      languages: localizedUrls(path),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl('/og-cover.jpg') }],
+    },
+  };
+}
 
 export default async function AboutPage({
   params,

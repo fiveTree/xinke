@@ -1,4 +1,7 @@
 import { getDictionary } from '@/i18n';
+import { absUrl, localizedUrls } from '@/lib/site-url';
+import type { Metadata } from 'next';
+import { isLocale } from '@/i18n/config';
 import type { Locale } from '@/i18n/config';
 import { getArticlesByKind } from '@/lib/articles-store';
 import { PageHero } from '@/components/page-hero';
@@ -6,6 +9,33 @@ import { SectionHeading } from '@/components/section-heading';
 import { ArticleCard } from '@/components/article-card';
 
 export const dynamic = 'force-dynamic';
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = getDictionary(isLocale(lang) ? lang : 'en');
+  const title = `${dict.newsPage.title} | XINKE`;
+  const description = dict.newsPage.subtitle;
+  const path = '/news';
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(`/${lang}${path}`),
+      languages: localizedUrls(path),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl('/og-cover.jpg') }],
+    },
+  };
+}
 
 export default async function NewsPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;

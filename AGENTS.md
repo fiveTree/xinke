@@ -135,6 +135,16 @@ src/
 - Hydration：禁止渲染期 `Date.now()`/`Math.random()`；动态内容 useEffect + useState。
 - 图片用 `next/image`，必须 `fill+sizes` 或 `width/height`。
 
+### SEO/GEO（搜索与 AI 命中性，已完成第一轮）
+
+- **域名规范（CRITICAL）**：任何对外绝对 URL（canonical/hreflang/sitemap/robots/llms.txt/JSON-LD/OG）**禁止硬编码域名**，统一从 `src/lib/site-url.ts` 读取：`getSiteOrigin()`（读 `COZE_PROJECT_DOMAIN_DEFAULT`，兼容带/不带协议，回退 example.com）、`absUrl(path)`、`localizedUrls(path)`（返回 en/zh/es/ru/x-default 四语映射）、`BRAND`（公司名/站点名/sameAs）。
+- **sitemap**：`src/app/sitemap.ts`（force-dynamic）动态生成——四语 × 全部静态路径 + `getCategories('en')` 产品 slug + `getAllSolutionRows()` 方案 slug + `getAllArticleRows()` 文章 slug（kind=case→cases 否则 news）；优先级首页 1 / 产品 0.9 / 方案 0.8 / 文章 0.6。新增页面/数据后自动覆盖，无需手改。
+- **robots**：`src/app/robots.ts` 禁止 `/api/ /admin/ /_next/ /static/`，引用 `${getSiteOrigin()}/sitemap.xml`。
+- **JSON-LD 结构化数据**：根布局（`[lang]/layout.tsx`）注入 Organization（公司名/URL/logo/联系方式/地址 Huaixi Industrial Park Zhengzhou/sameAs）；产品详情注入 Product + BreadcrumbList；方案/新闻/案例详情注入 BreadcrumbList。新增详情页需按此模式补 JSON-LD。
+- **页面级 metadata**：每个页面（或路由段 fillMetadata）必须提供独立 title/description + canonical/languages（四语 hreflang）+ OG 图。列表页默认 OG 图 `public/og-cover.jpg`（1200×630 品牌风）；产品/文章详情 OG 用自己的图，用 `absUrl()` 转绝对地址。列表页 title 用原文案标题 + `| XINKE`。
+- **llms.txt（AI 索引）**：`src/app/llms.txt/route.ts`（force-dynamic，text/plain）——站点简介 + 四语核心链接，域名运行时读取。改动导航/文案后同步更新此文件。
+- **GEO 第二轮（待做）**：FAQPage 问题清单（置入内页）、Google Business Profile / 外链等站外信号（需用户确认正式域名）。
+
 ### 已知注意事项
 
 - **`.next/dev/prerender-manifest.json` 并发写损坏**：dev 模式下并发请求未编译路由可能写坏该文件（报错 `Unexpected non-whitespace character after JSON at position 800`）。修复：用 `json.JSONDecoder().raw_decode` 截取首个完整 JSON 重写文件，然后**顺序**预热路由。新增带 generateStaticParams 的路由后建议顺序预热。

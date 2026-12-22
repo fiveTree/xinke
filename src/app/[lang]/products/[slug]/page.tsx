@@ -1,14 +1,50 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { isLocale } from '@/i18n/config';
+import { isLocale, type Locale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
 import { getProductBySlug } from '@/lib/products-store';
+import { absUrl, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { Reveal } from '@/components/reveal';
 
 export const dynamic = 'force-dynamic';
+
+function clampText(text: string, max = 160): string {
+  const t = text.trim().replace(/\s+/g, ' ');
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
+  const found = await getProductBySlug(lang, slug);
+  if (!found) notFound();
+  const { product, category } = found;
+  const title = `${product.name} – ${category.name} | XINKE`;
+  const description = clampText(product.desc);
+  const relPath = `/${lang}/products/${product.slug}`;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(relPath),
+      languages: localizedUrls(`/products/${product.slug}`),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl(product.image), alt: product.name }],
+    },
+  };
+}
 
 export default async function ProductDetailPage({
   params,
@@ -22,8 +58,36 @@ export default async function ProductDetailPage({
   if (!found) notFound();
   const { product, category, related: others } = found;
 
+  const productLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: absUrl(product.image),
+    description: product.desc,
+    brand: { '@type': 'Brand', name: 'XINKE' },
+    category: category.name,
+    url: absUrl(`/${lang}/products/${product.slug}`),
+  };
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: dict.nav.home, item: absUrl(`/${lang}`) },
+      { '@type': 'ListItem', position: 2, name: dict.nav.products, item: absUrl(`/${lang}/products`) },
+      { '@type': 'ListItem', position: 3, name: product.name },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <PageHero
         lang={lang}
         title={product.name}

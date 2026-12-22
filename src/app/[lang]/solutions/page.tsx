@@ -2,11 +2,40 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
+import { absUrl, localizedUrls } from '@/lib/site-url';
 import { PageHero } from '@/components/page-hero';
 import { SectionHeading } from '@/components/section-heading';
 import { Reveal } from '@/components/reveal';
+
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const dict = getDictionary(isLocale(lang) ? lang : 'en');
+  const title = `${dict.solutions.listHeading} | XINKE`;
+  const description = dict.solutions.listDescription;
+  const path = '/solutions';
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: absUrl(`/${lang}${path}`),
+      languages: localizedUrls(path),
+    },
+    openGraph: {
+      type: 'website',
+      title,
+      description,
+      images: [{ url: absUrl('/og-cover.jpg') }],
+    },
+  };
+}
 
 export default async function SolutionsPage({
   params,
