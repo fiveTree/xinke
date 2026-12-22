@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { PutObjectCommand } from '@aws-sdk/client-s3';
 import { S3Storage } from 'coze-coding-dev-sdk';
 import { isAdminRequest } from '@/lib/admin-auth';
+import { getR2Client, isR2Configured, buildObjectKey } from '@/lib/object-storage';
 
 const ALLOWED_TYPES: Record<string, string> = {
   'image/jpeg': '.jpg',
@@ -9,7 +11,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 };
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
 
-function getStorage(): S3Storage {
+function getFallbackStorage(): S3Storage {
   return new S3Storage({
     endpointUrl: process.env.COZE_BUCKET_ENDPOINT_URL,
     accessKey: '',
@@ -46,13 +48,29 @@ export async function POST(request: NextRequest) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const storage = getStorage();
-    // SDK 会自动为文件名追加 UUID 前缀，最终 key 以返回值为准
-    const key = await storage.uploadFile({
-      fileContent: buffer,
-      fileName: `products/upload${ext}`,
-      contentType: file.type,
-    });
+
+    let key: string;
+    if (isR2Configured()) {
+      // Vercel 生产路径：直接写入 Cloudflare R2
+      const r2 = getR2Client()!;
+      key = buildObjectKey('products', ext);
+      await r2.send(
+        new PutObjectCommand({
+          Bucket: process.env.R2_BUCKET_NAME,
+          Key: key,
+          Body: buffer,
+          ContentType: file.type,
+        }),
+      );
+    } else {
+      // 沙箱兜底：使用 coze SDK，SDK 会自动为文件名追加 UUID 前缀，最终 key 以返回值为准
+      const storage = getFallbackStorage();
+      key = await storage.uploadFile({
+        fileContent: buffer,
+        fileName: `products/upload${ext}`,
+        contentType: file.type,
+      });
+    }
     return NextResponse.json({ success: true, key, url: `/api/images/${key}` });
   } catch (error) {
     console.error('[admin-upload] 上传失败:', error);
