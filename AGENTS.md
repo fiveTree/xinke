@@ -31,6 +31,11 @@
   3. 执行 `git status -sb` 核对：必须显示 `## main...origin/main`（无 `ahead`/`behind`），或 `git log --oneline origin/main -1` 与本地最新 commit 一致
   4. 仅在确认上述同步后才可在总结中写「已推送远程仓库」；若未推送或推送失败，如实写「已提交本地，待推送」，并说明原因
 - 历史教训：曾多次把「已提交」误述为「已推送」，导致远程实际落后本地却被用户追问才补推——杜绝再犯。
+- **沙箱重建后 SSH 推送恢复流程**（前端推送报 `cannot run ssh` / `No such file or directory` 时执行）：
+  1. `apt-get install -y openssh-client`（沙箱重建通常连 ssh 二进制都没有）
+  2. `bash scripts/restore-ssh.sh`（恢复 `.deploy/ssh/xinke-git-sync` 部署密钥到 `~/.ssh`，该目录不入 git）
+  3. `git push origin main`，然后按上面标准流程核对同步状态
+- 注意：`scripts/restore-ssh.sh` 结尾调 `ssh-keygen` 显示指纹，但沙箱可能无 ssh-keygen（apt 装上 ssh 后自带，无需单独装）；推送本身不依赖它。
 
 ## 目录结构
 
