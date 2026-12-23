@@ -168,7 +168,16 @@ src/
   - 首页注入 FAQPage JSON-LD（来自 `dict.seo.faq`，四语自动对应）
   - 产品详情页 title 公式=`${name} ${power} - ${category.name} Manufacturer | XINKE`（型号/产能+设备类型+Manufacturer），Product JSON-LD 含 manufacturer + additionalProperty（Power/Output）
   - 首页/列表页 meta.title/description 均已融入核心词（如 zh：河南饲料颗粒机、生物质颗粒机生产厂家）
-- **GEO 第二轮（待做）**：FAQPage 问题清单可继续扩充（置入内页）、Google Business Profile / 外链等站外信号（需用户确认正式域名）。
+- **GEO 第二轮（进行中）**：FAQPage 已扩充至 10 条并下沉到产品/方案/首页可见区块；剩余：Google Business Profile / 外链等站外信号（需用户确认正式域名）。
+- **P1 站内深度优化（已完成，正式域名定稿后实施）**：
+  - **faq 扩充**：`seo.faq` 由 5 条扩至 10 条（新增 OEM/ODM 定制、交期/运输、质保/售后、功率选型、维护保养五类高频买家问题），四语同步。
+  - **FAQ 下沉（页面可见区块 + 对应 FAQPage JSON-LD，避免只有 JSON-LD 无可见文本被判隐藏）**：
+    - 首页：`homeFaqTitle` + `dict.seo.faq` 10 条卡片式可见 FAQ（Contact CTA 前）。
+    - 产品详情页：`seo.productFaqs`（4 条，含 `{product}` 占位符在渲染时替换为产品名）+ `productFaqTitle`。
+    - 方案详情页：`seo.solutionFaqs`（4 条通用方案问答）+ `solutionFaqTitle`。
+  - **站内搜索页**：`/[lang]/search`（force-dynamic + robots noindex + canonical/languages）——`SearchForm`（client，components/search-form.tsx）提交 `?q=`，服务端用 `getCategories/getSolutionsByCategory/getArticlesByKind` 对产品/方案/文章做 `name/desc/title/excerpt` 模糊匹配，分组渲染。
+  - **WebSite 结构化数据**：`[lang]/layout.tsx` 注入 WebSite（`potentialAction: SearchAction` target 指向 `/{lang}/search?q={search_term_string}`，与实际搜索页对应）。
+  - **产品详情规格表**：技术规格 `dl` 增加 Category 行（四语 `categoryLabel`），表格信息利于 AI 搜索摘要命中。改动导航/文案后同步更新 llms.txt。
 
 ### 已知注意事项
 

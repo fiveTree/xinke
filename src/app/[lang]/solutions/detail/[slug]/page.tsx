@@ -75,11 +75,25 @@ export default async function SolutionDetailPage({
     ],
   };
 
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: dict.seo.solutionFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <PageHero
         lang={lang}
@@ -155,6 +169,40 @@ export default async function SolutionDetailPage({
               </Link>
             </div>
           </Reveal>
+
+          {/* FAQ 下沉 */}
+          <section className="mt-16" id="faq">
+            <Reveal>
+              <h2 className="font-display text-2xl font-semibold text-pine uppercase sm:text-3xl">
+                {dict.seo.solutionFaqTitle}
+              </h2>
+            </Reveal>
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {dict.seo.solutionFaqs.map((item, i) => (
+                <Reveal key={i} delay={i * 60}>
+                  <div className="h-full border border-line bg-white p-6">
+                    <h3 className="font-display text-lg leading-snug font-semibold text-pine">
+                      {item.q}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink/60">
+                      {item.a}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delay={120}>
+              <p className="mt-8 text-sm text-ink/60">
+                {dict.seo.faqCta}{' '}
+                <Link
+                  href={`/${lang}/contact?product=${encodeURIComponent(solution.name)}`}
+                  className="font-semibold text-amber-dark underline-offset-4 hover:underline"
+                >
+                  {dict.nav.contact}
+                </Link>
+              </p>
+            </Reveal>
+          </section>
         </div>
       </section>
     </>

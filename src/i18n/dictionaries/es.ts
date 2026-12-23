@@ -51,7 +51,67 @@ export const es: Dictionary = {
         q: '¿Soportan diseño personalizado de peletizadoras?',
         a: 'Sí, personalizamos modelos, especificaciones de matriz, motores y configuraciones de línea según su materia prima y producción requerida.',
       },
+      {
+        q: '¿Cómo elijo el modelo y la capacidad adecuados de peletizadora?',
+        a: 'Infórmenos su materia prima, humedad, producción horaria requerida y suministro eléctrico del sitio; nuestros ingenieros recomendarán el modelo adecuado (matriz plana o anillo) y la configuración de línea para su presupuesto.',
+      },
+      {
+        q: '¿Cuál es el tiempo de entrega y el proceso de envío?',
+        a: 'Las máquinas individuales se entregan normalmente en 15-30 días; las líneas completas en 30-60 días según configuración. Embalamos en cajas de madera de exportación y organizamos flete marítimo/aéreo desde Qingdao o Shanghái.',
+      },
+      {
+        q: '¿Ofrecen instalación, capacitación y servicio postventa?',
+        a: 'Sí. Ofrecemos guía de instalación (online o presencial), capacitación de operación y garantía de 12 meses para toda la máquina. Los repuestos como matrices, rodillos y rodamientos están disponibles con entrega rápida.',
+      },
+      {
+        q: '¿Puedo visitar su fábrica en Zhengzhou?',
+        a: 'Por supuesto. XINKE se encuentra en el Parque Industrial Huaixi, Zhengzhou, Henan, China. Recibimos con gusto a clientes para visitar la fábrica, probar máquinas con su propia materia prima e inspeccionar la línea.',
+      },
+      {
+        q: '¿Aceptan pedidos OEM/ODM o de marca propia?',
+        a: 'Sí. Apoyamos la personalización OEM/ODM y de marca propia, incluyendo pintura con el color de su marca, placa de identificación y logotipo en la máquina y el embalaje.',
+      },
     ],
+    homeFaqTitle: 'Preguntas frecuentes',
+    productFaqTitle: 'Preguntas frecuentes sobre peletizadoras',
+    productFaqs: [
+      {
+        q: '¿Cuál es la potencia del motor principal y la producción de la {product}?',
+        a: 'La {product} se configura con la potencia y producción indicadas en las especificaciones técnicas. La producción real depende del tipo de materia prima, humedad y tamaño de partícula.',
+      },
+      {
+        q: '¿El precio de la {product} incluye matrices, rodillos y motor?',
+        a: 'Sí, el precio estándar de la {product} incluye la máquina principal, motor, un juego de matrices y rodillos y el armario de control. Otros accesorios como matrices de repuesto y colectores de polvo se pueden añadir.',
+      },
+      {
+        q: '¿Puede personalizarse la {product} para mi materia prima?',
+        a: 'Sí. Personalizamos el diámetro del orificio de la matriz, la relación de compresión y la configuración del motor de la {product} según su materia prima y capacidad requerida.',
+      },
+      {
+        q: '¿Cuál es la garantía y el soporte postventa de la {product}?',
+        a: 'La {product} tiene garantía de 12 meses en la máquina principal. Proporcionamos instrucciones de operación, guía de instalación, solución de problemas en línea y repuestos con envío rápido mundial.',
+      },
+    ],
+    solutionFaqTitle: 'Preguntas frecuentes sobre soluciones',
+    solutionFaqs: [
+      {
+        q: '¿Qué materias primas cubre esta solución de pellets?',
+        a: 'Esta solución está diseñada para las materias primas y aplicaciones descritas en la sección "Adecuado para". Nuestros ingenieros pueden crear un flujo de proceso a medida para su material y objetivo de producción.',
+      },
+      {
+        q: '¿Qué máquinas incluye una solución completa de pellets?',
+        a: 'Una solución completa cubre toda la cadena: trituradoras, secadoras, molinos, mezcladoras, peletizadoras, enfriadores, cribas y empaque, más control PLC, instalación y capacitación, como una línea llave en mano.',
+      },
+      {
+        q: '¿Pueden diseñar una planta de pellets según mi sitio local?',
+        a: 'Sí. Proporcionamos diseño de distribución según el área de su taller, suministro eléctrico y almacenamiento de materia prima, recomendando la línea más económica para su presupuesto y capacidad.',
+      },
+      {
+        q: '¿Ofrecen producción de prueba antes de la entrega?',
+        a: 'Sí, podemos realizar una prueba de peletizado con su propia materia prima antes del envío y registrar los datos de capacidad y calidad para su referencia.',
+      },
+    ],
+    faqCta: '¿Tiene más preguntas? Contacte a nuestros ingenieros para una respuesta rápida.',
   },
   nav: {
     home: 'Inicio',
@@ -61,6 +121,19 @@ export const es: Dictionary = {
     news: 'Noticias',
     cases: 'Casos de éxito',
     contact: 'Contacto',
+  },
+  search: {
+    title: 'Buscar',
+    label: 'Buscar en el sitio',
+    placeholder: 'Buscar productos, soluciones, noticias...',
+    button: 'Buscar',
+    noQuery: 'Introduzca una palabra clave para buscar nuestros productos, soluciones y noticias.',
+    noResults: 'No se encontraron resultados para',
+    resultsFor: 'Resultados de búsqueda para',
+    sectionProducts: 'Productos',
+    sectionSolutions: 'Soluciones',
+    sectionArticles: 'Noticias y casos',
+    backHome: 'Volver al inicio',
   },
   header: {
     getQuote: 'Solicitar Cotización',

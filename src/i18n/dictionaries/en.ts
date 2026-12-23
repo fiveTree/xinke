@@ -52,7 +52,67 @@ export const en = {
         q: 'Do you support custom pellet machine design?',
         a: 'Yes, we customize machine models, die specifications, motors and production line configurations according to your raw material and required output.',
       },
+      {
+        q: 'How do I choose the right pellet machine model and capacity?',
+        a: 'Tell us your raw material, moisture, required output per hour and on-site power supply. Our engineers will recommend the suitable model (flat die or ring die) and complete line configuration for your budget.',
+      },
+      {
+        q: 'What is your delivery time and shipping process?',
+        a: 'Single machines are usually delivered within 15-30 days; complete production lines within 30-60 days depending on configuration. We pack with export wooden cases and arrange sea/air freight to your port from Qingdao or Shanghai.',
+      },
+      {
+        q: 'Do you provide installation, training and after-sales service?',
+        a: 'Yes. We provide installation guidance (online or on-site), operation training, and a 12-month warranty for the whole machine. Spare parts such as dies, rollers and bearings are available with fast delivery.',
+      },
+      {
+        q: 'Can I visit your factory in Zhengzhou?',
+        a: 'Of course. XINKE is located in Huaixi Industrial Park, Zhengzhou, Henan, China. We warmly welcome customers to visit our factory, test machines with your own raw material and inspect the production line.',
+      },
+      {
+        q: 'Do you accept OEM/ODM or private label orders?',
+        a: 'Yes. We support OEM/ODM and private label customization, including your brand color painting, nameplate and logo on the machine and packing, to help you build your own brand.',
+      },
     ],
+    homeFaqTitle: 'Frequently Asked Questions',
+    productFaqTitle: 'Pellet Machine FAQs',
+    productFaqs: [
+      {
+        q: 'What is the main motor power and output of the {product}?',
+        a: 'The {product} is configured with the power and output listed in the technical specifications above. Actual output depends on raw material type, moisture content and particle size.',
+      },
+      {
+        q: 'Does the {product} price include dies, rollers and a motor?',
+        a: 'Yes, the standard price of the {product} includes the main machine, matched motor, a set of dies and rollers, and a control cabinet. Other accessories such as spare dies and dust collectors can be added per your request.',
+      },
+      {
+        q: 'Can the {product} be customized for my raw material?',
+        a: 'Yes. We customize the die hole diameter, compression ratio and motor configuration of the {product} to suit your raw material (feed, biomass or special material) and required capacity.',
+      },
+      {
+        q: 'What is the warranty and after-sales support for the {product}?',
+        a: 'The {product} comes with a 12-month warranty on the main machine. We provide operation instructions, installation guidance, online troubleshooting and fast delivery of spare parts worldwide.',
+      },
+    ],
+    solutionFaqTitle: 'Solution FAQs',
+    solutionFaqs: [
+      {
+        q: 'What raw materials does this pellet solution cover?',
+        a: 'This solution is designed for the raw material and applications described in the suitable-for section above. Our engineers can build a tailored process flow for your specific material and output target.',
+      },
+      {
+        q: 'What machines are included in a complete pellet solution?',
+        a: 'A complete solution covers the full chain — crushers, dryers, grinders, mixers, pellet machines, coolers, screens and packing systems — plus PLC control, installation and training, engineered as one turnkey line.',
+      },
+      {
+        q: 'Can you design a pellet plant by our local site?',
+        a: 'Yes. We provide layout design according to your workshop area, power supply and raw material storage, and recommend the most economical complete line for your budget and capacity.',
+      },
+      {
+        q: 'Do you offer trial production before delivery?',
+        a: 'Yes, we can run a trial pelletizing test with your own raw material before shipment and record the capacity and quality data for your reference, ensuring the line meets expectations.',
+      },
+    ],
+    faqCta: 'Still have a question? Contact our engineers for a quick reply.',
   },
   nav: {
     home: 'Home',
@@ -62,6 +122,19 @@ export const en = {
     news: 'News',
     cases: 'Case Studies',
     contact: 'Contact',
+  },
+  search: {
+    title: 'Search',
+    label: 'Search the site',
+    placeholder: 'Search products, solutions, news...',
+    button: 'Search',
+    noQuery: 'Enter a keyword to search our products, solutions and news.',
+    noResults: 'No results found for',
+    resultsFor: 'Search results for',
+    sectionProducts: 'Products',
+    sectionSolutions: 'Solutions',
+    sectionArticles: 'News & Cases',
+    backHome: 'Back to Home',
   },
   header: {
     getQuote: 'Get a Quote',

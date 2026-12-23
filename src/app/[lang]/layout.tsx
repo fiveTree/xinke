@@ -87,12 +87,35 @@ export default async function RootLayout({
     sameAs: BRAND.sameAs,
   };
 
+  const webSiteLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: BRAND.brandName,
+    alternateName: BRAND.siteName,
+    url: getSiteOrigin(),
+    description: dict.meta.description,
+    inLanguage: locales.map((l) => localeHtmlLang[l as Locale]),
+    publisher: { '@type': 'Organization', name: BRAND.companyName, logo: absUrl('/logo.png') },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${getSiteOrigin()}/${locale}/search?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+
   return (
     <html lang={localeHtmlLang[locale]} className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="bg-paper font-sans text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteLd) }}
         />
         <SiteHeader lang={locale} dict={dict} />
         <main>{children}</main>

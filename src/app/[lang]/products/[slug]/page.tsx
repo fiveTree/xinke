@@ -86,6 +86,16 @@ export default async function ProductDetailPage({
     ],
   };
 
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: dict.seo.productFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q.replaceAll('{product}', product.name),
+      acceptedAnswer: { '@type': 'Answer', text: item.a.replaceAll('{product}', product.name) },
+    })),
+  };
+
   return (
     <>
       <script
@@ -95,6 +105,10 @@ export default async function ProductDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <PageHero
         lang={lang}
@@ -151,6 +165,14 @@ export default async function ProductDetailPage({
                       {dict.productDetail.specsTitle}
                     </h2>
                     <dl className="divide-y divide-line">
+                      <div className="flex items-center justify-between px-5 py-3">
+                        <dt className="text-sm text-ink/60">
+                          {dict.productDetail.categoryLabel}
+                        </dt>
+                        <dd className="font-display text-lg font-semibold text-pine">
+                          {category.name}
+                        </dd>
+                      </div>
                       {product.power && (
                         <div className="flex items-center justify-between px-5 py-3">
                           <dt className="text-sm text-ink/60">
@@ -260,6 +282,40 @@ export default async function ProductDetailPage({
               </div>
             </div>
           )}
+
+          {/* FAQ 下沉 */}
+          <section className="mt-16 lg:mt-24" id="faq">
+            <Reveal>
+              <h2 className="font-display text-2xl font-semibold text-pine uppercase sm:text-3xl">
+                {dict.seo.productFaqTitle}
+              </h2>
+            </Reveal>
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {dict.seo.productFaqs.map((item, i) => (
+                <Reveal key={i} delay={i * 60}>
+                  <div className="h-full border border-line bg-white p-6">
+                    <h3 className="font-display text-lg leading-snug font-semibold text-pine">
+                      {item.q.replaceAll('{product}', product.name)}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink/60">
+                      {item.a.replaceAll('{product}', product.name)}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delay={120}>
+              <p className="mt-8 text-sm text-ink/60">
+                {dict.seo.faqCta}{' '}
+                <Link
+                  href={`/${lang}/contact?product=${encodeURIComponent(product.name)}`}
+                  className="font-semibold text-amber-dark underline-offset-4 hover:underline"
+                >
+                  {dict.nav.contact}
+                </Link>
+              </p>
+            </Reveal>
+          </section>
         </div>
       </section>
     </>

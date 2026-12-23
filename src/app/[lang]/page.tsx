@@ -380,6 +380,29 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <h2 className="font-display text-3xl leading-tight font-semibold text-pine uppercase sm:text-4xl">
+              {dict.seo.homeFaqTitle}
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {dict.seo.faq.map((item, i) => (
+              <Reveal key={item.q} delay={(i % 2) * 80}>
+                <div className="flex h-full flex-col border border-line bg-paper p-6">
+                  <h3 className="font-display text-lg font-semibold text-ink">
+                    {item.q}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-ink/70">{item.a}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact CTA */}
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
