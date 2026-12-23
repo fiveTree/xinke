@@ -31,11 +31,16 @@
   3. 执行 `git status -sb` 核对：必须显示 `## main...origin/main`（无 `ahead`/`behind`），或 `git log --oneline origin/main -1` 与本地最新 commit 一致
   4. 仅在确认上述同步后才可在总结中写「已推送远程仓库」；若未推送或推送失败，如实写「已提交本地，待推送」，并说明原因
 - 历史教训：曾多次把「已提交」误述为「已推送」，导致远程实际落后本地却被用户追问才补推——杜绝再犯。
-- **沙箱重建后 SSH 推送恢复流程**（前端推送报 `cannot run ssh` / `No such file or directory` 时执行）：
-  1. `apt-get install -y openssh-client`（沙箱重建通常连 ssh 二进制都没有）
-  2. `bash scripts/restore-ssh.sh`（恢复 `.deploy/ssh/xinke-git-sync` 部署密钥到 `~/.ssh`，该目录不入 git）
-  3. `git push origin main`，然后按上面标准流程核对同步状态
-- 注意：`scripts/restore-ssh.sh` 结尾调 `ssh-keygen` 显示指纹，但沙箱可能无 ssh-keygen（apt 装上 ssh 后自带，无需单独装）；推送本身不依赖它。
+- **SSH 推送故障排查流程（CRITICAL）**——沙箱重建后推送报错时按此执行，不用临时排查：
+  - **触发信号**（任一并列）：`error: cannot run ssh: No such file or directory` / `fatal: unable to fork` / `Could not open a connection to your authentication agent` / `Load key ... Permission denied` / `Host key verification failed`
+  - **Step 1 诊断**：`which ssh && ls ~/.ssh/` —— 判断缺失项。沙箱重建后通常 **ssh 二进制** 与 **~/.ssh 密钥目录** 一并丢失；项目根目录 `.deploy/ssh/` 下保存着不入 git 的部署密钥 `xinke-git-sync`（.pub 为公钥，GitHub 上已登记，无需重新添加）。
+  - **Step 2 恢复**（按序执行，缺什么补什么）：
+    1. 安装 ssh 二进制：`apt-get install -y openssh-client`（无 ssh-keygen 不影响推送，脚本结尾报 command not found 可忽略）
+    2. 恢复密钥与 SSH config：`bash scripts/restore-ssh.sh`（脚本会把 `.deploy/ssh/` 密钥拷贝至 `~/.ssh/` 并写入 `~/.ssh/config`：Host github.com + IdentityFile + StrictHostKeyChecking accept-new）
+  - **Step 3 检查 remote 协议**：`git remote -v` 必须为 `git@github.com:fiveTree/xinke.git`（SSH）。若被写成 `https://github.com/...`，改回：`git remote set-url origin git@github.com:fiveTree/xinke.git`。SSH 密钥推送是主力通道；HTTPS + `GIT_ASKPASS`（读取沙箱 GitHub 集成 token）仅作备用，集成 token 端点异常时返回 500 不可用，不应依赖。
+  - **Step 4 推送并核对**：`git push origin main` 后执行 `git status -sb`，确认显示 `## main...origin/main`（无 ahead/behind）才算同步成功；任何一步失败都如实向用户说明现状（本地已提交、远程待推送），禁止谎称已推送。
+  - **防回归**：`.deploy/ssh/` 与 `scripts/restore-ssh.sh` 是本流程的根基，不要删除/修改；两者不入 git（.deploy 已被 ignore），沙箱重建丢失 ~/.ssh 后靠它们恢复，无需重新生成密钥。
+- **SSH 推送恢复流程（简版，已并入上方完整流程）**：`apt-get install -y openssh-client` → `bash scripts/restore-ssh.sh` → `git push origin main` → `git status -sb` 核对。
 
 ## 目录结构
 
