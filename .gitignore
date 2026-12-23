@@ -165,6 +165,6 @@ Desktop.ini
 .codegraph/
 
 # 对话截图，勿入仓库
-assets/image*.png
-assets/image_*.png
+# assets/ 为沙箱附件目录（用户上传/对话产物），整体不入仓库
+assets/
 .deploy/
