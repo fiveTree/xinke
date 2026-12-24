@@ -159,7 +159,7 @@ export default async function HomePage({
             </div>
             <div className="mt-6 text-center">
               <a
-                href="https://www.youtube.com/shorts/Pw_8uw2k56c"
+                href="https://www.youtube.com/@PelletMachineManufacturer"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-11 items-center gap-2 bg-amber px-6 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"

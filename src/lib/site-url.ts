@@ -23,6 +23,7 @@ export const BRAND = {
   sameAs: [
     // 官方社媒 + 第三方平台已核验的公司档案（GEO E-E-A-T 信号，真实存在，勿删）
     'https://www.linkedin.cn/incareer/company/xinke-heavy-industry', // LinkedIn 领英公司页（公司简介，用户确认）
+    'https://www.youtube.com/@PelletMachineManufacturer', // YouTube 官方频道（工厂实拍短视频，用户确认）
     'https://www.made-in-china.com/showroom/dfbfd7974bf83117/', // Made-in-China 商铺（Zhengzhou Xinke Heavy Industry Machinery Co., Ltd，画册简介一致）
     'https://m.qixin.com/company/bcb6d8d3-2e78-4562-a222-049e97d13e10', // 启信宝-郑州新颗重工机械有限公司
     'https://m.zhipin.com/companys/d5cc4dde49efd9141Hxy3ti_EFo~.html', // BOSS直聘-公司主页

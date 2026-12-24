@@ -116,7 +116,7 @@ export const ru: Dictionary = {
     title: 'Посмотрите, как работают наши грануляторы',
     description:
       'Короткое видео о том, как грануляторы XINKE превращают сырьё в готовые гранулы — от подачи до выхода.',
-    watchLabel: 'Смотреть на YouTube',
+    watchLabel: 'Больше видео на YouTube',
   },
   nav: {
     home: 'Главная',

@@ -118,7 +118,7 @@ export const es: Dictionary = {
     title: 'Vea cómo trabajan nuestras peletizadoras',
     description:
       'Un video corto de cómo las peletizadoras XINKE convierten la materia prima en pellets terminados, de la alimentación a la salida.',
-    watchLabel: 'Ver en YouTube',
+    watchLabel: 'Más vídeos en YouTube',
   },
   nav: {
     home: 'Inicio',

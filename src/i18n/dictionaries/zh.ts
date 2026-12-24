@@ -128,7 +128,7 @@ export const zh: Dictionary = {
     eyebrow: '工厂与产品实拍',
     title: '看看新颗颗粒机如何工作',
     description: '短视频：新颗颗粒机如何把原料从进料变成成品颗粒，真实出料过程一目了然。',
-    watchLabel: '在 YouTube 观看',
+    watchLabel: '更多视频尽在 YouTube',
   },
   nav: {
     home: '首页',
