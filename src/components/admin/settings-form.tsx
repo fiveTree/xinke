@@ -12,6 +12,9 @@ export function SettingsForm({ initial }: Props) {
   const [receiptEnabled, setReceiptEnabled] = useState(initial.inquiry_receipt_enabled);
   const [receiptText, setReceiptText] = useState(initial.inquiry_receipt_text);
   const [testEmail, setTestEmail] = useState(initial.inquiry_notify_emails[0] ?? '');
+  const [videoId, setVideoId] = useState(initial.home_video_id);
+  const [videoChannel, setVideoChannel] = useState(initial.home_video_channel);
+  const [videoEnabled, setVideoEnabled] = useState(initial.home_video_enabled);
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
@@ -27,7 +30,14 @@ export function SettingsForm({ initial }: Props) {
       const res = await fetch('/api/admin/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inquiry_notify_emails: emails, inquiry_receipt_enabled: receiptEnabled, inquiry_receipt_text: receiptText }),
+        body: JSON.stringify({
+          inquiry_notify_emails: emails,
+          inquiry_receipt_enabled: receiptEnabled,
+          inquiry_receipt_text: receiptText,
+          home_video_id: videoId.trim(),
+          home_video_channel: videoChannel.trim(),
+          home_video_enabled: videoEnabled,
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || '保存失败');
@@ -105,22 +115,61 @@ export function SettingsForm({ initial }: Props) {
             </div>
           )}
         </div>
+      </div>
 
-        <div className="mt-5 flex items-center gap-3">
-          <button
-            type="button"
-            onClick={handleSave}
-            disabled={saving}
-            className="rounded-sm bg-pine px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pine-deep disabled:opacity-50"
-          >
-            {saving ? '保存中…' : '保存配置'}
-          </button>
-          {message && (
-            <span className={`text-sm ${message.type === 'ok' ? 'text-pine' : 'text-red-600'}`}>
-              {message.text}
-            </span>
-          )}
+      <div className="rounded-sm border border-line bg-white p-5 shadow-sm">
+        <h2 className="font-display text-base font-bold uppercase text-pine">首页工厂视频</h2>
+        <p className="mt-1 text-xs leading-relaxed text-ink/60">
+          配置首页「工厂实拍」区块展示的 YouTube 视频。换新视频只需修改视频 ID，立即生效。
+        </p>
+        <div className="mt-4">
+          <label className="block text-xs font-medium text-ink/70">YouTube 视频 ID</label>
+          <input
+            value={videoId}
+            onChange={(e) => setVideoId(e.target.value)}
+            placeholder={'Pw_8uw2k56c'}
+            className={`${inputCls} mt-1.5 font-mono`}
+          />
+          <p className="mt-1 text-xs text-ink/50">
+            从视频链接获取，如 youtube.com/shorts/『Pw_8uw2k56c』 或 watch?v=『xxx』
+          </p>
         </div>
+        <div className="mt-4">
+          <label className="block text-xs font-medium text-ink/70">「更多视频」按钮链接（频道地址）</label>
+          <input
+            value={videoChannel}
+            onChange={(e) => setVideoChannel(e.target.value)}
+            placeholder={'https://www.youtube.com/@PelletMachineManufacturer'}
+            className={`${inputCls} mt-1.5 font-mono`}
+          />
+        </div>
+        <div className="mt-5 border-t border-line pt-4">
+          <label className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              checked={videoEnabled}
+              onChange={(e) => setVideoEnabled(e.target.checked)}
+              className="size-4 accent-pine"
+            />
+            <span className="text-sm text-ink">在首页显示工厂实拍视频区块</span>
+          </label>
+        </div>
+      </div>
+
+      <div className="lg:col-span-2 flex items-center gap-3 rounded-sm border border-line bg-paper p-5">
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="rounded-sm bg-pine px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pine-deep disabled:opacity-50"
+        >
+          {saving ? '保存中…' : '保存配置'}
+        </button>
+        {message && (
+          <span className={`text-sm ${message.type === 'ok' ? 'text-pine' : 'text-red-600'}`}>
+            {message.text}
+          </span>
+        )}
       </div>
 
       <div className="rounded-sm border border-line bg-white p-5 shadow-sm">

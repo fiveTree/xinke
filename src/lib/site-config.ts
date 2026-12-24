@@ -8,21 +8,38 @@ import { getSupabaseClient } from '@/storage/database/supabase-client';
  * - inquiry_notify_emails: string[]  询盘提醒收件人（多个邮箱）
  * - inquiry_receipt_enabled: boolean 是否向客户发送回执邮件
  * - inquiry_receipt_text: string     回执正文模板（{customerName} 等占位符被替换）
+ * - home_video_id: string            首页工厂视频的 YouTube 视频 ID
+ * - home_video_channel: string       首页视频区「更多视频」按钮指向的 YouTube 频道地址
+ * - home_video_enabled: boolean      是否在首页显示工厂视频区块
  */
+
+export interface HomeVideoConfig {
+  videoId: string;
+  channel: string;
+  enabled: boolean;
+}
 
 export interface SiteConfig {
   inquiry_notify_emails: string[];
   inquiry_receipt_enabled: boolean;
   inquiry_receipt_text: string;
+  home_video_id: string;
+  home_video_channel: string;
+  home_video_enabled: boolean;
 }
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   inquiry_notify_emails: ['llcz2025@gmail.com'],
   inquiry_receipt_enabled: true,
   inquiry_receipt_text: '',
+  home_video_id: 'Pw_8uw2k56c',
+  home_video_channel: 'https://www.youtube.com/@PelletMachineManufacturer',
+  home_video_enabled: true,
 };
 
 const VALID_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** YouTube 视频 ID：11 位或 1-2 段 base64 风格字符（shorts/标准视频均可） */
+const YT_ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
 
 let configCache: { time: number; value: SiteConfig | null } | null = null;
 const CONFIG_CACHE_TTL = 30_000;
@@ -39,6 +56,27 @@ function sanitizeEmails(raw: unknown): string[] {
     .slice(0, 10);
 }
 
+function sanitizeYtId(raw: unknown): string {
+  if (typeof raw !== 'string') return DEFAULT_SITE_CONFIG.home_video_id;
+  const id = raw.trim().split(/[/?&=]/).pop() ?? '';
+  return YT_ID_RE.test(id) ? id : DEFAULT_SITE_CONFIG.home_video_id;
+}
+
+function sanitizeChannelUrl(raw: unknown): string {
+  if (typeof raw !== 'string') return DEFAULT_SITE_CONFIG.home_video_channel;
+  const url = raw.trim();
+  if (!url) return DEFAULT_SITE_CONFIG.home_video_channel;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return DEFAULT_SITE_CONFIG.home_video_channel;
+    }
+    return url.slice(0, 500);
+  } catch {
+    return DEFAULT_SITE_CONFIG.home_video_channel;
+  }
+}
+
 /** 合并 DB 配置与默认值，逐键容错（类型/非法值一律回落默认） */
 function mergeConfig(dbRaw: Record<string, unknown>): SiteConfig {
   const emails = sanitizeEmails(dbRaw.inquiry_notify_emails);
@@ -48,11 +86,17 @@ function mergeConfig(dbRaw: Record<string, unknown>): SiteConfig {
   const receiptText = typeof dbRaw.inquiry_receipt_text === 'string'
     ? dbRaw.inquiry_receipt_text.trim().slice(0, 2000)
     : DEFAULT_SITE_CONFIG.inquiry_receipt_text;
+  const homeVideoEnabled = typeof dbRaw.home_video_enabled === 'boolean'
+    ? dbRaw.home_video_enabled
+    : DEFAULT_SITE_CONFIG.home_video_enabled;
 
   return {
     inquiry_notify_emails: emails.length > 0 ? emails : DEFAULT_SITE_CONFIG.inquiry_notify_emails,
     inquiry_receipt_enabled: receiptEnabled,
     inquiry_receipt_text: receiptText,
+    home_video_id: sanitizeYtId(dbRaw.home_video_id),
+    home_video_channel: sanitizeChannelUrl(dbRaw.home_video_channel),
+    home_video_enabled: homeVideoEnabled,
   };
 }
 
@@ -92,6 +136,17 @@ export async function updateSiteConfig(patch: Partial<SiteConfig>): Promise<Site
   }
   if (patch.inquiry_receipt_text !== undefined) {
     allowed.inquiry_receipt_text = String(patch.inquiry_receipt_text).trim().slice(0, 2000);
+  }
+  if (patch.home_video_id !== undefined) {
+    const id = sanitizeYtId(patch.home_video_id);
+    if (!YT_ID_RE.test(id)) throw new Error('YouTube 视频 ID 格式不正确');
+    allowed.home_video_id = id;
+  }
+  if (patch.home_video_channel !== undefined) {
+    allowed.home_video_channel = sanitizeChannelUrl(patch.home_video_channel);
+  }
+  if (patch.home_video_enabled !== undefined) {
+    allowed.home_video_enabled = Boolean(patch.home_video_enabled);
   }
 
   const client = getSupabaseClient();

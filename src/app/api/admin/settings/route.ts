@@ -23,17 +23,29 @@ export async function PUT(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: '请求格式错误' }, { status: 400 });
   }
-  const { inquiry_notify_emails, inquiry_receipt_enabled, inquiry_receipt_text } = (body ??
-    {}) as Record<string, unknown>;
+  const {
+    inquiry_notify_emails,
+    inquiry_receipt_enabled,
+    inquiry_receipt_text,
+    home_video_id,
+    home_video_channel,
+    home_video_enabled,
+  } = (body ?? {}) as Record<string, unknown>;
 
   const patch: {
     inquiry_notify_emails?: string[];
     inquiry_receipt_enabled?: boolean;
     inquiry_receipt_text?: string;
+    home_video_id?: string;
+    home_video_channel?: string;
+    home_video_enabled?: boolean;
   } = {};
   if (Array.isArray(inquiry_notify_emails)) patch.inquiry_notify_emails = inquiry_notify_emails;
   if (typeof inquiry_receipt_enabled === 'boolean') patch.inquiry_receipt_enabled = inquiry_receipt_enabled;
   if (typeof inquiry_receipt_text === 'string') patch.inquiry_receipt_text = inquiry_receipt_text;
+  if (typeof home_video_id === 'string') patch.home_video_id = home_video_id;
+  if (typeof home_video_channel === 'string') patch.home_video_channel = home_video_channel;
+  if (typeof home_video_enabled === 'boolean') patch.home_video_enabled = home_video_enabled;
 
   try {
     const config = await updateSiteConfig(patch);
