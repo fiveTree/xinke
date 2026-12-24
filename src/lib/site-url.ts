@@ -21,10 +21,11 @@ export const BRAND = {
   brandName: 'XINKE Heavy Industry',
   siteName: 'XINKE',
   sameAs: [
-    // 第三方平台已核验的公司档案（GEO E-E-A-T 信号，真实存在，勿删）
+    // 官方社媒 + 第三方平台已核验的公司档案（GEO E-E-A-T 信号，真实存在，勿删）
+    'https://www.linkedin.cn/incareer/company/xinke-heavy-industry', // LinkedIn 领英公司页（公司简介，用户确认）
     'https://m.qixin.com/company/bcb6d8d3-2e78-4562-a222-049e97d13e10', // 启信宝-郑州新颗重工机械有限公司
     'https://m.zhipin.com/companys/d5cc4dde49efd9141Hxy3ti_EFo~.html', // BOSS直聘-公司主页
-    'https://m.qcc.com/zhuanliDetail/2382b388b59d07d0c0858a18bd9ae612.html', // 企查查-生物质颗粒机外观专利
+    'https://m.qcc.com/firm/71b88247f645983d646168713595e69a.html', // 企查查-郑州新颗重工机械有限公司（公司主页）
     'https://m.tianyancha.com/spatent/5730456274-5d79', // 天眼查-生物质颗粒机外观专利
   ] as string[],
 };
