@@ -46,7 +46,7 @@
 
 ```
 src/
-├── middleware.ts              # 语言路由重定向（/ → /en，非白名单路径兜底）
+├── middleware.ts              # 语言路由：裸路径按浏览器语言/目标地国家智能重定向（匹配不到回退 /en，非白名单路径兜底）
 ├── i18n/
 │   ├── config.ts              # locales / defaultLocale / localeHtmlLang
 │   ├── index.ts               # getDictionary(locale)，Dictionary 类型以 en 为准
@@ -137,7 +137,7 @@ src/
 
 - 新增/修改文案：**必须同步修改 4 份字典**，结构以 `en.ts` 为准（`Dictionary = typeof en`），否则 ts-check 报错。
 - 新增语言：在 `config.ts` 的 `locales`/`localeNames`/`localeHtmlLang` 注册 + 新增字典文件并在 `index.ts` 挂载。
-- 所有站内链接必须带 `/${lang}` 前缀；`middleware.ts` 负责裸路径重定向。
+- 所有站内链接必须带 `/${lang}` 前缀；`middleware.ts` 负责裸路径智能重定向：按访客 Accept-Language（zh/es/ru/en 前缀匹配）优先、其次 `x-vercel-ip-country` 目标地国家（中文/西语/俄语国家区映射），均匹配不到回退 `defaultLocale='en'`。
 - 切换语言通过替换 URL 第一段实现（见 `language-switcher.tsx`）。
 
 ### 设计规范（详见 DESIGN.md）
