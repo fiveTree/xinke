@@ -114,6 +114,13 @@ export const en = {
     ],
     faqCta: 'Still have a question? Contact our engineers for a quick reply.',
   },
+  homeVideo: {
+    eyebrow: 'Factory & Products in Action',
+    title: 'See Our Pellet Machines Working',
+    description:
+      'A short video of how XINKE pellet machines turn raw material into finished pellets — from feeding to output.',
+    watchLabel: 'Watch on YouTube',
+  },
   nav: {
     home: 'Home',
     products: 'Products',

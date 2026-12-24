@@ -9,6 +9,7 @@ import {
   Mail,
   MessageSquare,
   Phone,
+  Youtube,
 } from 'lucide-react';
 import { isLocale } from '@/i18n/config';
 import { getDictionary } from '@/i18n';
@@ -134,6 +135,40 @@ export default async function HomePage({
               </Link>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Factory video */}
+      <section className="bg-sand py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={dict.homeVideo.eyebrow}
+            heading={dict.homeVideo.title}
+            description={dict.homeVideo.description}
+            align="center"
+          />
+          <Reveal delay={120}>
+            <div className="relative mx-auto mt-10 aspect-video max-w-4xl overflow-hidden border border-line bg-ink shadow-lg">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Pw_8uw2k56c"
+                title={dict.homeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 size-full"
+              />
+            </div>
+            <div className="mt-6 text-center">
+              <a
+                href="https://www.youtube.com/shorts/Pw_8uw2k56c"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 bg-amber px-6 font-display text-sm font-semibold tracking-widest text-pine-deep uppercase transition-colors clip-corner hover:bg-amber-dark"
+              >
+                <Youtube className="size-4" />
+                {dict.homeVideo.watchLabel}
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 

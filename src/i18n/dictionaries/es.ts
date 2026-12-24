@@ -113,6 +113,13 @@ export const es: Dictionary = {
     ],
     faqCta: '¿Tiene más preguntas? Contacte a nuestros ingenieros para una respuesta rápida.',
   },
+  homeVideo: {
+    eyebrow: 'Fábrica y productos en acción',
+    title: 'Vea cómo trabajan nuestras peletizadoras',
+    description:
+      'Un video corto de cómo las peletizadoras XINKE convierten la materia prima en pellets terminados, de la alimentación a la salida.',
+    watchLabel: 'Ver en YouTube',
+  },
   nav: {
     home: 'Inicio',
     products: 'Productos',

@@ -124,6 +124,12 @@ export const zh: Dictionary = {
     ],
     faqCta: '还有其他问题？联系工程师快速获取答复。',
   },
+  homeVideo: {
+    eyebrow: '工厂与产品实拍',
+    title: '看看新颗颗粒机如何工作',
+    description: '短视频：新颗颗粒机如何把原料从进料变成成品颗粒，真实出料过程一目了然。',
+    watchLabel: '在 YouTube 观看',
+  },
   nav: {
     home: '首页',
     products: '产品中心',
